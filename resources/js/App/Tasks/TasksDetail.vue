@@ -193,10 +193,10 @@
                         <div class="tab-pane fade" id="project-documents" role="tabpanel">
                             <div class="card" v-if="data.id_project == 1">
                                 <div class="card-body">
-                                    <div class="d-flex align-items-center mb-4" v-if="is_sitac">
+                                    <div class="d-flex align-items-center mb-4" v-if="is_sitac || is_turnkey">
                                         <h5 class="card-title flex-grow-1">Task (SITAC)</h5>
                                     </div>
-                                    <div class="row" v-if="is_sitac">
+                                    <div class="row" v-if="is_sitac || is_turnkey">
                                         <div class="col-lg-12">
                                             <div class="table-responsive table-card">
                                                 <table class="table table-borderless align-middle mb-0">
@@ -313,13 +313,10 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex align-items-center mb-4 mt-5" v-if="is_colo == 0">
+                                    <div class="d-flex align-items-center mb-4 mt-5" v-if="is_cme || is_turnkey">
                                         <h5 class="card-title flex-grow-1">Task (CME)</h5>
                                     </div>
-                                    <div class="d-flex align-items-center mb-4" v-if="is_colo == 1">
-                                        <h5 class="card-title flex-grow-1">Task (COLOCATION)</h5>
-                                    </div>
-                                    <div class="row">
+                                    <div class="row" v-if="is_cme || is_turnkey">
                                         <div class="col-lg-12">
                                             <div class="table-responsive table-card">
                                                 <table class="table table-borderless align-middle mb-0">
@@ -338,9 +335,9 @@
                                                             <th scope="col">Action</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody v-if="is_colo == 1">
+                                                    <tbody v-if="is_cme || is_turnkey">
                                                         <tr v-for="(item, index) in data.task" :key="index"
-                                                            v-if="item.category == 'colocation'">
+                                                            v-if="item.category == 'cme'">
                                                             <td>{{ index + 1 }}.</td>
                                                             <td>{{ item.milestone }}</td>
                                                             <td>{{ item.task }}</td>
@@ -432,9 +429,35 @@
                                                             </td>
                                                         </tr>
                                                     </tbody>
-                                                    <tbody v-if="is_colo == 0">
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-4" v-if="is_colo">
+                                        <h5 class="card-title flex-grow-1">Task (COLOCATION)</h5>
+                                    </div>
+                                    <div class="row" v-if="is_colo">
+                                        <div class="col-lg-12">
+                                            <div class="table-responsive table-card">
+                                                <table class="table table-borderless align-middle mb-0">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th scope="col">No.</th>
+                                                            <th scope="col">Milestone</th>
+                                                            <th scope="col">To-do</th>
+                                                            <th scope="col">Plan Date</th>
+                                                            <th scope="col">Actual Date</th>
+                                                            <th scope="col">Days</th>
+                                                            <th scope="col">Attachment</th>
+                                                            <th scope="col">Upload Date</th>
+                                                            <th scope="col">Status</th>
+                                                            <th scope="col">Approval</th>
+                                                            <th scope="col">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody v-if="is_colo">
                                                         <tr v-for="(item, index) in data.task" :key="index"
-                                                            v-if="item.category == 'cme'">
+                                                            v-if="item.category == 'colocation'">
                                                             <td>{{ index + 1 }}.</td>
                                                             <td>{{ item.milestone }}</td>
                                                             <td>{{ item.task }}</td>
@@ -1181,7 +1204,9 @@ export default {
             ids: '',
             selected_task: '',
             is_sitac: 0,
+            is_cme: 0,
             is_colo: 0,
+            is_turnkey: 0,
             activities: [],
             markers: [],
             task_left: 0,
@@ -1275,12 +1300,18 @@ export default {
                 this.data = response.data;
                 // count this.data where data.task.status != COMPLETED
                 this.task_left = 0;
+                if (this.data.data.project_type == 'SITAC') {
+                    this.is_sitac = 1;
+                } else if (this.data.data.project_type == 'CME') {
+                    this.is_cme = 1;
+                } else if (this.data.data.project_type == 'COLO') {
+                    this.is_colo = 1;
+                } else if (this.data.data.project_type == 'Turnkey') {
+                    this.is_turnkey = 1;
+                }
                 this.data.task.forEach(item => {
                     if (item.status != 'COMPLETED') {
                         this.task_left++;
-                    }
-                    if (item.active == 1 && item.category == 'sitac') {
-                        this.is_sitac = 1;
                     }
                 });
                 var dataa = this.data.task

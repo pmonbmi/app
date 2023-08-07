@@ -246,7 +246,7 @@ export default {
             series: [44, 55],
             options_bar: {
                 chart: {
-                    id: 'vuechart-example'
+                    id: 'vuechart-example',
                 },
                 xaxis: {
                     categories: [
@@ -263,7 +263,7 @@ export default {
                         "November",
                         "Desember"
                     ]
-                }
+                },
             },
             series_bar: [{
                 name: 'Tower',
@@ -350,7 +350,8 @@ export default {
                 });
                 this.options_bar = {
                     chart: {
-                        id: 'vuechart-example'
+                        id: 'vuechart-example',
+                        height: 340,
                     },
                     xaxis: {
                         categories: label

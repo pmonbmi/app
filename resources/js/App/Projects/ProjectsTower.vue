@@ -706,9 +706,41 @@ export default {
 				recreateForm: true,
 				beforeShowForm: function (e) {
 					$('#FrmGrid_grid-table').attr('style', 'height: 400px; overflow: auto;')
-					// $('#system_id').attr('readonly', false);
-					// remove tr_system_id
 					$('#tr_system_id').remove();
+					$('#tr_ntp_spmk_assignment').remove();
+					$('#tr_site_status').remove();
+					$('#tr_site_status').remove();
+					$('#tr_po_number').remove();
+					$('#tr_remarks_po').remove();
+					$('#tr_so_year').remove();
+					$('#tr_tahun_po').remove();
+					$('#tr_po_status').remove();
+					$('#tr_site_type').remove();
+					$('#tr_tower_height').remove();
+					$('#tr_kom_date').remove();
+					$('#tr_drop_cancel').remove();
+					$('#tr_hold').remove();
+					$('#tr_gap_analysis_sitac_cme').remove();
+					$('#tr_milestone_acceptance').remove();
+					$('#tr_status_progress_acceptance').remove();
+					$('#tr_possibility').remove();
+					$('#tr_admin_support').remove();
+					$('#tr_tanggal_po_klien').remove();
+					$('#tr_po_received_date').remove();
+					$('#tr_validity_po_date').remove();
+					$('#tr_po_in').remove();
+					$('#tr_top_1').remove();
+					$('#tr_top_2').remove();
+					$('#tr_top_3').remove();
+					$('#tr_top_4').remove();
+					$('#tr_top_5').remove();
+					$('#tr_top_6').remove();
+					$('#tr_term_1').remove();
+					$('#tr_term_2').remove();
+					$('#tr_term_3').remove();
+					$('#tr_term_4').remove();
+					$('#tr_term_5').remove();
+					$('#tr_term_6').remove();
 				},
 				afterSubmit: function (response, postdata) {
 					// close popup

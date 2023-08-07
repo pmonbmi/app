@@ -28,15 +28,6 @@ class ProjectsController extends Controller
             $project_column = json_decode(ProjectsColumnsTemplate::where('id', $template)->first()->data);
         }
         $column = $project_column;
-        // usort($column, function($a, $b){
-        //     if (@$a->frozen == true && @$b->frozen == false) {
-        //         return -1;
-        //     }elseif (@$a->frozen == false && @$b->frozen == true) {
-        //         return 1;
-        //     }else{
-        //         return 0;
-        //     }
-        // });
         $project_column = array_filter($project_column, function($v){
             if ($v->name == 'system_id') {
                 return true;
@@ -88,7 +79,6 @@ class ProjectsController extends Controller
                             'system_id' => $item->system_id,
                             'subcon' => @$item->subcon ? $item->subcon : '',
                         ];
-                        // break;
                     }
                     if ($item_col->name == 'owner') {
                         if (@$item->owner) {
@@ -101,7 +91,7 @@ class ProjectsController extends Controller
                                     $item->owner = '';
                                 }else{
                                     $owner = json_decode($owner->data);
-                                    $item->owner = $owner->resource_name;
+                                    $item->owner = $owner->fullname;
                                 }
                             }
                         }else{
@@ -187,7 +177,7 @@ class ProjectsController extends Controller
                                     $item->owner_sitac = '';
                                 }else{
                                     $owner_sitac = json_decode($owner_sitac->data);
-                                    $item->owner_sitac = $owner_sitac->resource_name;
+                                    $item->owner_sitac = $owner_sitac->fullname;
                                 }
                             }
                         }else{
@@ -210,7 +200,7 @@ class ProjectsController extends Controller
                                     $item->owner_cme = '';
                                 }else{
                                     $owner_cme = json_decode($owner_cme->data);
-                                    $item->owner_cme = $owner_cme->resource_name;
+                                    $item->owner_cme = $owner_cme->fullname;
                                 }
                             }
                         }else{
@@ -223,40 +213,25 @@ class ProjectsController extends Controller
                         // break;
                     }
                     // sitac
-                    $key = array_search("Hunting Done", array_column($task, 'task')); $data->hunting_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Validasi Done", array_column($task, 'task')); $data->validasi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("BAN-BAK Done", array_column($task, 'task')); $data->ban_bak_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("PKS Done", array_column($task, 'task')); $data->pks_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("IW Done", array_column($task, 'task')); $data->iw_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("REKOM Done", array_column($task, 'task')); $data->rekom_lurcam_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Soil Test Done", array_column($task, 'task')); $data->soil_test_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("RFC Done", array_column($task, 'task')); $data->rfc_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Legal Close Done", array_column($task, 'task')); $data->legal_close_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("IMB Done", array_column($task, 'task')); $data->imb_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    // cme
-                    $key = array_search("Excavation Done", array_column($task, 'task')); $data->excavation_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Rebaring Done", array_column($task, 'task')); $data->rebaring_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Pouring Done", array_column($task, 'task')); $data->pouring_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Curing Time Done", array_column($task, 'task')); $data->curing_time_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Erection Done", array_column($task, 'task')); $data->erection_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    // mixed (CME & COLOCATION)
-                    // sort array if active == 1
-                    $task = array_values(array_filter($task, function($v) {
-                        return $v['active'] == 1;
-                    }));
-                    $key = array_search("Bowplank Done", array_column($task, 'task')); $data->bowplank_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("ME + Grounding Done", array_column($task, 'task')); $data->me_grounding_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Soft RFI Done", array_column($task, 'task')); $data->soft_rfi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("RFI Done", array_column($task, 'task')); $data->rfi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("ATP Done", array_column($task, 'task')); $data->atp_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("ATP Closing Done", array_column($task, 'task')); $data->atp_closing_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("BINDER Done", array_column($task, 'task')); $data->binder_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("BAST Done", array_column($task, 'task')); $data->bast_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    // colocation
-                    $key = array_search("MOS Done", array_column($task, 'task')); $data->mos_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("STR Done", array_column($task, 'task')); $data->str_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Pondasi RBS Done", array_column($task, 'task')); 
-                    if ($key !== false) { $data->pondasi_rbs_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : ''; }else{ $data->pondasi_rbs_done = ''; }
+                    $data = (array) $data;
+                    $task_name = ProjectsTask::where([
+                        'system_id' => $item->system_id,
+                        'active' => 1,
+                    ])->get();
+                    foreach ($task_name as $item_task_name) {
+                        $key = array_search($item_task_name->task, array_column($task, 'task'));
+                        $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task_name->task)));
+                        $data[$names] = null;
+                        if(@$task[$key]['actual_date']){
+                            $data[$names] = $task[$key]['actual_date'];
+                            $data['week_'.$names] = 'W'.Date('W', strtotime($data[$names]));
+                        }
+                        if(@$task[$key]['plan_date']){
+                            $data['plan_'.$names] = $task[$key]['plan_date'];
+                            $data['week_plan_'.$names] = 'W'.Date('W', strtotime($data['plan_'.$names]));
+                        }
+                    }
+                    $data = (object) $data;
                 }
 
             }
@@ -409,9 +384,25 @@ class ProjectsController extends Controller
         $template->save();
 
     }
+
+    // public function read_csv(){
+    //     // read file csv from public 
+    //     $file = public_path('/'). "imported_data.csv";
+    //     $csv = array_map('str_getcsv', file($file));
+    //     $keys = array_shift($csv);
+    //     $data = array();
+    //     foreach ($csv as $i=>$row) {
+    //         $data[$i] = array_combine($keys, $row);
+    //     }
+    //     return $data;
+
+
+    // }
     public function add(Request $request)
     {
+        // return $this->read_csv();
         $data = $request->query();
+        // $_id_project = 1;
         $_id_project = $data['_id_project'];
         unset($data['_id_project']);
         unset($data['oper']);
@@ -478,6 +469,75 @@ class ProjectsController extends Controller
         }
 
     }
+    // public function add(Request $request)
+    // {
+    //     $data = $request->query();
+    //     $_id_project = $data['_id_project'];
+    //     unset($data['_id_project']);
+    //     unset($data['oper']);
+    //     unset($data['id']);
+    //     // SID-202305102001
+    //     if ($_id_project == 1) {
+    //         // project tower
+    //         $system_id = "TOW-" . date('Ymd-His');
+    //     }else if ($_id_project == 2) {
+    //         // project fiber
+    //         $system_id = "FIB-" . date('Ymd-His');
+    //     }else if ($_id_project == 3) {
+    //         // project subcon
+    //         $system_id = "SUB-" . date('Ymd-His');
+    //         // generate username with fullname
+    //         $data['username'] = strtolower(explode(' ', $data['fullname'])[0]) . date('ymd-His');
+    //         // generate password
+    //         $data['password'] = substr(md5(rand()), 0, 8);
+    //     }else if ($_id_project == 4) {
+    //         // project subcon
+    //         $system_id = "PT-" . date('Ymd-His');
+    //     }
+    //     $data['system_id'] = $system_id;
+    //     $to_insert = [
+    //         'system_id' => $system_id,
+    //     ];
+    //     // merge to to_insert
+    //     $data = array_merge($to_insert, $data);
+    //     // dd($to_insert);
+    //     // set system_id first array
+    //     // remove key set array index
+    //     // dd($data);
+    //     // $data = array_values($to_insert);
+    //     $project_data = new ProjectsData();
+    //     $project_data->system_id = $system_id;
+    //     $project_data->id_project = $_id_project;
+    //     $project_data->data = json_encode($data);
+    //     $project_data->save();
+        
+
+    //     if ($_id_project == 1 || $_id_project == 2) {
+    //         // get projects task name
+    //         $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();
+    //         // loop
+    //         foreach ($project_task_name as $item) {
+    //             // insert to project task
+    //             $project_task = new ProjectsTask();
+    //             $project_task->id_project = $_id_project;
+    //             $project_task->system_id = $system_id;
+    //             $project_task->task = $item->todo;
+    //             $project_task->milestone = $item->milestone;
+    //             $project_task->active = $item->default_active;
+    //             $project_task->category = $item->category;
+    //             $project_task->save();
+    //         }
+    //     } else if ($_id_project == 3) {
+    //         //  insert to subcon_user
+    //         $subcon_user = new SubconUser();
+    //         $subcon_user->username = $data['username'];
+    //         $subcon_user->password = $data['password'];
+    //         $subcon_user->role = strtolower($data['role']);
+    //         $subcon_user->project_id = $project_data->id;
+    //         $subcon_user->save();
+    //     }
+
+    // }
     public function add_column(Request $request)
     {
         $data = $request->post();
@@ -601,18 +661,30 @@ class ProjectsController extends Controller
         if (@$data['project_type']) {
             $task = ProjectsTask::where('system_id', $system_id)->get();
             foreach ($task as $item) {
-                if ($data['project_type'] == 'CME' && $item->category == 'colocation') {
+                if ($data['project_type'] == 'SITAC' && $item->category == 'colocation') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'SITAC' && $item->category == 'cme') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'SITAC' && $item->category == 'sitac') {
+                    $item->active = 1;
+
+
+                }else if ($data['project_type'] == 'CME' && $item->category == 'colocation') {
                     $item->active = 0;
                 }else if ($data['project_type'] == 'CME' && $item->category == 'cme') {
                     $item->active = 1;
                 }else if ($data['project_type'] == 'CME' && $item->category == 'sitac') {
                     $item->active = 0;
+
+
                 }else if ($data['project_type'] == 'COLO' && $item->category == 'cme') {
                     $item->active = 0;
                 }else if ($data['project_type'] == 'COLO' && $item->category == 'sitac') {
                     $item->active = 0;
                 }else if ($data['project_type'] == 'COLO' && $item->category == 'colocation') {
                     $item->active = 1;
+
+
                 }else if ($data['project_type'] == 'Turnkey' && $item->category == 'cme') {
                     $item->active = 1;
                 }else if ($data['project_type'] == 'Turnkey' && $item->category == 'sitac') {
