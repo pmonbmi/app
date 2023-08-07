@@ -1,0 +1,588 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\ProjectsColumn;
+use App\Models\ProjectsColumnsTemplate;
+use App\Models\ProjectsData;
+use App\Models\ProjectsTask;
+use App\Models\ProjectsTaskNotifications;
+use App\Models\ProjectsTaskName;
+use App\Models\SubconUser;
+use App\Models\User;
+use App\Models\ProjectsLog;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+
+class DashboardController extends Controller
+{
+    // get form data where form_id
+    public function index($id_user, $role)
+    {
+        // summary all projects
+        $_summary_projects = ProjectsData::where('id_project', '!=', '3')->get();
+        $summary_projects = [];
+        $all_todo = [];
+        $all_notifications = [];
+        foreach ($_summary_projects as $item) {
+            $item->data = json_decode($item->data);
+            if ($item->id_project == 2) {
+                $item->owner = json_decode($item->owner);
+                $item->subcon = json_decode($item->subcon);
+                if ($role == 'subcon') {
+                    if ($item->subcon == null) {
+                        continue;
+                    }
+                    foreach ($item->subcon as $key => $value) {
+                        if ($value == $id_user) {
+                            $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->get()->toArray());
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                        }
+                    }
+                } else if ($role == 'owner') {
+                    if ($item->owner == null) {
+                        continue;
+                    }
+                    foreach ($item->owner as $key => $value) {
+                        if ($value == $id_user) {
+                            $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->get()->toArray());
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                        }
+                    }
+                }
+            } else if ($item->id_project == 1) {
+                $found = false;
+                if ($role == 'subcon') {
+                    $item->subcon_cme = json_decode($item->subcon_cme);
+                    if ($item->subcon_cme != null) {
+                        foreach ($item->subcon_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->where('category', 'cme')
+                                ->get()->toArray());
+                            // check if all_todo is 0
+                            if (count($all_todo) == 0) {
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->where('category', 'colocation')
+                                ->get()->toArray());
+                            }
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_sitac = json_decode($item->subcon_sitac);
+                    if ($item->subcon_sitac != null) {
+                        foreach ($item->subcon_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->where('category', 'sitac')
+                                ->get()->toArray());
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                            
+                        }
+                    }
+
+                }else if ($role == 'owner') {
+                    $item->owner_cme = json_decode($item->owner_cme);
+                    if ($item->owner_cme != null) {
+                        foreach ($item->owner_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->get()->toArray());
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_sitac = json_decode($item->owner_sitac);
+                    if ($item->owner_sitac != null) {
+                        foreach ($item->owner_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $summary_projects[] = $item;
+                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                ->where('status', '!=', 'COMPLETED')
+                                ->get()->toArray());
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // all_notifications limit 3 array last
+        $all_notifications = array_slice($all_notifications, -3);
+        // order by created_at
+        usort($all_notifications, function ($a, $b) {
+            return $b['created_at'] <=> $a['created_at'];
+        });
+
+        // remove status COMPLETED from all_todo
+
+
+        // convert to single array
+
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+            'data' => [
+                'projects' => $summary_projects,
+                'todos' => $all_todo,
+                'notifications' => $all_notifications,
+            ]
+        ]);
+    }
+
+    public function get_projects($id_user, $role)
+    {
+        // summary all projects
+        $_summary_projects = ProjectsData::where('id_project', '!=', '3')->get();
+        $projects = [];
+        $all_todo = [];
+        $all_notifications = [];
+        foreach ($_summary_projects as $item) {
+            $item->data = json_decode($item->data);
+            if ($item->id_project == 2) {
+                $item->owner = json_decode($item->owner);
+                $item->subcon = json_decode($item->subcon);
+                if ($role == 'subcon') {
+                    if ($item->subcon == null) {
+                        continue;
+                    }
+                    foreach ($item->subcon as $key => $value) {
+                        if ($value == $id_user) {
+                            $item->milestone = ProjectsTask::where([
+                                'system_id' => $item->system_id,
+                                'status' => 'INPROGRESS'
+                            ])->first();
+                            if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                            $projects[] = $item;
+                        }
+                    }
+                } else if ($role == 'owner') {
+                    if ($item->owner == null) {
+                        continue;
+                    }
+                    foreach ($item->owner as $key => $value) {
+                        if ($value == $id_user) {
+                            $item->milestone = ProjectsTask::where([
+                                'system_id' => $item->system_id,
+                                'status' => 'INPROGRESS'
+                            ])->first();
+                            if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                            $projects[] = $item;
+                        }
+                    }
+                }
+            } else if ($item->id_project == 1) {
+                $found = false;
+                if ($role == 'subcon') {
+                    $item->subcon_cme = json_decode($item->subcon_cme);
+                    if ($item->subcon_cme != null) {
+                        foreach ($item->subcon_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'cme'
+                                ])->first();
+                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_sitac = json_decode($item->subcon_sitac);
+                    if ($item->subcon_sitac != null) {
+                        foreach ($item->subcon_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'sitac'
+                                ])->first();
+                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                } else if ($role == 'owner') {
+                    $item->owner_cme = json_decode($item->owner_cme);
+                    if ($item->owner_cme != null) {
+                        
+                        foreach ($item->owner_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'cme'
+                                ])->first();
+                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_sitac = json_decode($item->owner_sitac);
+                    if ($item->owner_sitac != null) {
+                        foreach ($item->owner_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'sitac'
+                                ])->first();
+                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+            'data' => [
+                'projects' => $projects,
+            ]
+        ]);
+    }
+
+    public function get_notifications($id_user, $role)
+    {
+        // summary all projects
+        $_summary_projects = ProjectsData::where('id_project', '!=', '3')->get();
+        $all_notifications = [];
+        foreach ($_summary_projects as $item) {
+            $item->data = json_decode($item->data);
+            if ($item->id_project == 2) {
+                $item->owner = json_decode($item->owner);
+                $item->subcon = json_decode($item->subcon);
+                if ($role == 'subcon') {
+                    if ($item->subcon == null) {
+                        continue;
+                    }
+                    foreach ($item->subcon as $key => $value) {
+                        if ($value == $id_user) {
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                        }
+                    }
+                } else if ($role == 'owner') {
+                    if ($item->owner == null) {
+                        continue;
+                    }
+                    foreach ($item->owner as $key => $value) {
+                        if ($value == $id_user) {
+                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                        }
+                    }
+                }
+            } else if ($item->id_project == 1) {
+                $found = false;
+                if ($role == 'subcon') {
+                    $item->subcon_cme = json_decode($item->subcon_cme);
+                    if ($item->subcon_cme != null) {
+                        foreach ($item->subcon_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_sitac = json_decode($item->subcon_sitac);
+                    if ($item->subcon_sitac != null) {
+                        foreach ($item->subcon_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                }else if ($role == 'owner') {
+                    $item->owner_cme = json_decode($item->owner_cme);
+                    if ($item->owner_cme != null) {
+                        foreach ($item->owner_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_sitac = json_decode($item->owner_sitac);
+                    if ($item->owner_sitac != null) {
+                        foreach ($item->owner_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        usort($all_notifications, function ($a, $b) {
+            return $b['created_at'] <=> $a['created_at'];
+        });
+
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+            'data' => [
+                'notifications' => $all_notifications,
+            ]
+        ]);
+    }
+
+    function attachment($type, $system_id, $milestone, $file)
+    {
+        // get path 
+        $path = storage_path('projects/' . $type . '/' . $system_id . '/' . $milestone . '/' . $file);
+
+        // check file exist
+        if (!File::exists($path)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'file not found',
+            ]);
+        }
+
+        // get file
+        $file = File::get($path);
+
+        // download file from api
+        return response()->download($path);
+    }
+
+    function attachment_delete($type, $system_id, $milestone, $file)
+    {
+        // get path 
+        $path = storage_path('projects/' . $type . '/' . $system_id . '/' . $milestone . '/' . $file);
+
+        // remove file
+        // File::delete($path);
+
+        // update data
+        $data = ProjectsTask::where([
+            'system_id' => $system_id,
+            'milestone' => $milestone,
+        ])->first();
+
+        // remove string from attachment 
+        $data->attachment = str_replace($file. ',', '', $data->attachment);
+
+        // save data
+        $data->save();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+        ]);
+
+    }
+    function up_attachment($type, $system_id, $milestone, Request $request)
+    {
+
+
+
+        // get extension$imgData = str_replace(' ','+',$_POST['image']);
+        $imgData =  substr($request->data, strpos($request->data, ",") + 1);
+        $imgData = base64_decode($imgData);
+
+        // get extension from blob imgData
+        // $extension = explode('data:', $request->data)[1];
+        // $request->name = filename.pdf
+        // get last extension from name
+        $extension = explode('.', $request->name)[count(explode('.', $request->name)) - 1];
+
+        // Path where the image is going to be saved
+        // storage 
+        // check folder exist
+        if (!File::exists(storage_path('projects/' . $type . '/' . $system_id . '/' . $milestone))) {
+            File::makeDirectory(storage_path('projects/' . $type . '/' . $system_id . '/' . $milestone), 0777, true, true);
+        }
+        $filename = $milestone . '_' . $system_id . '_' . Date('YmdHis');
+
+        $file_name = $filename . '.' . $extension;
+
+        $filePath = storage_path('projects/' . $type . '/' . $system_id . '/' . $milestone . '/' . $file_name);
+        // Write $imgData into the image file
+        $file = fopen($filePath, 'w');
+        fwrite($file, $imgData);
+        fclose($file);
+
+        // update to database
+        $task = ProjectsTask::where('id', $request->task_id)->first();
+        $task->attachment .= $file_name . ',';
+        $task->upload_date = Date('Y-m-d H:i:s');
+        $task->save();
+
+
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+        ]);
+    }
+
+    
+    function dashboard()
+    {
+        // this.pfa = response.data.pfa
+        // this.pta = response.data.pta
+        // this.pt = response.data.pt
+        // this.pf = response.data.pf
+        // this.ptf = response.data.ptf
+        // this.pff = response.data.pff
+        // this.po_tower = response.data.po_tower
+        // this.po_fiber = response.data.po_fiber
+        // this.markers = response.data.markers
+        $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
+        $all_tower = count($project_tower);
+        $po_tower = 0;
+        foreach ($project_tower as $item) {
+            $item->data = json_decode($item->data);
+            if(@$item->data->po_in){
+                $po_tower++;
+            }
+        }
+        $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
+        $all_fiber = count($project_fiber);
+        $po_fiber = 0;
+        foreach ($project_fiber as $item) {
+            $item->data = json_decode($item->data);
+            if(@$item->data->po_in){
+                $po_fiber++;
+            }
+        }
+
+        $locations = [];
+        foreach ($project_tower as $item) {
+            if(@$item->data->lat){
+                $locations[] = [
+                    'name' => 'Tower - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : $item->data->site_name_final),
+                    'position' => [$item->data->lat, $item->data->long],
+                ];
+            }
+        }
+        foreach ($project_fiber as $item) {
+            if(@$item->data->lat){
+                $locations[] = [
+                    'name' => 'Fiber - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : $item->data->site_name_final),
+                    'position' => [$item->data->lat, $item->data->long],
+                ];
+            }
+        }
+
+        $cart = [];
+        $grouped = $project_tower->groupBy(function ($item, $key) {
+            return $item->created_at->format('Y-m');
+        });
+        foreach ($grouped as $key => $value) {
+            $cart[] = [
+                'date' => $key,
+                'val' => count($value)
+            ];
+        }
+        // split date and value different array
+        $date = [];
+        $value = [];
+        foreach ($cart as $key => $item) {
+            // convert date to month and year
+            $date[] = Date('M Y', strtotime($item['date']));
+            $value[] = $item['val'];
+        }
+        
+        $cart = [];
+        $grouped = $project_fiber->groupBy(function ($item, $key) {
+            return $item->created_at->format('Y-m');
+        });
+        foreach ($grouped as $key => $val) {
+            $cart[] = [
+                'date' => $key,
+                'value' => count($val)
+            ];
+        }
+        // split date and value different array
+        $date_fiber = [];
+        $value_fiber = [];
+        foreach ($cart as $key => $item) {
+            // convert date to month and year
+            $date_fiber[] = Date('M Y', strtotime($item['date']));
+            $value_fiber[] = $item['value'];
+        }
+
+        return response()->json([
+            'status' => true,
+            'data' => [
+                'pta' => ProjectsData::where([ 'status' => 'PENDING', 'id_project' => '1' ])->count(),
+                'pfa' => ProjectsData::where([ 'status' => 'PENDING', 'id_project' => '2' ])->count(),
+                'pt' => ProjectsData::where([ 'id_project' => '1' ])->count(),
+                'pf' => ProjectsData::where([ 'id_project' => '2' ])->count(),
+                'ptf' => ProjectsData::where([ 'status' => 'SUCCESS', 'id_project' => '1' ])->count(),
+                'pff' => ProjectsData::where([ 'status' => 'SUCCESS', 'id_project' => '2' ])->count(),
+                'po_tower' => "$po_tower/$all_tower",
+                'po_fiber' => "$po_fiber/$all_fiber",
+                'chart_tower' => [
+                    'label' => $date,
+                    'value' => $value,
+                ],
+                'chart_fiber' => [
+                    'label' => $date_fiber,
+                    'value' => $value_fiber,
+                ],
+                'locations' => $locations,
+            ]
+        ]);
+    }
+
+
+}

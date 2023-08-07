@@ -1,0 +1,1098 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\ProjectsColumn;
+use App\Models\ProjectsColumnsTemplate;
+use App\Models\ProjectsData;
+use App\Models\ProjectsTask;
+use App\Models\ProjectsTaskName;
+use App\Models\SubconUser;
+use App\Models\User;
+use App\Models\ProjectsLog;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+
+class ProjectsController extends Controller
+{
+    // get form data where form_id
+    public function index(Request $request)
+    {
+        $id = $request->id;
+        $template = $request->template;
+        if (@$template == "false" || @$template == false || @$template == null || @$template == 'null') {
+            $project_column = json_decode(ProjectsColumn::where('id', $id)->first()->data);
+        }else{
+            $project_column = json_decode(ProjectsColumnsTemplate::where('id', $template)->first()->data);
+        }
+        $column = $project_column;
+        // usort($column, function($a, $b){
+        //     if (@$a->frozen == true && @$b->frozen == false) {
+        //         return -1;
+        //     }elseif (@$a->frozen == false && @$b->frozen == true) {
+        //         return 1;
+        //     }else{
+        //         return 0;
+        //     }
+        // });
+        $project_column = array_filter($project_column, function($v){
+            if ($v->name == 'system_id') {
+                return true;
+            }
+            return @$v->editable ? true : false;
+        });
+        $project_column = array_map(function($v){
+            return $v->name;
+        }, $project_column);
+        $project_data = ProjectsData::where([
+            'id_project' => $id,
+            'deleted' => false
+        ])->get();
+        $result = [];
+        $subcons = [];
+        foreach ($project_data as $item) {
+            $data = json_decode($item->data);
+            if ($id == 3) {
+                if (@$data->role == 'Subcon') {
+                    $assign = json_decode($item->subcon);
+                    $data->assignment = $assign;
+                }
+                if (@$data->role == 'Waspang') {
+                    $assign = json_decode($item->owner);
+                    $data->assignment = $assign;
+                }
+            }
+            if ($id == 2) {
+                $task = ProjectsTask::where('system_id', $item->system_id)->get()->toArray();
+                foreach ($column as $item_col){
+                    if ($item_col->name == 'subcon') {
+                        if (@$item->subcon) {
+                            if (@count(json_decode($item->subcon)) == 0) {
+                                $item->subcon = '';
+                            }else if (@count(json_decode($item->subcon)) > 0) {
+                                $item->subcon = json_decode($item->subcon)[0];
+                                $subcon = ProjectsData::where('id', $item->subcon)->first();
+                                if (!$subcon) {
+                                    $item->subcon = '';
+                                }else{
+                                    $subcon = json_decode($subcon->data);
+                                    $item->subcon = $subcon->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->subcon = '';
+                        }
+                        $data->subcon = [
+                            'system_id' => $item->system_id,
+                            'subcon' => @$item->subcon ? $item->subcon : '',
+                        ];
+                        // break;
+                    }
+                    if ($item_col->name == 'owner') {
+                        if (@$item->owner) {
+                            if (@count(json_decode($item->owner)) == 0) {
+                                $item->owner = '';
+                            }else if (@count(json_decode($item->owner)) > 0) {
+                                $item->owner = json_decode($item->owner)[0];
+                                $owner = ProjectsData::where('id', $item->owner)->first();
+                                if (!$owner) {
+                                    $item->owner = '';
+                                }else{
+                                    $owner = json_decode($owner->data);
+                                    $item->owner = $owner->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->owner = '';
+                        }
+                        $data->owner = [
+                            'system_id' => $item->system_id,
+                            'owner' => @$item->owner ? $item->owner : '',
+                        ];
+                        // break;
+                    }
+                    $key = array_search("Survey Done", array_column($task, 'task')); $data->survey_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("MOS Done", array_column($task, 'task')); $data->mos_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Digging Pole Done", array_column($task, 'task')); $data->digging_pole_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Civil Work Done", array_column($task, 'task')); $data->civil_work_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Cable Work Done", array_column($task, 'task')); $data->cable_work_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("RFS Partial Done", array_column($task, 'task')); $data->rfs_partial_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("RFS Done", array_column($task, 'task')); $data->rfs_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("ATP OPR Done", array_column($task, 'task')); $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Email Invitation ATP", array_column($task, 'task')); $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Pra ATP Done", array_column($task, 'task')); $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("ATP Done", array_column($task, 'task')); $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+
+                }
+            }
+            if ($id == 1) {
+                $task = ProjectsTask::where('system_id', $item->system_id)->get()->toArray();
+                foreach ($column as $item_col){
+                    if ($item_col->name == 'subcon_cme') {
+                        if (@$item->subcon_cme) {
+                            if (@count(json_decode($item->subcon_cme)) == 0) {
+                                $item->subcon_cme = '';
+                            }else if (@count(json_decode($item->subcon_cme)) > 0) {
+                                $item->subcon_cme = json_decode($item->subcon_cme)[0];
+                                $subcon_cme = ProjectsData::where('id', $item->subcon_cme)->first();
+                                if (!$subcon_cme) {
+                                    $item->subcon_cme = '';
+                                }else{
+                                    $subcon_cme = json_decode($subcon_cme->data);
+                                    $item->subcon_cme = $subcon_cme->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->subcon_cme = '';
+                        }
+                        $data->subcon_cme = [
+                            'system_id' => $item->system_id,
+                            'subcon_cme' => @$item->subcon_cme ? $item->subcon_cme : '',
+                        ];
+                        // break;
+                    }
+                    if ($item_col->name == 'subcon_sitac') {
+                        if (@$item->subcon_sitac) {
+                            if (@count(json_decode($item->subcon_sitac)) == 0) {
+                                $item->subcon_sitac = '';
+                            }else if (@count(json_decode($item->subcon_sitac)) > 0) {
+                                $item->subcon_sitac = json_decode($item->subcon_sitac)[0];
+                                $subcon_sitac = ProjectsData::where('id', $item->subcon_sitac)->first();
+                                if (!$subcon_sitac) {
+                                    $item->subcon_sitac = '';
+                                }else{
+                                    $subcon_sitac = json_decode($subcon_sitac->data);
+                                    $item->subcon_sitac = $subcon_sitac->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->subcon_sitac = '';
+                        }
+                        $data->subcon_sitac = [
+                            'system_id' => $item->system_id,
+                            'subcon_sitac' => @$item->subcon_sitac ? $item->subcon_sitac : '',
+                        ];
+                        // break;
+                    }
+                    if ($item_col->name == 'owner_sitac') {
+                        if (@$item->owner_sitac) {
+                            if (@count(json_decode($item->owner_sitac)) == 0) {
+                                $item->owner_sitac = '';
+                            }else if (@count(json_decode($item->owner_sitac)) > 0) {
+                                $item->owner_sitac = json_decode($item->owner_sitac)[0];
+                                $owner_sitac = ProjectsData::where('id', $item->owner_sitac)->first();
+                                if (!$owner_sitac) {
+                                    $item->owner_sitac = '';
+                                }else{
+                                    $owner_sitac = json_decode($owner_sitac->data);
+                                    $item->owner_sitac = $owner_sitac->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->owner_sitac = '';
+                        }
+                        $data->owner_sitac = [
+                            'system_id' => $item->system_id,
+                            'owner_sitac' => @$item->owner_sitac ? $item->owner_sitac : '',
+                        ];
+                        // break;
+                    }
+                    if ($item_col->name == 'owner_cme') {
+                        if (@$item->owner_cme) {
+                            if (@count(json_decode($item->owner_cme)) == 0) {
+                                $item->owner_cme = '';
+                            }else if (@count(json_decode($item->owner_cme)) > 0) {
+                                $item->owner_cme = json_decode($item->owner_cme)[0];
+                                $owner_cme = ProjectsData::where('id', $item->owner_cme)->first();
+                                if (!$owner_cme) {
+                                    $item->owner_cme = '';
+                                }else{
+                                    $owner_cme = json_decode($owner_cme->data);
+                                    $item->owner_cme = $owner_cme->resource_name;
+                                }
+                            }
+                        }else{
+                            $item->owner_cme = '';
+                        }
+                        $data->owner_cme = [
+                            'system_id' => $item->system_id,
+                            'owner_cme' => @$item->owner_cme ? $item->owner_cme : '',
+                        ];
+                        // break;
+                    }
+                    // sitac
+                    $key = array_search("Hunting Done", array_column($task, 'task')); $data->hunting_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Validasi Done", array_column($task, 'task')); $data->validasi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("BAN-BAK Done", array_column($task, 'task')); $data->ban_bak_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("PKS Done", array_column($task, 'task')); $data->pks_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("IW Done", array_column($task, 'task')); $data->iw_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("REKOM Done", array_column($task, 'task')); $data->rekom_lurcam_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Soil Test Done", array_column($task, 'task')); $data->soil_test_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("RFC Done", array_column($task, 'task')); $data->rfc_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Legal Close Done", array_column($task, 'task')); $data->legal_close_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("IMB Done", array_column($task, 'task')); $data->imb_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    // cme
+                    $key = array_search("Excavation Done", array_column($task, 'task')); $data->excavation_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Rebaring Done", array_column($task, 'task')); $data->rebaring_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Pouring Done", array_column($task, 'task')); $data->pouring_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Curing Time Done", array_column($task, 'task')); $data->curing_time_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Erection Done", array_column($task, 'task')); $data->erection_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    // mixed (CME & COLOCATION)
+                    // sort array if active == 1
+                    $task = array_values(array_filter($task, function($v) {
+                        return $v['active'] == 1;
+                    }));
+                    $key = array_search("Bowplank Done", array_column($task, 'task')); $data->bowplank_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("ME + Grounding Done", array_column($task, 'task')); $data->me_grounding_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Soft RFI Done", array_column($task, 'task')); $data->soft_rfi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("RFI Done", array_column($task, 'task')); $data->rfi_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("ATP Done", array_column($task, 'task')); $data->atp_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("ATP Closing Done", array_column($task, 'task')); $data->atp_closing_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("BINDER Done", array_column($task, 'task')); $data->binder_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("BAST Done", array_column($task, 'task')); $data->bast_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    // colocation
+                    $key = array_search("MOS Done", array_column($task, 'task')); $data->mos_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("STR Done", array_column($task, 'task')); $data->str_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    $key = array_search("Pondasi RBS Done", array_column($task, 'task')); 
+                    if ($key !== false) { $data->pondasi_rbs_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : ''; }else{ $data->pondasi_rbs_done = ''; }
+                }
+
+            }
+
+            $result[] = $data;
+            if ($id == 1) {
+                $subcons[] = [
+                    'system_id' => $item->system_id,
+                    'subcon_cme' => $item->subcon_cme,
+                    'subcon_sitac' => $item->subcon_sitac,
+                    'owner_cme' => $item->owner_cme,
+                    'owner_sitac' => $item->owner_sitac
+                ];
+            }else{
+                $subcons[] = [
+                    'system_id' => $item->system_id,
+                    'subcon' => $item->subcon,
+                    'owner' => $item->owner
+                ];
+            }
+        }
+        if ($id == 3) {
+            // search column resource_name from column
+            // editoptions
+            // get all projectData id 4
+            $project_data = ProjectsData::where([
+                'id_project' => 4
+            ])->get();
+            $value = "";
+            // "editoptions": { "value": "Subcon:Subcon;Waspang:Waspang" }
+            foreach ($project_data as $item) {
+                $item->data = json_decode($item->data);
+                $value .= $item->data->company_name . ":" . $item->data->company_name . ";";
+            }
+            $key = array_search("resource_name", array_column($column, 'name'));
+            // remove last semicolon
+            $value = substr($value, 0, -1);
+            $column[$key]->editoptions->value = $value;
+        }
+        $output = [
+            'columns' => $column,
+            'data' => $result,
+            'subcon' => $subcons
+        ];
+        return response()->json($output);
+    }
+    public function list(Request $request)
+    {
+        $id = $request->id;
+        $project_data = ProjectsData::where([
+            'id_project' => $id
+        ])->get('system_id');
+        // remove field name
+        $project_data = array_map(function($v){
+            return $v['system_id'];
+        }, $project_data->toArray());
+        return response()->json($project_data);
+    }
+    public function logs(Request $request)
+    {
+        $id = $request->id;
+        $sid = $request->sid;
+        $date = json_decode($request->date);
+        $start = Date('Y-m-d 00:00:00', strtotime($date->start));
+        $end = Date('Y-m-d 23:59:59', strtotime($date->end));
+        $logs = ProjectsLog::where([
+            'id_project' => $id,
+            'system_id' => $sid
+        ])
+        ->whereBetween('created_at', [$start, $end])
+        ->orderBy('created_at', 'desc')->get();
+        foreach ($logs as $item) {
+            $item->id_user = User::where('id', $item->id_user)->first()->name;
+        }
+        return response()->json($logs);
+    }
+    public function get_template(Request $request)
+    {
+        $id_project = $request->id;
+        $result = ProjectsColumnsTemplate::where(
+            [
+                'id_project' => $id_project,
+                'id_user' => Auth::user()->id
+            ]
+        )->get([
+            'id',
+            'name'
+        ]);
+        
+        return response()->json($result);
+
+    }
+    public function delete_template(Request $request)
+    {
+        $id_project = $request->id;
+        $id_template = $request->template;
+        ProjectsColumnsTemplate::where(
+            [
+                'id' => $id_template,
+                'id_project' => $id_project,
+                'id_user' => Auth::user()->id
+            ]
+        )->delete();
+    }
+    public function save_template(Request $request)
+    {
+        $id_project = $request->id;
+        $template = $request->template;
+        $data = $request->data;
+        $get_column = json_decode(ProjectsColumn::where('id', $id_project)->first()->data);
+        // combine data and get_column
+        $data = array_map(function($v1, $v2){
+            // merge to 1 array
+            // if $v1->name == $v2->name then merge
+            return (object) array_merge((array) $v1, (array) $v2);
+        }, $get_column, $data);
+        // dd($data);
+
+        // update
+        ProjectsColumnsTemplate::where(
+            [
+                'id' => $template,
+                'id_project' => $id_project,
+                'id_user' => Auth::user()->id
+            ]
+        )->update([
+            'data' => json_encode($data)
+        ]);
+    }
+    public function new_template(Request $request)
+    {
+        $id_project = $request->id;
+        $name = $request->template_name;
+        $data = $request->template;
+
+        $get_column = json_decode(ProjectsColumn::where('id', $id_project)->first()->data);
+
+        // combine data and get_column
+        $data = array_map(function($v1, $v2){
+            // merge to 1 array
+            return (object) array_merge((array) $v1, (array) $v2);
+        }, $data, $get_column);
+
+        // insert new template
+        $template = new ProjectsColumnsTemplate();
+        $template->id_project = $id_project;
+        $template->id_user = Auth::user()->id;
+        $template->name = $name;
+        $template->data = json_encode($data);
+        $template->save();
+
+    }
+    public function add(Request $request)
+    {
+        $data = $request->query();
+        $_id_project = $data['_id_project'];
+        unset($data['_id_project']);
+        unset($data['oper']);
+        unset($data['id']);
+        // SID-202305102001
+        if ($_id_project == 1) {
+            // project tower
+            $system_id = "TOW-" . date('Ymd-His');
+        }else if ($_id_project == 2) {
+            // project fiber
+            $system_id = "FIB-" . date('Ymd-His');
+        }else if ($_id_project == 3) {
+            // project subcon
+            $system_id = "SUB-" . date('Ymd-His');
+            // generate username with fullname
+            $data['username'] = strtolower(explode(' ', $data['fullname'])[0]) . date('ymd-His');
+            // generate password
+            $data['password'] = substr(md5(rand()), 0, 8);
+        }else if ($_id_project == 4) {
+            // project subcon
+            $system_id = "PT-" . date('Ymd-His');
+        }
+        $data['system_id'] = $system_id;
+        $to_insert = [
+            'system_id' => $system_id,
+        ];
+        // merge to to_insert
+        $data = array_merge($to_insert, $data);
+        // dd($to_insert);
+        // set system_id first array
+        // remove key set array index
+        // dd($data);
+        // $data = array_values($to_insert);
+        $project_data = new ProjectsData();
+        $project_data->system_id = $system_id;
+        $project_data->id_project = $_id_project;
+        $project_data->data = json_encode($data);
+        $project_data->save();
+        
+
+        if ($_id_project == 1 || $_id_project == 2) {
+            // get projects task name
+            $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();
+            // loop
+            foreach ($project_task_name as $item) {
+                // insert to project task
+                $project_task = new ProjectsTask();
+                $project_task->id_project = $_id_project;
+                $project_task->system_id = $system_id;
+                $project_task->task = $item->todo;
+                $project_task->milestone = $item->milestone;
+                $project_task->active = $item->default_active;
+                $project_task->category = $item->category;
+                $project_task->save();
+            }
+        } else if ($_id_project == 3) {
+            //  insert to subcon_user
+            $subcon_user = new SubconUser();
+            $subcon_user->username = $data['username'];
+            $subcon_user->password = $data['password'];
+            $subcon_user->role = strtolower($data['role']);
+            $subcon_user->project_id = $project_data->id;
+            $subcon_user->save();
+        }
+
+    }
+    public function add_column(Request $request)
+    {
+        $data = $request->post();
+        $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $column = json_decode($get_column->data);
+
+        if (in_array($data['data']['name'], array_column($column, 'name'))) {
+            return response()->json([
+                'message' => 'Name already exist'
+            ], 400);
+        }
+        $column[] = (object) $data['data'];
+        // dd($column);
+        // $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $get_column->data = json_encode($column);
+        $get_column->save();
+        return response($get_column);
+    }
+    public function update_column(Request $request)
+    {
+        $data = $request->post();
+        $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $column = json_decode($get_column->data);
+        // search by name
+        $column = array_map(function($v)use($data){
+            if($v->name == $data['name']){
+                // delete all $v and replace with $data['data']
+                $v = (object) $data['data'];
+            }
+            return $v;
+        }, $column);
+        $get_column->data = json_encode($column);
+        $get_column->save();
+        return response($get_column);
+    }
+    // function array_move(arr, old_index, new_index) {
+    //     if (new_index >= arr.length) {
+    //         var k = new_index - arr.length + 1;
+    //         while (k--) {
+    //             arr.push(undefined);
+    //         }
+    //     }
+    //     arr.splice(new_index, 0, arr.splice(old_index, 1)[0]);
+    //     return arr; // for testing
+    // };
+    // to php
+    
+    public function move_up_column(Request $request)
+    {
+        $data = $request->post();
+        $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $column = json_decode($get_column->data);
+        // search and get index of name
+        $index = array_search($data['name'], array_column($column, 'name'));
+        $index_replaced = $index - 1;
+        // -1 index and +1 index
+        $new = $column;
+        $new[$index - 1] = $column[$index];
+        $new[$index] = $column[$index - 1];
+
+        $get_column->data = json_encode($new);
+        $get_column->save();
+        return response($get_column);
+    }
+
+    public function move_down_column(Request $request)
+    {
+        $data = $request->post();
+        $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $column = json_decode($get_column->data);
+        // search and get index of name
+        $index = array_search($data['name'], array_column($column, 'name'));
+        $index_replaced = $index - 1;
+        // -1 index and +1 index
+        $new = $column;
+        $new[$index + 1] = $column[$index];
+        $new[$index] = $column[$index + 1];
+
+        $get_column->data = json_encode($new);
+        $get_column->save();
+        return response($get_column);
+    }
+    public function delete_column(Request $request)
+    {
+        $id = $request->get('id');
+        $name = $request->get('name');
+        $get_column = ProjectsColumn::where('id', $id)->first();
+        $column = json_decode($get_column->data);
+        $column = array_filter($column, function($v)use($name){
+            return $v->name != $name;
+        });
+
+        $column = array_values($column);
+
+        // dd($column);
+        // $get_column = ProjectsColumn::where('id', $data['id'])->first();
+        $get_column->data = json_encode($column);
+        $get_column->save();
+        return response($get_column);
+    }
+    public function column(Request $request)
+    {
+        $id = $request->id;
+        $project_column = ProjectsColumn::where('id', $id)->first()->data;
+        return response($project_column);
+    }
+
+    // update
+    public function update(Request $request)
+    {   
+        $data = $request->query();
+        $id_project = $data['_id_project'];
+        $system_id = $data['system_id'];
+        unset($data['id']);
+        unset($data['_id_project']);
+        unset($data['oper']);
+        $project_data = ProjectsData::where([
+            'id_project' => $id_project,
+            'system_id' => $system_id
+        ])->first();
+        if (@$data['project_type']) {
+            $task = ProjectsTask::where('system_id', $system_id)->get();
+            foreach ($task as $item) {
+                if ($data['project_type'] == 'CME' && $item->category == 'colocation') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'CME' && $item->category == 'cme') {
+                    $item->active = 1;
+                }else if ($data['project_type'] == 'CME' && $item->category == 'sitac') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'COLO' && $item->category == 'cme') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'COLO' && $item->category == 'sitac') {
+                    $item->active = 0;
+                }else if ($data['project_type'] == 'COLO' && $item->category == 'colocation') {
+                    $item->active = 1;
+                }else if ($data['project_type'] == 'Turnkey' && $item->category == 'cme') {
+                    $item->active = 1;
+                }else if ($data['project_type'] == 'Turnkey' && $item->category == 'sitac') {
+                    $item->active = 1;
+                }else if ($data['project_type'] == 'Turnkey' && $item->category == 'colocation') {
+                    $item->active = 0;
+                }
+                $item->save();
+            }
+        }
+        // remove . from $data['po_in']
+        $data['po_in'] = str_replace('.', '', @$data['po_in']);
+        // calculate po_in with top_1 % and save to amount_top_1
+        if (@$data['po_in'] && @$data['top_1']) { $data['amount_top_1'] = (int) $data['po_in'] * str_replace('%', '', $data['top_1']) / 100; }
+        if (@$data['po_in'] && @$data['top_2']) { $data['amount_top_2'] = (int) $data['po_in'] * str_replace('%', '', $data['top_2']) / 100; }
+        if (@$data['po_in'] && @$data['top_3']) { $data['amount_top_3'] = (int) $data['po_in'] * str_replace('%', '', $data['top_3']) / 100; }
+        if (@$data['po_in'] && @$data['top_4']) { $data['amount_top_4'] = (int) $data['po_in'] * str_replace('%', '', $data['top_4']) / 100; }
+        if (@$data['po_in'] && @$data['top_5']) { $data['amount_top_5'] = (int) $data['po_in'] * str_replace('%', '', $data['top_5']) / 100; }
+        if (@$data['po_in'] && @$data['top_6']) { $data['amount_top_6'] = (int) $data['po_in'] * str_replace('%', '', $data['top_6']) / 100; }
+
+        if (@$data['po_in'] && @$data['term_1']) { $data['invoice_amount_term_1'] = (int) $data['po_in'] * str_replace('%', '', $data['term_1']) / 100; }
+        if (@$data['po_in'] && @$data['term_2']) { $data['invoice_amount_term_2'] = (int) $data['po_in'] * str_replace('%', '', $data['term_2']) / 100; }
+        if (@$data['po_in'] && @$data['term_3']) { $data['invoice_amount_term_3'] = (int) $data['po_in'] * str_replace('%', '', $data['term_3']) / 100; }
+        if (@$data['po_in'] && @$data['term_4']) { $data['invoice_amount_term_4'] = (int) $data['po_in'] * str_replace('%', '', $data['term_4']) / 100; }
+        if (@$data['po_in'] && @$data['term_5']) { $data['invoice_amount_term_5'] = (int) $data['po_in'] * str_replace('%', '', $data['term_5']) / 100; }
+        if (@$data['po_in'] && @$data['term_6']) { $data['invoice_amount_term_6'] = (int) $data['po_in'] * str_replace('%', '', $data['term_6']) / 100; }
+
+        $this->log_row($id_project, $system_id, $data, $project_data->data);
+        $project_data->data = json_encode($data);
+        $project_data->save();
+
+        return response()->json(['success' => true]);
+    }
+    public function delete(Request $request)
+    {   
+        $data = $request->query();
+        $id_project = $data['_id_project'];
+        $system_id = $data['system_id'];
+        
+        $project_data = ProjectsData::where([
+            'id_project' => $id_project,
+            'system_id' => $system_id
+        ])->first();
+        $project_data->deleted = true;
+        $project_data->save();
+        return response()->json(['success' => true]);
+    }
+
+    public function log_row($id_project, $system_id, $new_data, $old_data)
+    {
+        $original = (array) json_decode($old_data);
+        // original to array
+        $diff = array_diff_assoc($new_data, $original);
+        $before_log = [];
+        $after_log = [];
+        if ($diff) {
+            foreach ($diff as $key => $value) {
+                $before_log[$key] = @$original[$key] ? $original[$key] : null;
+                $after_log[$key] = $value;
+            }
+        }
+        $projects_log = new ProjectsLog();
+        $projects_log->id_user = Auth::user()->id;
+        $projects_log->id_project = $id_project;
+        $projects_log->system_id = $system_id;
+        $projects_log->before = json_encode($before_log);
+        $projects_log->after = json_encode($after_log);
+        $projects_log->save();
+        return true;
+    }
+
+    public function get_project($id_user, $role)
+    {
+        $data = [];
+        // where exclude 3
+        $projects = ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->get();
+        foreach ($projects as $item) {
+            $item->data = json_decode($item->data);
+            $item->owner = json_decode($item->owner);
+            $item->subcon = json_decode($item->subcon);
+            if ($item->id_project == 2) {
+                if ($role == 'subcon') {
+                    if ($item->subcon == null) {
+                        continue;
+                    }
+                    foreach ($item->subcon as $key => $value) {
+                        if ($value == $id_user) {
+                            $item->todo = ProjectsTask::where('system_id', $item->system_id)->get();
+                            $data[] = $item;
+                        }
+                    }
+                }else if ($role == 'owner') {
+                    if ($item->owner == null) {
+                        continue;
+                    }
+                    foreach ($item->owner as $key => $value) {
+                        if ($value == $id_user) {
+                            $item->todo = ProjectsTask::where('system_id', $item->system_id)->get();
+                            $data[] = $item;
+                        }
+                    }
+                }
+            }else if ($item->id_project == 1) {
+                $found = false;
+                if ($role == 'subcon') {
+                    $item->subcon_cme = json_decode($item->subcon_cme);
+                    if ($item->subcon_cme != null) {
+                        foreach ($item->subcon_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'cme',
+                                    'active' => 1
+                                ])->get();
+                                if (count($item->todo) == 0) {
+                                    $item->todo = ProjectsTask::where([
+                                        'system_id' => $item->system_id,
+                                        'category' => 'colocation',
+                                        'active' => 1
+                                    ])->get();
+                                }
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_sitac = json_decode($item->subcon_sitac);
+                    if ($item->subcon_sitac != null) {
+                        foreach ($item->subcon_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'sitac'
+                                ])->get();
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                }else if ($role == 'owner') {
+                    $item->owner_cme = json_decode($item->owner_cme);
+                    if ($item->owner_cme != null) {
+                        foreach ($item->owner_cme as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'cme';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'cme',
+                                    'active' => 1
+                                ])->get();
+                                if (count($item->todo) == 0) {
+                                    $item->todo = ProjectsTask::where([
+                                        'system_id' => $item->system_id,
+                                        'category' => 'colocation',
+                                        'active' => 1
+                                    ])->get();
+                                }
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_sitac = json_decode($item->owner_sitac);
+                    if ($item->owner_sitac != null) {
+                        foreach ($item->owner_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'sitac';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'sitac'
+                                ])->get();
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return response([
+            'status' => 200,
+            'data' => $data
+        ]);
+    }
+    
+    public function detail_project($id)
+    {
+        // where id_project 1 & 2
+        $projects = ProjectsTask::where('id', $id)->first();
+        $projects->data = json_decode($projects->data);
+        return response($projects);
+        
+    }
+    public function upload_project($id)
+    {
+        // get files[] payload
+        $files = $_FILES['files'];
+        $type = $_POST['type'];
+        $milestone = $_POST['milestone'];
+        $system_id = $_POST['system_id'];
+        $data = '';
+        foreach ($files['name'] as $key => $value) {
+            $name = $files['name'][$key];
+            // get extension
+            $ext = explode('.', $name);
+            $ext = end($ext);
+            
+            $path = storage_path('projects/'.$type.'/'.$system_id.'/'.$milestone);
+            if (!File::exists($path)) {
+                // create folder
+                File::makeDirectory($path, 0777, true, true);
+            }
+            $filename = $milestone.'_'. $system_id . '_' .Date('YmdHis'). '.' .$ext;
+
+            // move file to storage
+            move_uploaded_file($files['tmp_name'][$key], $path.'/'.$filename);
+            $data .= $filename.',';
+        }
+
+        $projects = ProjectsTask::where('id', $id)->first();
+        $projects->attachment .= $data;
+        $projects->upload_date = Date('Y-m-d H:i:s');
+        $projects->save();
+
+        return response($projects);
+    }
+
+    public function status(Request $request)
+    {
+        // where id_project 1 || 2
+        $data = ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->get();
+        foreach ($data as $item) {
+            $item->data = json_decode($item->data);
+            $item->task = ProjectsTask::where([
+                'system_id' => $item->system_id,
+                'status' => 'INPROGRESS'
+            ])->first();
+            // decline
+        }
+        $return = [
+            'data' => $data,
+            'task' => ProjectsTaskName::get()
+        ];
+        // 
+        return response()->json($return);
+    }
+    
+    public function tp(Request $request)
+    {
+        // ProjectsColumn
+        $data = ProjectsColumn::where('id', 1)->first();
+        $data->data = json_decode($data->data);
+        $tp = [];
+        foreach ($data->data as $item) {
+            if ($item->name == 'tp') {
+                // Protelindo:Protelindo; Indosat:Indosat; Colo:Colo; Centratama:Centratama; TBG:TBG
+                // dd($item->editoptions->value);
+                // split to array
+                $tp = explode(';', $item->editoptions->value);
+                // remove after : 
+                foreach ($tp as $key => $value) {
+                    // remove first space
+                    $tp[$key] = explode(':', ltrim($value))[0];
+                }
+            }
+        }
+        return response()->json($tp);
+        
+    }
+    
+    public function project_type(Request $request)
+    {
+        // ProjectsColumn
+        $data = ProjectsColumn::where('id', 1)->first();
+        $data->data = json_decode($data->data);
+        $project_type = [];
+        foreach ($data->data as $item) {
+            if ($item->name == 'project_type') {
+                $project_type = explode(';', $item->editoptions->value);
+                // remove after : 
+                foreach ($project_type as $key => $value) {
+                    // remove first space
+                    $project_type[$key] = explode(':', ltrim($value))[0];
+                }
+            }
+        }
+        return response()->json($project_type);
+        
+    }
+
+    public function achievement(Request $request)
+    {
+        $tp = $request->tp;
+        $id_project = $request->id_project;
+        $date = $request->date;
+
+        $taskName = ProjectsTaskName::where('id_project', $id_project)->get();
+        // get range week from start to end
+        $week_first = Date('W', strtotime($date. '-01'));
+        $week_last = Date('W', strtotime($date. '-'.Date('t', strtotime($date))));
+        // from week_last - week_first to array week
+        $week = [];
+        for ($i=$week_first; $i <= $week_last; $i++) { 
+            $week[] = $i;
+        }
+        $data = ProjectsData::where('id_project', $id_project)->get();
+        $return = [];
+        foreach ($taskName as $item) {
+            // loop week 
+            $weeks = [];
+            foreach ($week as $item_date) {
+                $weeks[] = [
+                    'week' => $item_date,
+                    'plan' => 0,
+                    'actual' => 0,
+                    'gap' => 0,
+                    'progress' => 0
+                ];
+            }
+            $plan = 0;
+            $actual = 0;
+            foreach ($data as $item2) {
+                // check tp from $item2->data
+                $check = json_decode($item2->data, true);
+                // $item2->data->tp if same with tp
+                if ($check['tp'] != $tp) {
+                    continue;
+                }
+                // ProjectTask where date range
+                // task where plan_date & actual_date
+                $task = ProjectsTask::where([
+                    'system_id' => $item2->system_id,
+                    'category' => $item->category,
+                    'active' => 1
+                ])->whereBetween('plan_date', [
+                    $date.'-01', 
+                    $date. Date('-t', strtotime($date))
+                ])->get();
+                if (!$task) {
+                    continue;
+                }
+                foreach ($task as $item3) {
+                    if ($item->milestone == $item3->milestone && $item->category == $item3->category) {
+                        // check if weeks in plan_date 
+                        if (@$item3->plan_date) {
+                            if (in_array(Date('W', strtotime($item3->plan_date)), $week)) {
+                                foreach ($weeks as $key => $value) {
+                                    if ($value['week'] == Date('W', strtotime($item3->plan_date))) {
+                                        $weeks[$key]['plan']++;
+                                    }
+                                }
+                            }
+                            $plan++;
+                        }
+                        if (@$item3->actual_date) {
+                            if (in_array(Date('W', strtotime($item3->plan_date)), $week)) {
+                                foreach ($weeks as $key => $value) {
+                                    if ($value['week'] == Date('W', strtotime($item3->plan_date))) {
+                                        $weeks[$key]['actual']++;
+                                        
+                                    }
+                                }
+                            }
+                            $actual++;
+                        }
+                    }
+                }
+            }
+            $progress = 0;
+            if ($plan != 0) {
+                $progress = round(($actual / $plan) * 100, 2);
+            }
+            // check $weeks gap and progress
+            foreach ($weeks as $key => $value) {
+                $weeks[$key]['gap'] = $value['plan'] - $value['actual'];
+                if ($value['plan'] != 0) {
+                    $weeks[$key]['progress'] = round(($value['actual'] / $value['plan']) * 100, 2);
+                }
+            }
+            $return[] = [
+                "milestone" => $item->milestone,
+                "plan" => $plan,
+                "actual" => $actual,
+                "gap" => $plan - $actual,
+                "progress" => $progress,
+                "weeks" => $weeks
+            ];
+        }
+        // 
+        return response()->json([
+            'data' => $return,
+            'week' => $week,
+            'month' => Date('F', strtotime($date)),
+        ]);
+    }
+
+    public function acceptance(Request $request)
+    {
+        $tp = $request->tp;
+        $id_project = $request->id_project;
+        $date = $request->date;
+
+        // get range week from start to end
+        $week_first = Date('W', strtotime($date. '-01'));
+        $week_last = Date('W', strtotime($date. '-'.Date('t', strtotime($date))));
+        // from week_last - week_first to array week
+        $week = [];
+        for ($i=$week_first; $i <= $week_last; $i++) { 
+            $week[] = $i;
+        }
+        $data = ProjectsData::where('id_project', $id_project)->get();
+        $return = [];
+
+        // get acceptance
+        $data_acceptance = [];
+        // loop 6x 
+        for ($i=1; $i <= 6; $i++) { 
+            $weeks = [];
+            foreach ($week as $item_date) {
+                $weeks[] = [
+                    'week' => $item_date,
+                    'plan' => 0,
+                    'invoice' => 0
+                ];
+            }
+            $acceptance = [
+                "name" => "Term ".$i,
+                "plan" => 0,
+                "invoice" => 0,
+                "outstanding" => 0,
+                "weeks" => []
+            ];
+            foreach ($data as $item) {
+                $data = @json_decode($item->data, true) ? json_decode($item->data, true) : [];
+                if (@$data['tp'] == $tp) {
+                    $check_task = ProjectsTask::where([
+                        'system_id' => $item->system_id,
+                        'status' => 'COMPLETED',
+                        'active' => 1
+                    ])->orderBy('plan_date', 'desc')->first();
+                    // if not empty 
+                    if ($check_task) {
+                        // $data->amount_top_1
+                        if (@$data['amount_top_'.$i]) {
+                            $acceptance['plan'] += (int) $data['amount_top_'.$i];
+                        }
+                        if (@$data['invoice_amount_term_'.$i]) {
+                            $acceptance['invoice'] += (int) $data['invoice_amount_term_'.$i];
+                            $acceptance['outstanding'] += (int) $data['amount_top_'.$i] - (int) $data['invoice_amount_term_'.$i];
+                        }
+                        // add week
+                        if (in_array(Date('W', strtotime($check_task->plan_date)), $week)) {
+                            foreach ($weeks as $key => $value) {
+                                if ($value['week'] == Date('W', strtotime($check_task->plan_date))) {
+                                    $weeks[$key]['plan'] += (int) (@$data['amount_top_'.$i] ? $data['amount_top_'.$i] : 0);
+                                    $weeks[$key]['invoice'] += (int) (@$data['invoice_amount_term_'.$i] ? $data['invoice_amount_term_'.$i] : 0);
+                                }
+                            }
+                        }
+                    }
+                }
+                // print_r("\n DONE");die;
+
+            }
+            $acceptance['weeks'] = $weeks;
+            $data_acceptance[] = $acceptance;
+        }
+
+        return response()->json([
+            'data' => $data_acceptance,
+            'week' => $week,
+            'month' => Date('F', strtotime($date)),
+        ]);
+    }
+}
