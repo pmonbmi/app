@@ -23,7 +23,7 @@ class ProjectsController extends Controller
     {
         $id = $request->id;
         $rows = $request->rows;
-        $filters = @$request->filters ? json_decode($request->filters) : '';
+        $page = $request->page;
         $template = $request->template;
         if (@$template == "false" || @$template == false || @$template == null || @$template == 'null') {
             $project_column = json_decode(ProjectsColumn::where('id', $id)->first()->data);
@@ -40,22 +40,22 @@ class ProjectsController extends Controller
         $project_column = array_map(function ($v) {
             return $v->name;
         }, $project_column);
-        
-        $project_data = ProjectsData::where([
-            'id_project' => $id,
-            'deleted' => false
-        ])->orderBy('id', 'desc')->limit($rows)->get();
+
+        if ($id == 3 || $id == 4) {
+            $project_data = ProjectsData::where([
+                'id_project' => $id,
+                'deleted' => false
+            ])->orderBy('id', 'desc')->get();
+        } else {
+            $project_data = ProjectsData::where([
+                'id_project' => $id,
+                'deleted' => false
+            ])->orderBy('id', 'desc')->limit($rows)->offset(($page - 1) * $rows)->get();
+        }
         $result = [];
         $subcons = [];
         foreach ($project_data as $item) {
             $data = json_decode($item->data);
-            if(@$filters->rules){
-                $data = (array)$data;
-                if(strtolower($filters->rules[0]->data) != strtolower($data[$filters->rules[0]->field])){
-                    continue;
-                }
-                $data = (object)$data;
-            }
             if ($id == 3) {
                 if (@$data->role == 'Subcon') {
                     $assign = json_decode($item->subcon);
@@ -235,16 +235,16 @@ class ProjectsController extends Controller
                     }
                     // sitac
                     $data = (array) $data;
-                    foreach($task as $item_task){
-                        if($item_task['is_import']){
+                    foreach ($task as $item_task) {
+                        if ($item_task['is_import']) {
                             $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['task'])));
                             $data[$names] = null;
                             $data[$names] = 'Done';
                             $data['week_' . $names] = 'Done';
                             $data['plan_' . $names] = 'Done';
                             $data['week_plan_' . $names] = 'Done';
-                        }else
-                        if($item_task['active']){
+                        } else
+                        if ($item_task['active']) {
                             $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['task'])));
                             $data[$names] = null;
                             if (@$item_task['actual_date']) {
@@ -296,7 +296,24 @@ class ProjectsController extends Controller
             $value = substr($value, 0, -1);
             $column[$key]->editoptions->value = $value;
         }
-        return response()->json($result);
+        // count all rows query
+        if ($id == 3 || $id == 4) {
+            $output = [
+                'columns' => $column,
+                'data' => $result,
+                'subcon' => $subcons
+            ];
+            return response()->json($output);
+        }
+        $all = ProjectsData::where('id_project', $id)->count();
+        return response()->json([
+            "records" => $all,
+            "page" => $page,
+            "total" => (int) ceil($all / $rows),
+            "rows" => $result,
+
+
+        ]);
     }
     public function list(Request $request)
     {
@@ -414,12 +431,12 @@ class ProjectsController extends Controller
         $_header = str_replace("\r\n", "", $_header);
         $header = explode(";", $_header);
         $body = [];
-        foreach($contents as $line) {
+        foreach ($contents as $line) {
             $line = str_replace("\r\n", "", $line);
             $body[] = explode(";", $line);
         }
         $processed = 0;
-        $unprocessed =0;
+        $unprocessed = 0;
 
         foreach ($body as $item) {
             if (count($header) != count($item)) {
@@ -432,7 +449,7 @@ class ProjectsController extends Controller
             //     'id_project' => $_id_project,
             //     'so_id' => $data['so_id']
             // ])->first();
-            
+
             // if ($check) {
             //     $unprocessed += 1;
             //     continue;
@@ -440,27 +457,26 @@ class ProjectsController extends Controller
 
             if ($_id_project == 1) {
                 $system_id = "TOW-" . date('Ymd-His') . "-" . rand(1000, 9999);
-
             } else if ($_id_project == 2) {
                 $system_id = "FIB-" . date('Ymd-His') . "-" . rand(1000, 9999);
             }
             $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();
             foreach ($project_task_name as $item) {
                 $type = '';
-                if($data['project_type'] == 'COLO'){
+                if ($data['project_type'] == 'COLO') {
                     $type = 'colocation';
-                }else{
+                } else {
                     $type = $data['project_type'];
                 }
                 $type = strtolower($type);
                 $status = 0;
-                if($item->category == $type){
+                if ($item->category == $type) {
                     $status = 1;
                 }
-                if($type == 'turnkey'){
-                    if($item->category == 'cme'){
+                if ($type == 'turnkey') {
+                    if ($item->category == 'cme') {
                         $status = 1;
-                    } else if($item->category == 'sitac'){
+                    } else if ($item->category == 'sitac') {
                         $status = 1;
                     }
                 }
@@ -485,9 +501,9 @@ class ProjectsController extends Controller
                 $_milestone = array_slice($data, 113);
                 $milestone = [];
                 $task = ProjectsTask::where('system_id', $system_id)->get();
-                foreach($task as $item){
+                foreach ($task as $item) {
                     $check_milestone_csv = @$_milestone[$item->task] ? $_milestone[$item->task] : '';
-                    if($check_milestone_csv != ''){
+                    if ($check_milestone_csv != '') {
                         ProjectsTask::where([
                             'task' => $item->task,
                             'system_id' => $system_id
@@ -497,7 +513,6 @@ class ProjectsController extends Controller
                     }
                 }
                 $data = array_merge($_data, $milestone);
-
             }
 
 
@@ -559,7 +574,7 @@ class ProjectsController extends Controller
         $project_data = new ProjectsData();
         $project_data->system_id = $system_id;
         $project_data->id_project = $_id_project;
-        if(@$data['so_id']){
+        if (@$data['so_id']) {
             $project_data->so_id = $data['so_id'];
         }
         $project_data->data = json_encode($data);
@@ -572,20 +587,20 @@ class ProjectsController extends Controller
             // loop
             foreach ($project_task_name as $item) {
                 $type = '';
-                if($data['project_type'] == 'COLO'){
+                if ($data['project_type'] == 'COLO') {
                     $type = 'colocation';
-                }else{
+                } else {
                     $type = $data['project_type'];
                 }
                 $type = strtolower($type);
                 $status = 0;
-                if($item->category == $type){
+                if ($item->category == $type) {
                     $status = 1;
                 }
-                if($type == 'turnkey'){
-                    if($item->category == 'cme'){
+                if ($type == 'turnkey') {
+                    if ($item->category == 'cme') {
                         $status = 1;
-                    } else if($item->category == 'sitac'){
+                    } else if ($item->category == 'sitac') {
                         $status = 1;
                     }
                 }
