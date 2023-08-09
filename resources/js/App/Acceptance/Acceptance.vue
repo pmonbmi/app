@@ -132,8 +132,8 @@ export default {
                 $('.listHeaderTable').html(`
                 <tr>
                     <th>Term</th>
-                    <th>Plan July</th>
-                    <th>Inv July</th>
+                    <th>Plan August</th>
+                    <th>Inv August</th>
                     <th>Outstanding</th>
                     ${res.data.month}
                     ${week}

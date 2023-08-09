@@ -57,7 +57,9 @@
 										<a class="dropdown-item" href="javascript:void(0)"
 											@click="$router.push({ name: 'Projects/LogProjects', params: { id: id_project } })"><i
 												class="ri-history-line align-bottom"></i> Log History</a>
-										<!-- change template -->
+										<a class="dropdown-item" href="javascript:void(0)" data-bs-target="#import"
+											data-bs-toggle="modal"><i class="ri-upload-cloud-line align-bottom"></i> Import
+											Data</a>
 										<a class="dropdown-item" href="javascript:void(0)" data-bs-toggle="modal"
 											data-bs-target="#addTemplate"><i class="ri-palette-line align-bottom"></i>
 											Create New Template</a>
@@ -103,8 +105,19 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-lg-12">
-					<div class="table-responsive" style="overflow: hidden;">
+				<div class="col-lg-12 loading-jqgrid-data">
+					<div class="card p-3">
+						<!-- loading with caption -->
+						<div class="text-center">
+							<div class="spinner-border text-primary" role="status">
+								<span class="visually-hidden">Loading...</span>
+							</div>
+							<div class="text-primary">Loading Data</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 jqgrid-data">
+					<div class="table-responsive">
 						<table id="grid-table"></table>
 						<div id="grid-pager"></div>
 					</div>
@@ -112,7 +125,6 @@
 			</div>
 		</div>
 		<!-- toolbar -->
-
 		<!-- Modal -->
 		<div class="modal fade" id="opsiSubconCme" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
 			aria-hidden="true">
@@ -159,7 +171,7 @@
 												<th scope="row">
 													<div class="form-check">
 														<input class="form-check-input" type="checkbox" value=""
-															:id="'subconcme'+item.id" @click="selectSubconCme(item.id)">
+															:id="'subconcme' + item.id" @click="selectSubconCme(item.id)">
 														<label class="form-check-label" :for="item.id"></label>
 													</div>
 												</th>
@@ -183,7 +195,8 @@
 
 								</div>
 								<div class="text-center mt-3">
-									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconCme() ">Clear Selected</button>
+									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconCme()">Clear
+										Selected</button>
 									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 									<button type="button" class="btn btn-primary" @click="saveSubconCme()">OK</button>
 								</div>
@@ -246,7 +259,7 @@
 												<th scope="row">
 													<div class="form-check">
 														<input class="form-check-input" type="checkbox" value=""
-															:id="'subconsitac'+item.id" @click="selectSubconSitac(item.id)">
+															:id="'subconsitac' + item.id" @click="selectSubconSitac(item.id)">
 														<label class="form-check-label" :for="item.id"></label>
 													</div>
 												</th>
@@ -270,7 +283,8 @@
 
 								</div>
 								<div class="text-center mt-3">
-									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconSitac() ">Clear Selected</button>
+									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconSitac()">Clear
+										Selected</button>
 									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 									<button type="button" class="btn btn-primary" @click="saveSubconSitac()">OK</button>
 								</div>
@@ -316,8 +330,8 @@
 									<tr class="text-nowrap" v-for="(item, index) in list_owner" :key="index">
 										<th scope="row">
 											<div class="form-check">
-												<input class="form-check-input" type="checkbox" value="" :id="'ownercme'+item.id"
-													@click="selectOwnerCme(item.id)">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'ownercme' + item.id" @click="selectOwnerCme(item.id)">
 												<label class="form-check-label" :for="item.id"></label>
 											</div>
 										</th>
@@ -341,7 +355,8 @@
 
 						</div>
 						<div class="text-center mt-3">
-							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerCme() ">Clear Selected</button>
+							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerCme()">Clear
+								Selected</button>
 							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 							<button type="button" class="btn btn-primary" @click="saveOwnerCme()">OK</button>
 						</div>
@@ -378,8 +393,8 @@
 									<tr class="text-nowrap" v-for="(item, index) in list_owner" :key="index">
 										<th scope="row">
 											<div class="form-check">
-												<input class="form-check-input" type="checkbox" value="" :id="'ownersitac'+item.id"
-													@click="selectOwnerSitac(item.id)">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'ownersitac' + item.id" @click="selectOwnerSitac(item.id)">
 												<label class="form-check-label" :for="item.id"></label>
 											</div>
 										</th>
@@ -403,7 +418,8 @@
 
 						</div>
 						<div class="text-center mt-3">
-							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerSitac() ">Clear Selected</button>
+							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerSitac()">Clear
+								Selected</button>
 							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 							<button type="button" class="btn btn-primary" @click="saveOwnerSitac()">OK</button>
 						</div>
@@ -436,10 +452,72 @@
 				</div>
 			</div>
 		</div>
+		<div class="modal fade" id="import" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Import Data</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body mt-2">
+						<div class="table-responsive">
+							<table class="table table-hover table-borderless table-striped align-middle mb-0">
+								<thead class="table-light">
+									<tr>
+										<th scope="col">File Name</th>
+										<th scope="col">Size</th>
+										<th scope="col">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr v-for="(file, index) in files" v-if="$refs.upload && !$refs.upload.uploaded">
+										<div class="d-flex align-items-center">
+											<div class="avatar-sm">
+												<div class="avatar-title bg-light text-secondary rounded fs-24">
+													<i class="ri-file-3-fill"></i>
+												</div>
+											</div>
+											<div class="ms-3 flex-grow-1">
+												<h5 class="fs-13 mb-0"><a href="javascript:void(0)" class="text-dark">{{
+													file.name }}</a>
+												</h5>
+											</div>
+										</div>
+										<td>{{
+											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB' : (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
+										}}</td>
+										<td>
+											<button type="button" class="btn btn-danger btn-sm"
+												@click="removeFile(index)"><i class="ri-delete-bin-7-line"></i></button>
+										</td>
+									</tr>
+									<tr v-if="$refs.upload && $refs.upload.uploaded">
+										<td colspan="3" class="text-center">No file selected</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<a href="/template-tower.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
+						<file-upload class="btn btn-sm btn-primary" ref="upload" v-model="files"
+							post-action="/api/projects/import" :multiple="true" :drop="true" :extensions="['csv']"
+							:data="{ _token: csrf_token, id_project: id_project }" @input-file="inputFile"
+							@input-filter="inputFilter">Upload File</file-upload>
+						<button class="btn btn-sm btn-success" v-show="!$refs.upload || !$refs.upload.active"
+							@click.prevent="$refs.upload.active = true" type="button">Start upload</button>
+						<button class="btn btn-sm btn-danger" v-show="$refs.upload && $refs.upload.active"
+							@click.prevent="$refs.upload.active = false" type="button">Stop upload</button>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div><!-- /.page-content -->
 </template>
 <script>
 var selRow
+import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
 export default {
@@ -447,12 +525,15 @@ export default {
 	data() {
 		return {
 			id_project: '1',
+			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
 			msg: "Welcome to Your Vue.js App",
 			project: null,
+			files: [],
 			toggle: false,
 			role: JSON.parse(localStorage.getItem('auth'))['role'],
 			layout_template: '',
 			list_layout_template: [],
+			loading: false,
 			template_name: '',
 			system_id_selected: '',
 			list_subcon: [],
@@ -462,7 +543,44 @@ export default {
 			rowid_selected: '',
 		};
 	},
+	components: {
+		'file-upload': VueUploadComponent,
+	},
 	methods: {
+		inputFile: function (newFile, oldFile) {
+			console.log(newFile)
+			if (newFile && oldFile && !newFile.active && oldFile.active) {
+				// Get response data
+				if (newFile.xhr) {
+					//  Get the response status code
+					$('#uploadModal').modal('hide');
+					this.getDataGrid();
+
+				}
+			}
+		},
+		removeFile(index) {
+			// remove from this.files 
+			this.files.splice(index, 1)
+		},
+		inputFilter: function (newFile, oldFile, prevent) {
+			if (newFile && !oldFile) {
+				// Filter non-image file
+				if (!/\.(csv)$/i.test(newFile.name)) {
+					this.$refs.upload.active = false
+					this.$refs.upload.active = true
+					alert('Your upload file is not valid. Only CSV files are allowed.')
+					return prevent()
+				}
+			}
+
+			// Create a blob field
+			newFile.blob = ''
+			let URL = window.URL || window.webkitURL
+			if (URL && URL.createObjectURL) {
+				newFile.blob = URL.createObjectURL(newFile.file)
+			}
+		},
 		saveSubconCme() {
 			$('#opsiSubconCme').modal('hide')
 			$('#opsiSubconCme').on('hidden.bs.modal', () => {
@@ -515,25 +633,25 @@ export default {
 			$('#ownercme' + id).prop('checked', true);
 			this.selected_owner = id
 		},
-		getSubconCme(system_id='') {
+		getSubconCme(system_id = '') {
 			Subcon.get('Subcon').then(res => {
 				this.list_subcon = res.data
 			})
 			this.system_id_selected = system_id
 		},
-		getOwnerCme(system_id='') {
+		getOwnerCme(system_id = '') {
 			Subcon.get('Waspang').then(res => {
 				this.list_owner = res.data
 			})
 			this.system_id_selected = system_id
 		},
-		getSubconSitac(system_id='') {
+		getSubconSitac(system_id = '') {
 			Subcon.get('Subcon').then(res => {
 				this.list_subcon = res.data
 			})
 			this.system_id_selected = system_id
 		},
-		getOwnerSitac(system_id='') {
+		getOwnerSitac(system_id = '') {
 			Subcon.get('Waspang').then(res => {
 				this.list_owner = res.data
 			})
@@ -549,26 +667,25 @@ export default {
 			$(document).on("click", ".opsiOwnerCme", function () { var systemid = $(this).data('systemid'); _this.getOwnerCme(systemid) });
 			$(document).on("click", ".opsiSubconSitac", function () { var systemid = $(this).data('systemid'); _this.getSubconSitac(systemid) });
 			$(document).on("click", ".opsiOwnerSitac", function () { var systemid = $(this).data('systemid'); _this.getOwnerSitac(systemid) });
-			function subcon_cme( cellvalue, options, rowObject, action, actionOptions, rowdata ) {
+			function subcon_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
 				var text = (cellvalue.subcon_cme ? cellvalue.subcon_cme : '<span class="text-muted">Select Subcon CME</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiSubconCme" data-bs-toggle="modal"  data-bs-target="#opsiSubconCme" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+				return '<a href="#" class="btn btn-sm btn-light opsiSubconCme" data-bs-toggle="modal"  data-bs-target="#opsiSubconCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				console.log(cellvalue)
 				var text = (cellvalue.owner_cme ? cellvalue.owner_cme : '<span class="text-muted">Select Owner CME</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiOwnerCme" data-bs-toggle="modal"  data-bs-target="#opsiOwnerCme" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+				return '<a href="#" class="btn btn-sm btn-light opsiOwnerCme" data-bs-toggle="modal"  data-bs-target="#opsiOwnerCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
-			function subcon_sitac( cellvalue, options, rowObject, action, actionOptions, rowdata ) {
+			function subcon_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
 				var text = (cellvalue.subcon_sitac ? cellvalue.subcon_sitac : '<span class="text-muted">Select Subcon SITAC</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconSitac" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
 				var text = (cellvalue.owner_sitac ? cellvalue.owner_sitac : '<span class="text-muted">Select Owner SITAC</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiOwnerSitac" data-bs-toggle="modal"  data-bs-target="#opsiOwnerSitac" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+				return '<a href="#" class="btn btn-sm btn-light opsiOwnerSitac" data-bs-toggle="modal"  data-bs-target="#opsiOwnerSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function text_green(cellvalue, options, rowObject, action, actionOptions, rowdata) {
 				cellvalue = (cellvalue ? cellvalue : '<span class="text-muted">No Data</span>')
-				return '<span class="text-success">'+cellvalue+'</span>';
+				return '<span class="text-success">' + cellvalue + '</span>';
 			}
 			function to_currency(cellvalue, options, rowObject, action, actionOptions, rowdata) {
 				cellvalue = (cellvalue ? cellvalue : 0)
@@ -603,7 +720,7 @@ export default {
 						}
 						// editRow without focus on first editable field
 						// oninput/onchange will trigger automatically
-						jQuery(grid_selector).jqGrid('editRow',id 
+						jQuery(grid_selector).jqGrid('editRow', id
 							, {
 								keys: true,
 								oneditfunc: function () {
@@ -674,10 +791,14 @@ export default {
 				showQuery: true
 			});
 		},
-		refreshGrid() {
+		async refreshGrid() {
+			$('.loading-jqgrid-data').removeClass('d-none');
+			$('.jqgrid-data').addClass('d-none');
 			$('.btn-action').addClass('d-none'); selRow = null;
-			Projects.get(this.id_project, this.layout_template).then((res) => {
+			await Projects.get(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
+				$('.loading-jqgrid-data').addClass('d-none');
+				$('.jqgrid-data').removeClass('d-none');
 				$("#grid-table").jqGrid('setGridParam', {
 					data: this.project.data,
 					datatype: "local",
@@ -887,15 +1008,22 @@ export default {
 				// this.template_name = ''
 			});
 			$('#addTemplate').modal('hide')
-		}
+		},
 	},
 	created() {
+
+		$('.loading-jqgrid-data').removeClass('d-none');
+		$('.jqgrid-data').addClass('d-none');
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
-		Projects.get(this.id_project, this.layout_template).then((res) => {
-			this.project = res.data;
-			this.getDataGrid();
-			sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
-		});
+		setTimeout(() => {
+			Projects.get(this.id_project, this.layout_template).then((res) => {
+				$('.loading-jqgrid-data').addClass('d-none');
+				$('.jqgrid-data').removeClass('d-none');
+				this.project = res.data;
+				this.getDataGrid();
+				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
+			});
+		}, 300);
 		this.getTemplate()
 	},
 };

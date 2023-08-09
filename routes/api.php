@@ -74,6 +74,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::put('/column', [ProjectsController::class, 'update_column']);
         Route::put('/column/up', [ProjectsController::class, 'move_up_column']);
         Route::put('/column/down', [ProjectsController::class, 'move_down_column']);
+        Route::post('/import', [ProjectsController::class, 'import_data']);
         Route::get('/add', [ProjectsController::class, 'add']);
         Route::get('/update', [ProjectsController::class, 'update']);
         Route::get('/delete', [ProjectsController::class, 'delete']);

@@ -33,7 +33,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ pta }}</h2>
+                                                <h2 class="mb-0">{{ pta | toCurrency }}</h2>
                                             </div>
                                         </div>
                                     </div>
@@ -48,7 +48,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ pfa }}</h2>
+                                                <h2 class="mb-0">{{ pfa | toCurrency }}</h2>
                                                 </h2>
                                             </div>
                                         </div>
@@ -64,7 +64,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ pt }}</h2>
+                                                <h2 class="mb-0">{{ pt | toCurrency }}</h2>
                                             </div>
                                         </div>
                                     </div>
@@ -79,7 +79,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ pf }}</h2>
+                                                <h2 class="mb-0">{{ pf | toCurrency }}</h2>
                                             </div>
                                         </div>
                                     </div>
@@ -97,7 +97,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ ptf }}</h2>
+                                                <h2 class="mb-0">{{ ptf | toCurrency }}</h2>
 
                                             </div>
                                         </div>
@@ -113,7 +113,7 @@
                                                 <i class="ri-pulse-line display-6 text-muted"></i>
                                             </div>
                                             <div class="flex-grow-1 ms-3">
-                                                <h2 class="mb-0">{{ pff }}</h2>
+                                                <h2 class="mb-0">{{ pff | toCurrency }}</h2>
                                             </div>
                                         </div>
                                     </div>
@@ -293,7 +293,11 @@ export default {
             newLt: 0,
             newLng: 0,
             locations: [
-                { name: 'Jakarta', position: [-6.1753924, 106.8271528] }
+                // { name: 'Jakarta', position: [-6.1753924, 106.8271528] },
+                // { name: 'Bogor', position: [-6.597147, 106.806038] },
+                // { name: 'Depok', position: [-6.402484, 106.794241] },
+                // { name: 'Tangerang', position: [-6.178306, 106.631889] },
+                // { name: 'Bekasi', position: [-6.238269, 106.975573] },
             ],
             // icon: L.icon({ iconUrl: "null", }),
         };

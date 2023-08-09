@@ -10,6 +10,17 @@ Vue.use(VueApexCharts)
 Vue.component('apexchart', VueApexCharts)
 
 
+// filter to currency idr
+Vue.filter('toCurrency', function (value) {
+    if (typeof value !== "number") {
+        return value;
+    }
+    var formatter = new Intl.NumberFormat('id-ID')
+    return formatter.format(value);
+});
+// example
+// {{ 100000 | currency }}
+
 import { LMap, LTileLayer, LMarker } from 'vue2-leaflet';
 import 'leaflet/dist/leaflet.css';
 

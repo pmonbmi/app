@@ -57,7 +57,9 @@
 										<a class="dropdown-item" href="javascript:void(0)"
 											@click="$router.push({ name: 'Projects/LogProjects', params: { id: id_project } })"><i
 												class="ri-history-line align-bottom"></i> Log History</a>
-										<!-- change template -->
+										<a class="dropdown-item" href="javascript:void(0)" data-bs-target="#import"
+											data-bs-toggle="modal"><i class="ri-upload-cloud-line align-bottom"></i> Import
+											Data</a>
 										<a class="dropdown-item" href="javascript:void(0)" data-bs-toggle="modal"
 											data-bs-target="#addTemplate"><i class="ri-palette-line align-bottom"></i>
 											Create New Template</a>
@@ -103,8 +105,19 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-lg-12">
-					<div class="table-responsive" style="overflow: hidden;">
+				<div class="col-lg-12 loading-jqgrid-data">
+					<div class="card p-3">
+						<!-- loading with caption -->
+						<div class="text-center">
+							<div class="spinner-border text-primary" role="status">
+								<span class="visually-hidden">Loading...</span>
+							</div>
+							<div class="text-primary">Loading Data</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 jqgrid-data">
+					<div class="table-responsive">
 						<table id="grid-table"></table>
 						<div id="grid-pager"></div>
 					</div>
@@ -112,14 +125,13 @@
 			</div>
 		</div>
 		<!-- toolbar -->
-
 		<!-- Modal -->
-		<div class="modal fade" id="opsiSubcon" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+		<div class="modal fade" id="opsiSubconCme" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
 			aria-hidden="true">
 			<div class="modal-dialog modal-xl" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="exampleModalLabel">Select Subcon</h5>
+						<h5 class="modal-title" id="exampleModalLabel">Select Subcon CME</h5>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
@@ -139,49 +151,6 @@
 						</ul>
 						<div class="tab-content text-muted">
 							<div class="tab-pane active show" id="personal-resources" role="tabpanel">
-								<!-- <div class="row">
-									<div class="form-group col-4 row">
-										<label for="resource" class="col-sm-4 text-right col-form-label">Resource</label>
-										<div class="col-sm-8">
-											<input type="email" class="form-control mt-1 form-control-sm" id="resource"
-												placeholder=" Enter Your Email Address ">
-										</div>
-									</div>
-									<div class="form-group col-4 row">
-										<label for="assignment"
-											class="col-sm-4 text-right col-form-label">Assignment</label>
-										<div class="col-sm-8">
-											<input type="email" class="form-control mt-1 form-control-sm" id="assignment"
-												placeholder=" Enter Your Email Address ">
-										</div>
-									</div>
-									<div class="form-group col-4 row">
-										<label for="resource_type" class="col-sm-4 text-right col-form-label">Resource
-											Type</label>
-										<div class="col-sm-8">
-											<input type="email" class="form-control mt-1 form-control-sm" id="resource_type"
-												placeholder=" Enter Your Email Address ">
-										</div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="form-group col-4 row">
-										<label for="resource" class="col-sm-4 text-right col-form-label">Resource
-											Gr..</label>
-										<div class="col-sm-8">
-											<input type="email" class="form-control mt-1 form-control-sm" id="resource"
-												placeholder=" Enter Your Email Address ">
-										</div>
-									</div>
-								</div>
-								<div class="row mt-3">
-									<div class="col-12 text-left">
-										<button class="btn btn-sm btn-primary"><i class="ri-search-line align-middle"></i>
-											Search Filter</button>
-										<button class="btn btn-sm btn-light"><i class="ri-restart-line align-middle"></i>
-											Reset</button>
-									</div>
-								</div> -->
 								<div class="table-responsive mt-4">
 									<table class="table align-middle mb-0">
 										<thead class="table-light table-nowrap">
@@ -202,7 +171,7 @@
 												<th scope="row">
 													<div class="form-check">
 														<input class="form-check-input" type="checkbox" value=""
-															:id="item.id" @click="selectSubcon(item.id)">
+															:id="'subconcme' + item.id" @click="selectSubconCme(item.id)">
 														<label class="form-check-label" :for="item.id"></label>
 													</div>
 												</th>
@@ -226,9 +195,10 @@
 
 								</div>
 								<div class="text-center mt-3">
-									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubcon() ">Clear Selected</button>
+									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconCme()">Clear
+										Selected</button>
 									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-									<button type="button" class="btn btn-primary" @click="saveSubcon()">OK</button>
+									<button type="button" class="btn btn-primary" @click="saveSubconCme()">OK</button>
 								</div>
 							</div>
 							<div class="tab-pane" id="group-resources" role="tabpanel">
@@ -244,12 +214,100 @@
 				</div>
 			</div>
 		</div>
-		<div class="modal fade" id="opsiOwner" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+		<div class="modal fade" id="opsiSubconSitac" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
 			aria-hidden="true">
 			<div class="modal-dialog modal-xl" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="exampleModalLabel">Select Owner</h5>
+						<h5 class="modal-title" id="exampleModalLabel">Select Subcon SITAC</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<ul class="nav nav-tabs nav-justified mb-3" role="tablist">
+							<li class="nav-item" role="presentation">
+								<a class="nav-link active" data-bs-toggle="tab" href="#personal-resources" role="tab"
+									aria-selected="true">
+									Personal Resources
+								</a>
+							</li>
+							<li class="nav-item" role="presentation">
+								<a class="nav-link" data-bs-toggle="tab" href="#group-resources" role="tab"
+									aria-selected="false" tabindex="-1">
+									Group Resources
+								</a>
+							</li>
+						</ul>
+						<div class="tab-content text-muted">
+							<div class="tab-pane active show" id="personal-resources" role="tabpanel">
+								<div class="table-responsive mt-4">
+									<table class="table align-middle mb-0">
+										<thead class="table-light table-nowrap">
+											<tr>
+												<th scope="col"> # </th>
+												<th scope="col">Account</th>
+												<th scope="col">User Name</th>
+												<th scope="col">Resource Name</th>
+												<th scope="col">Mapping Source</th>
+												<th scope="col">Role</th>
+												<th scope="col">Resource Type</th>
+												<th scope="col">Resource Group</th>
+												<th scope="col">Assignment</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
+												<th scope="row">
+													<div class="form-check">
+														<input class="form-check-input" type="checkbox" value=""
+															:id="'subconsitac' + item.id" @click="selectSubconSitac(item.id)">
+														<label class="form-check-label" :for="item.id"></label>
+													</div>
+												</th>
+												<td>{{ item.data.username }}</td>
+												<td>{{ item.data.fullname }}</td>
+												<td>{{ item.data.resource_name }}</td>
+												<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+												<td>{{ item.data.role }}</td>
+												<td>{{ item.data.resource_type }}</td>
+												<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+												<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+									<div class="col-sm">
+										<div class="text-muted">{{ list_subcon.length }} Results Subcon
+										</div>
+									</div>
+
+								</div>
+								<div class="text-center mt-3">
+									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconSitac()">Clear
+										Selected</button>
+									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+									<button type="button" class="btn btn-primary" @click="saveSubconSitac()">OK</button>
+								</div>
+							</div>
+							<div class="tab-pane" id="group-resources" role="tabpanel">
+								<div class="d-flex mb-1">
+									<div class="flex-grow-1 me-3">
+										Coming soon
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- end table responsive -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="opsiOwnerCme" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-xl" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Select Owner CME</h5>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
@@ -272,8 +330,8 @@
 									<tr class="text-nowrap" v-for="(item, index) in list_owner" :key="index">
 										<th scope="row">
 											<div class="form-check">
-												<input class="form-check-input" type="checkbox" value="" :id="item.id"
-													@click="selectOwner(item.id)">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'ownercme' + item.id" @click="selectOwnerCme(item.id)">
 												<label class="form-check-label" :for="item.id"></label>
 											</div>
 										</th>
@@ -297,9 +355,73 @@
 
 						</div>
 						<div class="text-center mt-3">
-							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwner() ">Clear Selected</button>
+							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerCme()">Clear
+								Selected</button>
 							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-							<button type="button" class="btn btn-primary" @click="saveOwner()">OK</button>
+							<button type="button" class="btn btn-primary" @click="saveOwnerCme()">OK</button>
+						</div>
+						<!-- end table responsive -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="opsiOwnerSitac" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-xl" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Select Owner SITAC</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<div class="table-responsive">
+							<table class="table align-middle mb-0">
+								<thead class="table-light table-nowrap">
+									<tr>
+										<th scope="col"> # </th>
+										<th scope="col">Account</th>
+										<th scope="col">User Name</th>
+										<th scope="col">Resource Name</th>
+										<th scope="col">Mapping Source</th>
+										<th scope="col">Role</th>
+										<th scope="col">Resource Type</th>
+										<th scope="col">Resource Group</th>
+										<th scope="col">Assignment</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="text-nowrap" v-for="(item, index) in list_owner" :key="index">
+										<th scope="row">
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'ownersitac' + item.id" @click="selectOwnerSitac(item.id)">
+												<label class="form-check-label" :for="item.id"></label>
+											</div>
+										</th>
+										<td>{{ item.data.username }}</td>
+										<td>{{ item.data.fullname }}</td>
+										<td>{{ item.data.resource_name }}</td>
+										<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+										<td>{{ item.data.role }}</td>
+										<td>{{ item.data.resource_type }}</td>
+										<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+										<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+							<div class="col-sm">
+								<div class="text-muted">{{ list_subcon.length }} Results Subcon
+								</div>
+							</div>
+
+						</div>
+						<div class="text-center mt-3">
+							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerSitac()">Clear
+								Selected</button>
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" @click="saveOwnerSitac()">OK</button>
 						</div>
 						<!-- end table responsive -->
 					</div>
@@ -330,23 +452,88 @@
 				</div>
 			</div>
 		</div>
+		<div class="modal fade" id="import" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Import Data</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body mt-2">
+						<div class="table-responsive">
+							<table class="table table-hover table-borderless table-striped align-middle mb-0">
+								<thead class="table-light">
+									<tr>
+										<th scope="col">File Name</th>
+										<th scope="col">Size</th>
+										<th scope="col">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr v-for="(file, index) in files" v-if="$refs.upload && !$refs.upload.uploaded">
+										<div class="d-flex align-items-center">
+											<div class="avatar-sm">
+												<div class="avatar-title bg-light text-secondary rounded fs-24">
+													<i class="ri-file-3-fill"></i>
+												</div>
+											</div>
+											<div class="ms-3 flex-grow-1">
+												<h5 class="fs-13 mb-0"><a href="javascript:void(0)" class="text-dark">{{
+													file.name }}</a>
+												</h5>
+											</div>
+										</div>
+										<td>{{
+											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB' : (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
+										}}</td>
+										<td>
+											<button type="button" class="btn btn-danger btn-sm"
+												@click="removeFile(index)"><i class="ri-delete-bin-7-line"></i></button>
+										</td>
+									</tr>
+									<tr v-if="$refs.upload && $refs.upload.uploaded">
+										<td colspan="3" class="text-center">No file selected</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<a href="/template-fiber.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
+						<file-upload class="btn btn-sm btn-primary" ref="upload" v-model="files"
+							post-action="/api/projects/import" :multiple="true" :drop="true" :extensions="['csv']"
+							:data="{ _token: csrf_token, id_project: id_project }" @input-file="inputFile"
+							@input-filter="inputFilter">Upload File</file-upload>
+						<button class="btn btn-sm btn-success" v-show="!$refs.upload || !$refs.upload.active"
+							@click.prevent="$refs.upload.active = true" type="button">Start upload</button>
+						<button class="btn btn-sm btn-danger" v-show="$refs.upload && $refs.upload.active"
+							@click.prevent="$refs.upload.active = false" type="button">Stop upload</button>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div><!-- /.page-content -->
 </template>
 <script>
 var selRow
+import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
 export default {
-	name: "ProjectsTower",
+	name: "ProjectsFiber",
 	data() {
 		return {
 			id_project: '2',
+			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
 			msg: "Welcome to Your Vue.js App",
 			project: null,
+			files: [],
 			toggle: false,
-			layout_template: '',
 			role: JSON.parse(localStorage.getItem('auth'))['role'],
+			layout_template: '',
 			list_layout_template: [],
+			loading: false,
 			template_name: '',
 			system_id_selected: '',
 			list_subcon: [],
@@ -356,7 +543,43 @@ export default {
 			rowid_selected: '',
 		};
 	},
+	components: {
+		'file-upload': VueUploadComponent,
+	},
 	methods: {
+		inputFile: function (newFile, oldFile) {
+			if (newFile && oldFile && !newFile.active && oldFile.active) {
+				// Get response data
+				if (newFile.xhr) {
+					//  Get the response status code
+					$('#uploadModal').modal('hide');
+					this.getDataGrid();
+
+				}
+			}
+		},
+		removeFile(index) {
+			// remove from this.files 
+			this.files.splice(index, 1)
+		},
+		inputFilter: function (newFile, oldFile, prevent) {
+			if (newFile && !oldFile) {
+				// Filter non-image file
+				if (!/\.(csv)$/i.test(newFile.name)) {
+					this.$refs.upload.active = false
+					this.$refs.upload.active = true
+					alert('Your upload file is not valid. Only CSV files are allowed.')
+					return prevent()
+				}
+			}
+
+			// Create a blob field
+			newFile.blob = ''
+			let URL = window.URL || window.webkitURL
+			if (URL && URL.createObjectURL) {
+				newFile.blob = URL.createObjectURL(newFile.file)
+			}
+		},
 		saveSubcon() {
 			$('#opsiSubcon').modal('hide')
 			$('#opsiSubcon').on('hidden.bs.modal', () => {
@@ -442,8 +665,9 @@ export default {
 							selRow = id;
 							_this.system_id_selected = jQuery("#grid-table").jqGrid('getCell', selRow, 'system_id');
 						}
-						// focus on cell clicked
-						jQuery(grid_selector).jqGrid('editRow',id 
+						// editRow without focus on first editable field
+						// oninput/onchange will trigger automatically
+						jQuery(grid_selector).jqGrid('editRow', id
 							, {
 								keys: true,
 								oneditfunc: function () {
@@ -454,9 +678,11 @@ export default {
 								}
 							}
 						);
+						// jQuery(grid_selector).jqGrid('editRow',id, false);
+
 						$('.inline-edit-cell').attr('style', 'width: 100%;')
 					},
-					caption: "Listing Projects Fiber"
+					caption: "Listing Projects Tower"
 
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
@@ -512,10 +738,14 @@ export default {
 				showQuery: true
 			});
 		},
-		refreshGrid() {
+		async refreshGrid() {
+			$('.loading-jqgrid-data').removeClass('d-none');
+			$('.jqgrid-data').addClass('d-none');
 			$('.btn-action').addClass('d-none'); selRow = null;
-			Projects.get(this.id_project, this.layout_template).then((res) => {
+			await Projects.get(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
+				$('.loading-jqgrid-data').addClass('d-none');
+				$('.jqgrid-data').removeClass('d-none');
 				$("#grid-table").jqGrid('setGridParam', {
 					data: this.project.data,
 					datatype: "local",
@@ -544,9 +774,41 @@ export default {
 				recreateForm: true,
 				beforeShowForm: function (e) {
 					$('#FrmGrid_grid-table').attr('style', 'height: 400px; overflow: auto;')
-					// $('#system_id').attr('readonly', false);
-					// remove tr_system_id
 					$('#tr_system_id').remove();
+					$('#tr_ntp_spmk_assignment').remove();
+					$('#tr_site_status').remove();
+					$('#tr_site_status').remove();
+					$('#tr_po_number').remove();
+					$('#tr_remarks_po').remove();
+					$('#tr_so_year').remove();
+					$('#tr_tahun_po').remove();
+					$('#tr_po_status').remove();
+					$('#tr_site_type').remove();
+					$('#tr_tower_height').remove();
+					$('#tr_kom_date').remove();
+					$('#tr_drop_cancel').remove();
+					$('#tr_hold').remove();
+					$('#tr_gap_analysis_sitac_cme').remove();
+					$('#tr_milestone_acceptance').remove();
+					$('#tr_status_progress_acceptance').remove();
+					$('#tr_possibility').remove();
+					$('#tr_admin_support').remove();
+					$('#tr_tanggal_po_klien').remove();
+					$('#tr_po_received_date').remove();
+					$('#tr_validity_po_date').remove();
+					$('#tr_po_in').remove();
+					$('#tr_top_1').remove();
+					$('#tr_top_2').remove();
+					$('#tr_top_3').remove();
+					$('#tr_top_4').remove();
+					$('#tr_top_5').remove();
+					$('#tr_top_6').remove();
+					$('#tr_term_1').remove();
+					$('#tr_term_2').remove();
+					$('#tr_term_3').remove();
+					$('#tr_term_4').remove();
+					$('#tr_term_5').remove();
+					$('#tr_term_6').remove();
 				},
 				afterSubmit: function (response, postdata) {
 					// close popup
@@ -599,7 +861,17 @@ export default {
 			jQuery("#grid-table").saveRow(selRow, {
 				url: '/api/projects/update?_id_project=' + id_project + '&system_id=' + system_id,
 				mtype: "GET",
-			});
+			})
+			setTimeout(() => {
+				Projects.get(id_project).then((res) => {
+					this.project = res.data;
+					$("#grid-table").jqGrid('setGridParam', {
+						data: this.project.data,
+						datatype: "local",
+						page: 1
+					}).trigger('reloadGrid');
+				});
+			}, 100);
 			$('.btn-action').addClass('d-none'); selRow = null;
 		},
 		columnSearch() {
@@ -683,15 +955,22 @@ export default {
 				// this.template_name = ''
 			});
 			$('#addTemplate').modal('hide')
-		}
+		},
 	},
 	created() {
+
+		$('.loading-jqgrid-data').removeClass('d-none');
+		$('.jqgrid-data').addClass('d-none');
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
-		Projects.get(this.id_project, this.layout_template).then((res) => {
-			this.project = res.data;
-			this.getDataGrid();
-			sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
-		});
+		setTimeout(() => {
+			Projects.get(this.id_project, this.layout_template).then((res) => {
+				$('.loading-jqgrid-data').addClass('d-none');
+				$('.jqgrid-data').removeClass('d-none');
+				this.project = res.data;
+				this.getDataGrid();
+				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
+			});
+		}, 300);
 		this.getTemplate()
 	},
 };
