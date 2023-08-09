@@ -777,41 +777,40 @@ class ProjectsController extends Controller
         // remove . from $data['po_in']
         $data['po_in'] = str_replace('.', '', @$data['po_in']);
         // calculate po_in with top_1 % and save to amount_top_1
-        if (@$data['po_in'] && @$data['top_1']) {
+        if (@$data['po_in'] && @strpos($data['top_1'], '%')) {
             $data['amount_top_1'] = (int) $data['po_in'] * str_replace('%', '', $data['top_1']) / 100;
         }
-        if (@$data['po_in'] && @$data['top_2']) {
+        if (@$data['po_in'] && @strpos($data['top_2'], '%')) {
             $data['amount_top_2'] = (int) $data['po_in'] * str_replace('%', '', $data['top_2']) / 100;
         }
-        if (@$data['po_in'] && @$data['top_3']) {
+        if (@$data['po_in'] && @strpos($data['top_3'], '%')) {
             $data['amount_top_3'] = (int) $data['po_in'] * str_replace('%', '', $data['top_3']) / 100;
         }
-        if (@$data['po_in'] && @$data['top_4']) {
+        if (@$data['po_in'] && @strpos($data['top_4'], '%')) {
             $data['amount_top_4'] = (int) $data['po_in'] * str_replace('%', '', $data['top_4']) / 100;
         }
-        if (@$data['po_in'] && @$data['top_5']) {
+        if (@$data['po_in'] && @strpos($data['top_5'], '%')) {
             $data['amount_top_5'] = (int) $data['po_in'] * str_replace('%', '', $data['top_5']) / 100;
         }
-        if (@$data['po_in'] && @$data['top_6']) {
+        if (@$data['po_in'] && @strpos($data['top_6'], '%')) {
             $data['amount_top_6'] = (int) $data['po_in'] * str_replace('%', '', $data['top_6']) / 100;
         }
-
-        if (@$data['po_in'] && @$data['term_1']) {
+        if (@$data['po_in'] && @strpos($data['term_1'], '%')) {
             $data['invoice_amount_term_1'] = (int) $data['po_in'] * str_replace('%', '', $data['term_1']) / 100;
         }
-        if (@$data['po_in'] && @$data['term_2']) {
+        if (@$data['po_in'] && @strpos($data['term_2'], '%')) {
             $data['invoice_amount_term_2'] = (int) $data['po_in'] * str_replace('%', '', $data['term_2']) / 100;
         }
-        if (@$data['po_in'] && @$data['term_3']) {
+        if (@$data['po_in'] && @strpos($data['term_3'], '%')) {
             $data['invoice_amount_term_3'] = (int) $data['po_in'] * str_replace('%', '', $data['term_3']) / 100;
         }
-        if (@$data['po_in'] && @$data['term_4']) {
+        if (@$data['po_in'] && @strpos($data['term_4'], '%')) {
             $data['invoice_amount_term_4'] = (int) $data['po_in'] * str_replace('%', '', $data['term_4']) / 100;
         }
-        if (@$data['po_in'] && @$data['term_5']) {
+        if (@$data['po_in'] && @strpos($data['term_5'], '%')) {
             $data['invoice_amount_term_5'] = (int) $data['po_in'] * str_replace('%', '', $data['term_5']) / 100;
         }
-        if (@$data['po_in'] && @$data['term_6']) {
+        if (@$data['po_in'] && @strpos($data['term_6'], '%')) {
             $data['invoice_amount_term_6'] = (int) $data['po_in'] * str_replace('%', '', $data['term_6']) / 100;
         }
 

@@ -784,14 +784,7 @@ export default {
 		},
 		async refreshGrid() {
 			$('.btn-action').addClass('d-none'); selRow = null;
-			await Projects.get(this.id_project, this.layout_template).then((res) => {
-				this.project = res.data;
-				$("#grid-table").jqGrid('setGridParam', {
-					data: this.project.data,
-					datatype: "local",
-					page: 1
-				}).trigger('reloadGrid');
-			});
+			jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 		},
 		exportCsv() {
 			var options = { separator: ",", separatorReplace: " ", quote: '"', escquote: '"', newLine: "\r\n", replaceNewLine: " ", includeCaption: true, includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".csv", mimetype: "text/csv;charset=utf-8", onBeforeExport: null, returnAsString: false, loadIndicator: true, treeindent: ' ' }
@@ -855,14 +848,7 @@ export default {
 					$('.ui-icon-closethick').trigger('click');
 					// refresh grid
 					$('.btn-action').addClass('d-none'); selRow = null;
-					Projects.get(id_project, layout_template).then((res) => {
-						this.project = res.data;
-						$("#grid-table").jqGrid('setGridParam', {
-							data: this.project.data,
-							datatype: "local",
-							page: 1
-						}).trigger('reloadGrid');
-					});
+					jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 					return [true, "", ""]
 				}
 			});
@@ -882,14 +868,7 @@ export default {
 					$('.ui-icon-closethick').trigger('click');
 					// refresh grid
 					$('.btn-action').addClass('d-none'); selRow = null;
-					Projects.get(id_project, layout_template).then((res) => {
-						this.project = res.data;
-						$("#grid-table").jqGrid('setGridParam', {
-							data: this.project.data,
-							datatype: "local",
-							page: 1
-						}).trigger('reloadGrid');
-					});
+					jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 				}
 			});
 			$('.btn-action').addClass('d-none'); selRow = null;
@@ -903,14 +882,7 @@ export default {
 				mtype: "GET",
 			})
 			setTimeout(() => {
-				Projects.get(id_project).then((res) => {
-					this.project = res.data;
-					$("#grid-table").jqGrid('setGridParam', {
-						data: this.project.data,
-						datatype: "local",
-						page: 1
-					}).trigger('reloadGrid');
-				});
+				jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 			}, 100);
 			$('.btn-action').addClass('d-none'); selRow = null;
 		},

@@ -18,7 +18,7 @@ class TaskController extends Controller
         $data = ProjectsData::where([
             'id_project' => $request->id,
             'deleted' => '0'
-        ])->get();
+        ])->limit(100)->orderBy('id', 'desc')->get();
         foreach ($data as $item) {
             $item->data = json_decode($item->data);
             $item->task = ProjectsTask::where([
