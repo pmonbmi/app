@@ -23,6 +23,7 @@ class ProjectsController extends Controller
     {
         $id = $request->id;
         $rows = $request->rows;
+        $filters = @$request->filters ? json_decode($request->filters) : '';
         $template = $request->template;
         if (@$template == "false" || @$template == false || @$template == null || @$template == 'null') {
             $project_column = json_decode(ProjectsColumn::where('id', $id)->first()->data);
@@ -39,6 +40,7 @@ class ProjectsController extends Controller
         $project_column = array_map(function ($v) {
             return $v->name;
         }, $project_column);
+        
         $project_data = ProjectsData::where([
             'id_project' => $id,
             'deleted' => false
@@ -47,6 +49,13 @@ class ProjectsController extends Controller
         $subcons = [];
         foreach ($project_data as $item) {
             $data = json_decode($item->data);
+            if(@$filters->rules){
+                $data = (array)$data;
+                if(strtolower($filters->rules[0]->data) != strtolower($data[$filters->rules[0]->field])){
+                    continue;
+                }
+                $data = (object)$data;
+            }
             if ($id == 3) {
                 if (@$data->role == 'Subcon') {
                     $assign = json_decode($item->subcon);
