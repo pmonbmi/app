@@ -157,7 +157,8 @@
                                                     <td class="fw-medium">{{ index+1 }}</td>
                                                     <td>{{ item.username }}</td>
                                                     <td>{{ item.name }}</td>
-                                                    <td>{{ item.role }}</td>
+                                                    <td v-if="item.role == 'admin'">administrator</td>
+                                                    <td v-if="item.role != 'admin'">{{ item.role }}</td>
                                                     <td>
                                                         <span class="badge bg-success"
                                                             v-if="item.status == 'active'">Active</span>
@@ -371,7 +372,7 @@
                                 <label for="recipient-role" class="col-form-label">Role:</label>
                                 <select class="form-select" id="recipient-role" v-model="create_post.role">
                                     <option value="">Select Role</option>
-                                    <option value="admin">Admin</option>
+                                    <option value="admin">Administrator</option>
                                     <option value="project_manager">Project Manager</option>
                                     <option value="management">Management</option>
                                     <option value="finance">Finance</option>

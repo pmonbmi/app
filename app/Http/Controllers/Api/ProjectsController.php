@@ -21,8 +21,8 @@ class ProjectsController extends Controller
     // get form data where form_id
     public function index(Request $request)
     {
-        ini_set('memory_limit', '64M');
         $id = $request->id;
+        $rows = $request->rows;
         $template = $request->template;
         if (@$template == "false" || @$template == false || @$template == null || @$template == 'null') {
             $project_column = json_decode(ProjectsColumn::where('id', $id)->first()->data);
@@ -42,7 +42,7 @@ class ProjectsController extends Controller
         $project_data = ProjectsData::where([
             'id_project' => $id,
             'deleted' => false
-        ])->get();
+        ])->orderBy('id', 'desc')->limit($rows)->get();
         $result = [];
         $subcons = [];
         foreach ($project_data as $item) {
@@ -287,12 +287,7 @@ class ProjectsController extends Controller
             $value = substr($value, 0, -1);
             $column[$key]->editoptions->value = $value;
         }
-        $output = [
-            'columns' => $column,
-            'data' => $result,
-            'subcon' => $subcons
-        ];
-        return response()->json($output);
+        return response()->json($result);
     }
     public function list(Request $request)
     {

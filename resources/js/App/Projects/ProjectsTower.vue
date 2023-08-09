@@ -105,18 +105,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-lg-12 loading-jqgrid-data">
-					<div class="card p-3">
-						<!-- loading with caption -->
-						<div class="text-center">
-							<div class="spinner-border text-primary" role="status">
-								<span class="visually-hidden">Loading...</span>
-							</div>
-							<div class="text-primary">Loading Data</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-12 jqgrid-data">
+				<div class="col-lg-12">
 					<div class="table-responsive">
 						<table id="grid-table"></table>
 						<div id="grid-pager"></div>
@@ -659,9 +648,11 @@ export default {
 		},
 		getDataGrid() {
 			var _this = this
-			_this.project.columns.forEach(item => {
+			var column = []
+			_this.project.forEach(item => {
 				if (item.editoptions && item.editoptions.dataInit) { item.editoptions.dataInit = eval("(" + item.editoptions.dataInit + ")"); }
 				if (item.formatter) { item.formatter = eval("(" + item.formatter + ")"); }
+				column.push(item.label)
 			});
 			$(document).on("click", ".opsiSubconCme", function () { var systemid = $(this).data('systemid'); _this.getSubconCme(systemid) });
 			$(document).on("click", ".opsiOwnerCme", function () { var systemid = $(this).data('systemid'); _this.getOwnerCme(systemid) });
@@ -692,7 +683,6 @@ export default {
 				return cellvalue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 			}
 			jQuery(function ($) {
-
 				var grid_selector = "#grid-table";
 				var pager_selector = "#grid-pager";
 				var parent_column = $(grid_selector).closest('[class*="col-"]');
@@ -700,16 +690,18 @@ export default {
 					$(grid_selector).jqGrid('setGridWidth', parent_column.width());
 				})
 				jQuery(grid_selector).jqGrid({
-					data: _this.project.data,
-					datatype: "local",
-					height: 450,
-					colModel: _this.project.columns,
+					url: '/api/projects?id=1',
+					datatype: "json",
+					colNames: column,
+					colModel: _this.project,
 					colMenu: true,
 					shrinkToFit: false,
-					viewrecords: true,
+					height: 450,
 					rowNum: 10,
-					rowList: [10, 20, 30],
+					loadonce: false,
+					rowList: [10, 50, 100, 500, 1000],
 					pager: pager_selector,
+					viewrecords: true,
 					altRows: true,
 					onSelectRow: function (id, status, e) {
 						if (id && id !== selRow) {
@@ -736,7 +728,6 @@ export default {
 						$('.inline-edit-cell').attr('style', 'width: 100%;')
 					},
 					caption: "Listing Projects Tower"
-
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
 				$('.colmenuspan').addClass('ri-filter-3-fill')
@@ -792,13 +783,9 @@ export default {
 			});
 		},
 		async refreshGrid() {
-			$('.loading-jqgrid-data').removeClass('d-none');
-			$('.jqgrid-data').addClass('d-none');
 			$('.btn-action').addClass('d-none'); selRow = null;
 			await Projects.get(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
-				$('.loading-jqgrid-data').addClass('d-none');
-				$('.jqgrid-data').removeClass('d-none');
 				$("#grid-table").jqGrid('setGridParam', {
 					data: this.project.data,
 					datatype: "local",
@@ -1011,19 +998,14 @@ export default {
 		},
 	},
 	created() {
-
-		$('.loading-jqgrid-data').removeClass('d-none');
-		$('.jqgrid-data').addClass('d-none');
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
 		setTimeout(() => {
-			Projects.get(this.id_project, this.layout_template).then((res) => {
-				$('.loading-jqgrid-data').addClass('d-none');
-				$('.jqgrid-data').removeClass('d-none');
+			Projects.column(this.id_project).then((res) => {
 				this.project = res.data;
 				this.getDataGrid();
 				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
 			});
-		}, 300);
+		}, 1);
 		this.getTemplate()
 	},
 };
