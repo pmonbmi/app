@@ -47,10 +47,38 @@ class ProjectsController extends Controller
                 'deleted' => false
             ])->orderBy('id', 'desc')->get();
         } else {
+            $field = 'system_id';
+            // search data-> $field
             $project_data = ProjectsData::where([
                 'id_project' => $id,
                 'deleted' => false
-            ])->orderBy('id', 'desc')->limit($rows)->offset(($page - 1) * $rows)->get();
+            ])
+            // loop where field
+            // filters['rules'] data-> $field
+            ->where(function ($query) use ($request, $field) {
+                if (@$request->filters) {
+                    $filters = json_decode($request->filters);
+                    foreach ($filters->rules as $item) {
+                        // "field": "system_id",
+                        if ($item->field == 'so_id') {
+                            $item->data = explode('/', $item->data);
+                            $item->data = end($item->data);
+                            $query->where('data', 'like', '%' . "$item->data" . '%');
+                        }else{
+                            $q = '"'. $item->field . '":"'. $item->data . '"';
+                            $query->where('data', 'like', '%' . $q . '%');
+                        }
+                    }
+                }
+            })
+            ->orderBy('id', 'desc')
+            ->limit($rows)
+            ->offset(($page - 1) * $rows)
+            ->get();
+            // $project_data = ProjectsData::where([
+            //     'id_project' => $id,
+            //     'deleted' => false
+            // ])->orderBy('id', 'desc')->limit($rows)->offset(($page - 1) * $rows)->get();
         }
         $result = [];
         $subcons = [];
@@ -305,7 +333,18 @@ class ProjectsController extends Controller
             ];
             return response()->json($output);
         }
-        $all = ProjectsData::where('id_project', $id)->count();
+        $all = ProjectsData::where('id_project', $id)
+        ->where(function ($query) use ($request, $field) {
+            if (@$request->filters) {
+                $filters = json_decode($request->filters);
+                foreach ($filters->rules as $item) {
+                    // "field": "system_id",
+                    $q = '"'. $item->field . '":"'. $item->data . '"';
+                    $query->where('data', 'like', '%' . $q . '%');
+                }
+            }
+        })
+        ->count();
         return response()->json([
             "records" => $all,
             "page" => $page,
