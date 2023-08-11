@@ -248,7 +248,8 @@
 												<th scope="row">
 													<div class="form-check">
 														<input class="form-check-input" type="checkbox" value=""
-															:id="'subconsitac' + item.id" @click="selectSubconSitac(item.id)">
+															:id="'subconsitac' + item.id"
+															@click="selectSubconSitac(item.id)">
 														<label class="form-check-label" :for="item.id"></label>
 													</div>
 												</th>
@@ -474,7 +475,8 @@
 											</div>
 										</div>
 										<td>{{
-											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB' : (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
+											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB'
+											: (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
 										}}</td>
 										<td>
 											<button type="button" class="btn btn-danger btn-sm"
@@ -651,36 +653,33 @@ export default {
 			var column = []
 			_this.project.forEach(item => {
 				if (item.editoptions && item.editoptions.dataInit) { item.editoptions.dataInit = eval("(" + item.editoptions.dataInit + ")"); }
-				if (item.formatter) { item.formatter = eval("(" + item.formatter + ")"); }
-				column.push(item.label)
+				if (item.searchoptions && item.searchoptions.dataInit) { item.searchoptions.dataInit = eval("(" + item.searchoptions.dataInit + ")"); }
+				if (item.formatter_custom) { item.formatter = eval("(" + item.formatter + ")"); }
+				// column.push(item.label)
 			});
 			$(document).on("click", ".opsiSubconCme", function () { var systemid = $(this).data('systemid'); _this.getSubconCme(systemid) });
 			$(document).on("click", ".opsiOwnerCme", function () { var systemid = $(this).data('systemid'); _this.getOwnerCme(systemid) });
 			$(document).on("click", ".opsiSubconSitac", function () { var systemid = $(this).data('systemid'); _this.getSubconSitac(systemid) });
 			$(document).on("click", ".opsiOwnerSitac", function () { var systemid = $(this).data('systemid'); _this.getOwnerSitac(systemid) });
 			function subcon_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Subcon CME</span>'
 				var text = (cellvalue.subcon_cme ? cellvalue.subcon_cme : '<span class="text-muted">Select Subcon CME</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiSubconCme" data-bs-toggle="modal"  data-bs-target="#opsiSubconCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Owner CME</span>'
 				var text = (cellvalue.owner_cme ? cellvalue.owner_cme : '<span class="text-muted">Select Owner CME</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiOwnerCme" data-bs-toggle="modal"  data-bs-target="#opsiOwnerCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function subcon_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Subcon SITAC</span>'
 				var text = (cellvalue.subcon_sitac ? cellvalue.subcon_sitac : '<span class="text-muted">Select Subcon SITAC</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Owner SITAC</span>'
 				var text = (cellvalue.owner_sitac ? cellvalue.owner_sitac : '<span class="text-muted">Select Owner SITAC</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiOwnerSitac" data-bs-toggle="modal"  data-bs-target="#opsiOwnerSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
-			}
-			function text_green(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				cellvalue = (cellvalue ? cellvalue : '<span class="text-muted">No Data</span>')
-				return '<span class="text-success">' + cellvalue + '</span>';
-			}
-			function to_currency(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				cellvalue = (cellvalue ? cellvalue : 0)
-				return cellvalue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 			}
 			jQuery(function ($) {
 				var grid_selector = "#grid-table";
@@ -715,6 +714,11 @@ export default {
 						jQuery(grid_selector).jqGrid('editRow', id
 							, {
 								keys: true,
+								url: '/api/projects/update?_id_project=' + id_project + '&system_id=' + _this.system_id_selected,
+								mtype: "GET",
+								aftersavefunc: function (rowid, response) {
+									_this.refreshGrid()
+								},
 								oneditfunc: function () {
 									// focus e.target.firstChild
 									setTimeout(function () {
@@ -731,7 +735,28 @@ export default {
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
 				$('.colmenuspan').addClass('ri-filter-3-fill')
-				// disable icon trigger for colMenu
+				// inline add 
+				var id_project = _this.id_project;
+
+				jQuery(grid_selector).jqGrid('inlineNav', pager_selector, {
+					addParams: {
+						// save to api/projects
+						addRowParams: {
+							keys: true,
+							url: '/api/projects/add?_id_project=' + id_project + '',
+							mtype: "GET",
+							aftersavefunc: function (rowid, response) {
+								_this.refreshGrid()
+							}
+						}
+					},
+					edit: false,
+					add: true,
+					save: false,
+					del: false,
+					cancel: true,
+					editParams: false
+				});
 				setTimeout(() => {
 					$('.menu_icon').remove();
 				}, 1000);

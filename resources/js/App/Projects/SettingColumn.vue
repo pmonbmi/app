@@ -76,16 +76,16 @@
                                             <td>
                                                 <!-- arrow up & down -->
                                                 <div class="d-flex">
-                                                    <button class="btn btn-light btn-sm me-2" @click="moveUp(item.name)" :disabled="item.disabled == true"><i
+                                                    <button class="btn btn-light btn-sm me-2" @click="moveUp(item.name)" :disabled="item.disabled == false"><i
                                                             class="ri-arrow-up-s-line align-middle"></i></button>
-                                                    <button class="btn btn-light btn-sm" @click="moveDown(item.name)" :disabled="item.disabled == true"><i
+                                                    <button class="btn btn-light btn-sm" @click="moveDown(item.name)" :disabled="item.disabled == false"><i
                                                             class="ri-arrow-down-s-line align-middle"></i></button>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="d-flex">
-                                                    <button class="btn btn-primary btn-sm me-2" @click="preEdit(item)" :disabled="item.disabled == true"><i class="ri-pencil-line align-middle me-1"></i> Edit</button>
-                                                    <button class="btn btn-danger btn-sm" @click="preDelete(item.name)" :disabled="item.disabled == true"><i class="ri-delete-bin-6-line align-middle me-1"></i> Delete</button>
+                                                    <button class="btn btn-primary btn-sm me-2" @click="preEdit(item)" :disabled="item.disabled == false"><i class="ri-pencil-line align-middle me-1"></i> Edit</button>
+                                                    <button class="btn btn-danger btn-sm" @click="preDelete(item.name)" :disabled="item.disabled == false"><i class="ri-delete-bin-6-line align-middle me-1"></i> Delete</button>
                                                 </div>
                                             </td>
 
