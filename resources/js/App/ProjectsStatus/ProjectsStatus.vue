@@ -26,7 +26,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Total Projects</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="data.length">{{ data.length }}</span></h2>
+                                            :data-target="all">{{ all }}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -205,6 +205,28 @@
                                 </table>
                                 <!--end table-->
                             </div>
+                            <div class="d-flex justify-content-end mt-2">
+                                <div class="pagination-wrap hstack gap-2">
+                                    <a class="page-item pagination-prev" href="javascript:void(0)" @click="pagination('prev')" :class="
+                                        (offset/limit) == 0 ? 'disabled' : ''
+                                    ">
+                                        Previous
+                                    </a>
+                                    <ul class="pagination listjs-pagination mb-0">
+                                        <!-- v-for -->
+                                        <li class="page-item" v-for="(item, index) in all_page" :class="index == (offset/limit) ? 'active' : ''" :key="index">
+                                            <a class="page-link" href="javascript:void(0)"
+                                                @click="pagination(item)">{{ item }}</a>
+                                        </li>
+                                        <!-- end v-for -->
+                                    </ul>
+                                    <a class="page-item pagination-next" href="javascript:void(0)" :class="
+                                        (offset/limit) == (all_page - 1) ? 'disabled' : ''
+                                    " @click="pagination('next')">
+                                        Next
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                         <!--end card-body-->
                     </div>
@@ -230,6 +252,12 @@ export default {
             pending: 0,
             completed: 0,
             selectFilter: '',
+            limit: 10,
+            pending: 0,
+            all: 0,
+            completed: 0,
+            offset: 0,
+            all_page: 0,
             listProgress: [],
             selectProgress: '',
         };
@@ -239,14 +267,13 @@ export default {
     },
     methods: {
         getData() {
-            Projects.getProjectStatus().then((response) => {
+            Projects.getProjectStatus(this.limit, this.offset).then((response) => {
                 this.data = response.data.data;
+                this.all_page = response.data.total;
                 this.dataBackup = response.data.data;
-                // COUNT data.status = PENDING
-                this.pending = this.data.filter(function (item) {
-                    return item.status == 'PENDING';
-                }).length;
-
+                this.all = response.data.pending
+                this.pending = response.data.pending
+                this.completed = response.data.completed
                 // COUNT data.status = COMPLETED
                 this.completed = this.data.filter(function (item) {
                     return item.status == 'SUCCESS';
@@ -257,6 +284,22 @@ export default {
                 })
             });
 
+        },
+        pagination(e) {
+            if (e == 'prev') {
+                if (this.offset - this.limit < 0) {
+                    return false;
+                }
+                this.offset -= this.limit;
+            } else if (e == 'next') {
+                if ((this.offset / this.limit) >= (this.all_page - 1)) {
+                    return false;
+                }
+                this.offset += this.limit;
+            } else {
+                this.offset = (e - 1) * this.limit;
+            }
+            this.getData();
         },
         preview(item) {
             var url = window.location.origin + '/status/' + item.system_id

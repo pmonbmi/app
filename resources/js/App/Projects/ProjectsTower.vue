@@ -997,7 +997,7 @@ export default {
 	created() {
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
 		setTimeout(() => {
-			Projects.column(this.id_project).then((res) => {
+			Projects.column(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
 				this.getDataGrid();
 				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''

@@ -49,6 +49,13 @@ class ProjectsController extends Controller
         } else {
             $field = 'system_id';
             // search data-> $field
+            if(@$request->sidx) {
+                $sidx = 'data->' . $request->sidx;
+                $sord = $request->sord;
+            }else{
+                $sidx = 'id';
+                $sord = 'desc';
+            }
             $project_data = ProjectsData::where([
                 'id_project' => $id,
                 'deleted' => false
@@ -70,8 +77,11 @@ class ProjectsController extends Controller
                         }
                     }
                 }
+                // if(@$request->sidx) {
+                //     $query->orderBy($request->sidx, $request->sord);
+                // }
             })
-            ->orderBy('id', 'desc')
+            ->orderBy($sidx, $sord)
             ->limit($rows)
             ->offset(($page - 1) * $rows)
             ->get();
@@ -765,7 +775,12 @@ class ProjectsController extends Controller
     public function column(Request $request)
     {
         $id = $request->id;
-        $project_column = ProjectsColumn::where('id', $id)->first()->data;
+        $template = $request->template;
+        if (@$template == "false" || @$template == false || @$template == null || @$template == 'null') {
+            $project_column = json_decode(ProjectsColumn::where('id', $id)->first()->data);
+        } else {
+            $project_column = json_decode(ProjectsColumnsTemplate::where('id', $template)->first()->data);
+        }
         return response($project_column);
     }
 
@@ -1062,7 +1077,14 @@ class ProjectsController extends Controller
 
     public function status(Request $request)
     {
-        $data = ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->limit(100)->orderBy('id', 'desc')->get();
+        $limit = $request->limit;
+        $offset = $request->offset;
+        $data = ProjectsData::where('id_project', 2)
+        ->orwhere('id_project', 1)
+        ->limit($limit)
+        ->offset($offset)
+        ->orderBy('id', 'desc')
+        ->get();
         foreach ($data as $item) {
             $item->data = json_decode($item->data);
             $item->task = ProjectsTask::where([
@@ -1071,9 +1093,16 @@ class ProjectsController extends Controller
             ])->first();
             // decline
         }
+        $total_data = ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->count();
         $return = [
             'data' => $data,
-            'task' => ProjectsTaskName::get()
+            'task' => ProjectsTaskName::get(),
+            'page' => ceil($offset / $limit),
+            'total' => ceil($total_data / $limit),
+            'limit' => $limit,
+            'all' => $total_data,
+            'pending' => ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->where('status', 'PENDING')->count(),
+            'completed' => ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->where('status', 'COMPLETED')->count(),
         ];
         // 
         return response()->json($return);

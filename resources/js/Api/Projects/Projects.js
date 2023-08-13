@@ -5,8 +5,8 @@ export default {
     get(id, template = false) {
         return Api.get("/projects", { params: { id: id, template: template} } )
     },
-    column(id, is_value = false) {
-        return Api.get("/projects/column", { params: { id: id} } )
+    column(id, template = false) {
+        return Api.get("/projects/column", { params: { id: id, template: template} } )
     },
     addColumn(id, data) {
         return Api.post("/projects/column", { id: id, data: data })
@@ -41,8 +41,8 @@ export default {
     deleteTemplate(id, template) {
         return Api.delete("/projects/template", { params: { id: id, template: template} } )
     },
-    getProjectStatus() {
-        return Api.get("/projects/status")
+    getProjectStatus(limit, offset) {
+        return Api.get("/projects/status", { params: { limit: limit, offset: offset} } )
     },
     getTP() {
         return Api.get("/projects/tp")

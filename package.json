@@ -22,11 +22,13 @@
         "vue-template-compiler": "^2.6.12"
     },
     "dependencies": {
+        "@handsontable/vue": "^13.0.0",
         "@mathieustan/vue-datepicker": "^0.2.11",
         "apexcharts": "^3.41.1",
         "autonumeric-vue": "^1.0.8",
         "chart.js": "^4.3.1",
         "device-uuid": "^1.0.4",
+        "handsontable": "^13.0.0",
         "js-cookie": "^3.0.1",
         "leaflet": "^1.9.4",
         "simple-code-editor": "^1.2.2",
