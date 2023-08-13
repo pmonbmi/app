@@ -2,8 +2,8 @@ import Api from "../Api";
 import Csrf from "../Csrf";
 
 export default {
-    get(id) {
-        return Api.get("/task", { params: { id: id} } )
+    get(id, limit, offset) {
+        return Api.get("/task", { params: { id: id, limit: limit, offset: offset} } )
     },
     detail(id) {
         return Api.get("/task/detail/"+ id)

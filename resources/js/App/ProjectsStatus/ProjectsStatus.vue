@@ -26,7 +26,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Total Projects</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="all">{{ all }}</span></h2>
+                                            :data-target="all">{{ all | toCurrency }}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -47,7 +47,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Pending Projects</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="pending">{{ pending }}</span></h2>
+                                            :data-target="pending">{{ pending | toCurrency }}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -68,7 +68,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Completed Projects</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="completed">{{ completed }}</span></h2>
+                                            :data-target="completed">{{ completed | toCurrency }}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -160,10 +160,10 @@
                                             <td><a href="javascript:void(0)"
                                                     @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{
                                                         item.system_id }}</a></td>
-                                            <td>{{ item.data.site_name_final ? item.data.site_name_final : item.data.project
+                                            <td>{{ item.data.site_name_final ? item.data.site_name_final : (item.data.project ? item.data.project : '-')
                                             }}</td>
-                                            <td>{{ item.data.region }}</td>
-                                            <td>{{ item.data.residence ? item.data.residence : item.data.district }}</td>
+                                            <td>{{ (item.data.region ? item.data.region : '-') }}</td>
+                                            <td>{{ item.data.residence ? item.data.residence : (item.data.district ? item.data.district : '-') }}</td>
                                             <td>
                                                 <div class="row">
                                                     <div class="col-8">
@@ -212,17 +212,16 @@
                                     ">
                                         Previous
                                     </a>
-                                    <ul class="pagination listjs-pagination mb-0">
+                                    <ul class="pagination mb-0">
                                         <!-- v-for -->
                                         <li class="page-item" v-for="(item, index) in all_page" :class="index == (offset/limit) ? 'active' : ''" :key="index">
                                             <!-- show only max 10 page first -->
-                                            <div v-if="offset/limit < 8">
+                                            <div v-if="offset/limit < 5">
                                                 <a class="page-link" href="javascript:void(0)" @click="pagination(index + 1)" v-if="index < 8" :class="
                                                     index == (offset/limit) ? 'active' : ''
                                                 ">
                                                     {{ index + 1 }}
                                                 </a>
-                                                <span v-else-if="index == 8">...</span>
                                             </div>
                                             
                                             <div v-else>
@@ -231,7 +230,6 @@
                                                 ">
                                                     {{ index + 1 }}
                                                 </a>
-                                                <span v-else-if="index == (offset/limit) + 5 || index == (offset/limit) - 5">...</span>
                                             </div>
                                         </li>
                                         <!-- end v-for -->

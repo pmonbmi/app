@@ -15,10 +15,16 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
+        $limit = $request->limit;
+        $offset = $request->offset;
         $data = ProjectsData::where([
             'id_project' => $request->id,
             'deleted' => '0'
-        ])->limit(100)->orderBy('id', 'desc')->get();
+        ])
+        ->limit($limit)
+        ->offset($offset)
+        ->orderBy('id', 'desc')
+        ->get();
         foreach ($data as $item) {
             $item->data = json_decode($item->data);
             $item->task = ProjectsTask::where([
@@ -27,7 +33,27 @@ class TaskController extends Controller
             ])->first();
             // decline
         }
-        return response()->json($data);
+        $total_data = ProjectsData::where([
+            'id_project' => $request->id,
+            'deleted' => '0'
+        ])->count();
+        return response()->json([
+            'data' => $data,
+            'page' => ceil($offset / $limit),
+            'total' => ceil($total_data / $limit),
+            'limit' => $limit,
+            'all' => $total_data,
+            'pending' => ProjectsData::where([
+                'id_project' => $request->id,
+                'status' => 'PENDING',
+                'deleted' => '0'
+            ])->count(),
+            'completed' => ProjectsData::where([
+                'id_project' => $request->id,
+                'status' => 'COMPLETED',
+                'deleted' => '0'
+            ])->count(),
+        ]);
     }
     
     public function activities(Request $request)

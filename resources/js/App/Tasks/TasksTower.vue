@@ -26,7 +26,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Total Tasks</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="data.length">{{ data.length }}</span></h2>
+                                            :data-target="data.all">{{ data.all | toCurrency }}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -47,7 +47,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Pending Tasks</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="pending">{{pending}}</span></h2>
+                                            :data-target="data.pending">{{data.pending|toCurrency}}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -68,7 +68,7 @@
                                 <div>
                                     <p class="fw-medium text-muted mb-0">Completed Tasks</p>
                                     <h2 class="mt-4 ff-secondary fw-semibold"><span class="counter-value"
-                                            :data-target="completed">{{completed}}</span></h2>
+                                            :data-target="data.completed">{{ data.completed | toCurrency}}</span></h2>
                                 </div>
                                 <div>
                                     <div class="avatar-sm flex-shrink-0">
@@ -133,7 +133,7 @@
                                         </tr>
                                     </thead>
                                     <tbody class="list form-check-all">
-                                        <tr v-for="(item, index) in data" :key="index">
+                                        <tr v-for="(item, index) in data.data" :key="index">
                                             <td>{{ index + 1 }}.</td>
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
                                             <td><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
@@ -163,6 +163,42 @@
                                 </table>
                                 <!--end table-->
                             </div>
+                            <div class="d-flex justify-content-end mt-2">
+                                <div class="pagination-wrap hstack gap-2">
+                                    <a class="page-item pagination-prev" href="javascript:void(0)" @click="pagination('prev')" :class="
+                                        (offset/limit) == 0 ? 'disabled' : ''
+                                    ">
+                                        Previous
+                                    </a>
+                                    <ul class="pagination mb-0">
+                                        <!-- v-for -->
+                                        <li class="page-item" v-for="(item, index) in all_page" :class="index == (offset/limit) ? 'active' : ''" :key="index">
+                                            <!-- show only max 10 page first -->
+                                            <div v-if="offset/limit < 5">
+                                                <a class="page-link" href="javascript:void(0)" @click="pagination(index + 1)" v-if="index < 8" :class="
+                                                    index == (offset/limit) ? 'active' : ''
+                                                ">
+                                                    {{ index + 1 }}
+                                                </a>
+                                            </div>
+                                            
+                                            <div v-else>
+                                                <a class="page-link" href="javascript:void(0)" @click="pagination(index + 1)" v-if="index < (offset/limit) + 5 && index > (offset/limit) - 5" :class="
+                                                    index == (offset/limit) ? 'active' : ''
+                                                ">
+                                                    {{ index + 1 }}
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <!-- end v-for -->
+                                    </ul>
+                                    <a class="page-item pagination-next" href="javascript:void(0)" :class="
+                                        (offset/limit) == (all_page - 1) ? 'disabled' : ''
+                                    " @click="pagination('next')">
+                                        Next
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                         <!--end card-body-->
                     </div>
@@ -182,22 +218,37 @@ export default {
     data() {
         return {
             msg: "Welcome to Your Vue.js App",
-            data: [],
+            data: '',
             pending: 0,
             completed: 0,
+            limit: 100,
+            offset: 0,
+            all_page: 0,
         };
     },
     components: {
     },
     methods: {
+        pagination(e) {
+            if (e == 'prev') {
+                if (this.offset - this.limit < 0) {
+                    return false;
+                }
+                this.offset -= this.limit;
+            } else if (e == 'next') {
+                if ((this.offset / this.limit) >= (this.all_page - 1)) {
+                    return false;
+                }
+                this.offset += this.limit;
+            } else {
+                this.offset = (e - 1) * this.limit;
+            }
+            this.getData(1);
+        },
         getData(id) {
-            Task.get(id).then((response) => {
+            Task.get(id, this.limit, this.offset).then((response) => {
                 this.data = response.data;
-                // COUNT data.status = PENDING
-                this.pending = this.data.filter(item => item.status == 'PENDING').length;
-                
-                // COUNT data.status = COMPLETED
-                this.completed = this.data.filter(item => item.status == 'COMPLETED').length;
+                this.all_page = response.data.total;
             });
             
         }
