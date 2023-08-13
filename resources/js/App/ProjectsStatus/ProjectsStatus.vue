@@ -215,8 +215,24 @@
                                     <ul class="pagination listjs-pagination mb-0">
                                         <!-- v-for -->
                                         <li class="page-item" v-for="(item, index) in all_page" :class="index == (offset/limit) ? 'active' : ''" :key="index">
-                                            <a class="page-link" href="javascript:void(0)"
-                                                @click="pagination(item)">{{ item }}</a>
+                                            <!-- show only max 10 page first -->
+                                            <div v-if="offset/limit < 8">
+                                                <a class="page-link" href="javascript:void(0)" @click="pagination(index + 1)" v-if="index < 8" :class="
+                                                    index == (offset/limit) ? 'active' : ''
+                                                ">
+                                                    {{ index + 1 }}
+                                                </a>
+                                                <span v-else-if="index == 8">...</span>
+                                            </div>
+                                            
+                                            <div v-else>
+                                                <a class="page-link" href="javascript:void(0)" @click="pagination(index + 1)" v-if="index < (offset/limit) + 5 && index > (offset/limit) - 5" :class="
+                                                    index == (offset/limit) ? 'active' : ''
+                                                ">
+                                                    {{ index + 1 }}
+                                                </a>
+                                                <span v-else-if="index == (offset/limit) + 5 || index == (offset/limit) - 5">...</span>
+                                            </div>
                                         </li>
                                         <!-- end v-for -->
                                     </ul>
@@ -252,7 +268,7 @@ export default {
             pending: 0,
             completed: 0,
             selectFilter: '',
-            limit: 10,
+            limit:100,
             pending: 0,
             all: 0,
             completed: 0,
