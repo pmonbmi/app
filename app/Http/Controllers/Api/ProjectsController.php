@@ -25,6 +25,8 @@ class ProjectsController extends Controller
         // delete projects_data id 1
         $data = DB::raw("DELETE FROM projects_data WHERE id_project = 1");
         DB::statement($data);   
+        $data = DB::raw("DELETE FROM projects_tasks WHERE id_project = 1");
+        DB::statement($data);   
 
         return response()->json([
             'status' => true,
