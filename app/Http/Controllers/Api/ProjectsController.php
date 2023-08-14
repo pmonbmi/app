@@ -23,18 +23,18 @@ class ProjectsController extends Controller
     public function index(Request $request)
     {
         // add new column
-        $data = DB::raw("ALTER TABLE projects_data ADD COLUMN subcon_colo text AFTER owner_cme");
-        DB::statement($data);
-        $data = DB::raw("ALTER TABLE projects_data ADD COLUMN owner_colo text AFTER subcon_colo");
-        DB::statement($data);
+        // $data = DB::raw("ALTER TABLE projects_data ADD COLUMN subcon_colo text AFTER owner_cme");
+        // DB::statement($data);
+        // $data = DB::raw("ALTER TABLE projects_data ADD COLUMN owner_colo text AFTER subcon_colo");
+        // DB::statement($data);
 
-        // // truncate projects_data
-        // $data = DB::raw("TRUNCATE TABLE projects_data");
-        // DB::statement($data);
-        // $data = DB::raw("TRUNCATE TABLE projects_task");
-        // DB::statement($data);
-        // $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
-        // DB::statement($data);
+        // truncate projects_data
+        $data = DB::raw("TRUNCATE TABLE projects_data");
+        DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE projects_task");
+        DB::statement($data);
+        $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
+        DB::statement($data);
         // // insert raw data to projects_task_names
         // $data = DB::raw("INSERT INTO `projects_task_names` (`id`, `created_at`, `updated_at`, `todo`, `name`, `id_project`, `milestone`, `responsibility`, `category`, `default_active`) VALUES
         // (1, '2023-08-13 20:36:10', '2023-08-13 23:11:40', 'Survey', '02_survey__date_', 2, 'Survey', NULL, NULL, NULL),
