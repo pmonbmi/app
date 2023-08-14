@@ -152,6 +152,196 @@
                         </div><!-- end card body -->
                     </div>
                 </div>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1">
+                                        All
+                                    </a>
+                                </li>
+                                <!-- <li class="nav-item" role="presentation">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#tbg" role="tab" aria-selected="true">
+                                        TBG
+                                    </a>
+                                </li> -->
+                            </ul>
+                            <div class="tab-content text-muted">
+                                <div class="tab-pane active show" id="all" role="tabpanel">
+                                    <h4 class="card-title mb-0 flex-grow-1">Tower</h4>
+                                    <div class="row">
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['SITAC'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">SITAC (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['CME'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">CME (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['COLO'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">COLO (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['TURNKEY'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">TURN KEY (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_active'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Site Status (Active)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_inactive'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Site Status (Inactive)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_po_available'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Status PO (Available)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_po_not_available'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Status PO (Not Available)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h4 class="card-title mb-0 flex-grow-1">Non Tower (Fiber)</h4>
+                                    <div class="row">
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['FO'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">FO (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_active_fo'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Site Status (Active)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_inactive_fo'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Site Status (Inactive)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_po_available_fo'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Status PO (Available)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_po_not_available_fo'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Status PO (Not Available)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tbg" role="tabpanel">
+                                    <h6>Use a color palette</h6>
+                                    <p class="mb-0">
+                                        Opposites attract, and that’s a fact. It’s in our nature to be interested in the unusual, and that’s why using contrasting colors in <a href="javascript:void(0);" class="text-decoration-underline"><b>Graphic Design</b></a> is a must. It’s eye-catching, it makes a statement, it’s impressive graphic design. Increase or decrease the letter spacing depending on the situation and try, try again until it looks right, and each letter has the perfect spot of its own.
+                                    </p>
+                                </div>
+                            </div>
+                        </div><!-- end card-body -->
+                    </div>
+                </div>
                 <div class="col-8">
                     <div class="card crm-widget">
                         <div class="card-header">
@@ -269,6 +459,7 @@ export default {
             ptf: 0,
             pff: 0,
             po_tower: 0,
+            info_tp: [],
             po_fiber: 0,
             zoom: 10.5,
             center: [-6.1753924, 106.8271528],
@@ -317,6 +508,7 @@ export default {
         getData() {
             Dashboard.getDashboard().then((response) => {
                 // response.data.data
+                this.info_tp = response.data.data.info_tp;
                 this.pfa = response.data.data.pfa;
                 this.pta = response.data.data.pta;
                 this.pt = response.data.data.pt;

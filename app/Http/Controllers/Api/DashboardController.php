@@ -473,25 +473,49 @@ class DashboardController extends Controller
         ]);
     }
 
-    
     function dashboard()
     {
-        // this.pfa = response.data.pfa
-        // this.pta = response.data.pta
-        // this.pt = response.data.pt
-        // this.pf = response.data.pf
-        // this.ptf = response.data.ptf
-        // this.pff = response.data.pff
-        // this.po_tower = response.data.po_tower
-        // this.po_fiber = response.data.po_fiber
-        // this.markers = response.data.markers
         $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
+        $all_data = [
+            'SITAC' => 0,
+            'CME' => 0,
+            'COLO' => 0,
+            'TURNKEY' => 0,
+            'FO' => 0,
+            'status_site_active' => 0,
+            'status_site_inactive' => 0,
+            'status_site_active_fo' => 0,
+            'status_site_inactive_fo' => 0,
+            'status_po_available' => 0,
+            'status_po_not_available' => 0,
+            'status_po_available_fo' => 0,
+            'status_po_not_available_fo' => 0,
+        ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
+            if(@$item->data->project_type == 'SITAC'){
+                $all_data['SITAC']++;
+            }else if(@$item->data->project_type == 'CME'){
+                $all_data['CME']++;
+            }else if(@$item->data->project_type == 'COLO'){
+                $all_data['COLO']++;
+            }else if(@$item->data->project_type == 'Turn Key'){
+                $all_data['TURNKEY']++;
+            }
+
+            if(@$item->data->site_status == 'Active'){
+                $all_data['status_site_active']++;
+            }else if(@$item->data->site_status == 'Inactive'){
+                $all_data['status_site_inactive']++;
+            }
+            
             if(@$item->data->po_in_){
+                $all_data['status_po_available']++;
                 $po_tower++;
+            }else{
+                $all_data['status_po_not_available']++;
             }
         }
         $po_tower = number_format($po_tower, 0, ',', '.');
@@ -500,8 +524,21 @@ class DashboardController extends Controller
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
+            if(@$item->data->category == 'FO'){
+                $all_data['FO']++;
+            }
+
+            if(@$item->data->status_site == 'Active'){
+                $all_data['status_site_active_fo']++;
+            }else if(@$item->data->status_site == 'Inactive'){
+                $all_data['status_site_inactive_fo']++;
+            }
+
             if(@$item->data->po_number){
+                $all_data['status_po_available_fo']++;
                 $po_fiber++;
+            }else{
+                $all_data['status_po_not_available_fo']++;
             }
         }
 
@@ -583,6 +620,7 @@ class DashboardController extends Controller
                     'value' => $value_fiber,
                 ],
                 'locations' => $locations,
+                'info_tp' => $all_data,
             ]
         ]);
     }
