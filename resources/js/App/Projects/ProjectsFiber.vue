@@ -5,11 +5,11 @@
 			<div class="row">
 				<div class="col-12">
 					<div class="page-title-box d-sm-flex align-items-center justify-content-between">
-						<h4 class="mb-sm-0">Project Fiber</h4>
+						<h4 class="mb-sm-0">Project Tower</h4>
 						<div class="page-title-right">
 							<ol class="breadcrumb m-0">
 								<li class="breadcrumb-item"><a href="javascript: void(0);">Projects</a></li>
-								<li class="breadcrumb-item active">Project Fiber</li>
+								<li class="breadcrumb-item active">Project Tower</li>
 							</ol>
 						</div>
 					</div>
@@ -105,18 +105,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-lg-12 loading-jqgrid-data">
-					<div class="card p-3">
-						<!-- loading with caption -->
-						<div class="text-center">
-							<div class="spinner-border text-primary" role="status">
-								<span class="visually-hidden">Loading...</span>
-							</div>
-							<div class="text-primary">Loading Data</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-12 jqgrid-data">
+				<div class="col-lg-12">
 					<div class="table-responsive">
 						<table id="grid-table"></table>
 						<div id="grid-pager"></div>
@@ -135,79 +124,54 @@
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
-						<ul class="nav nav-tabs nav-justified mb-3" role="tablist">
-							<li class="nav-item" role="presentation">
-								<a class="nav-link active" data-bs-toggle="tab" href="#personal-resources" role="tab"
-									aria-selected="true">
-									Personal Resources
-								</a>
-							</li>
-							<li class="nav-item" role="presentation">
-								<a class="nav-link" data-bs-toggle="tab" href="#group-resources" role="tab"
-									aria-selected="false" tabindex="-1">
-									Group Resources
-								</a>
-							</li>
-						</ul>
-						<div class="tab-content text-muted">
-							<div class="tab-pane active show" id="personal-resources" role="tabpanel">
-								<div class="table-responsive mt-4">
-									<table class="table align-middle mb-0">
-										<thead class="table-light table-nowrap">
-											<tr>
-												<th scope="col"> # </th>
-												<th scope="col">Account</th>
-												<th scope="col">User Name</th>
-												<th scope="col">Resource Name</th>
-												<th scope="col">Mapping Source</th>
-												<th scope="col">Role</th>
-												<th scope="col">Resource Type</th>
-												<th scope="col">Resource Group</th>
-												<th scope="col">Assignment</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
-												<th scope="row">
-													<div class="form-check">
-														<input class="form-check-input" type="checkbox" value=""
-															:id="'subconcme' + item.id" @click="selectSubconCme(item.id)">
-														<label class="form-check-label" :for="item.id"></label>
-													</div>
-												</th>
-												<td>{{ item.data.username }}</td>
-												<td>{{ item.data.fullname }}</td>
-												<td>{{ item.data.resource_name }}</td>
-												<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
-												<td>{{ item.data.role }}</td>
-												<td>{{ item.data.resource_type }}</td>
-												<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
-												<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
-											</tr>
-										</tbody>
-									</table>
+						<div class="table-responsive mt-4">
+							<table class="table align-middle mb-0">
+								<thead class="table-light table-nowrap">
+									<tr>
+										<th scope="col"> # </th>
+										<th scope="col">Account</th>
+										<th scope="col">User Name</th>
+										<th scope="col">Resource Name</th>
+										<th scope="col">Mapping Source</th>
+										<th scope="col">Role</th>
+										<th scope="col">Resource Type</th>
+										<th scope="col">Resource Group</th>
+										<th scope="col">Assignment</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
+										<th scope="row">
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'subconcme' + item.id" @click="selectSubconCme(item.id)">
+												<label class="form-check-label" :for="item.id"></label>
+											</div>
+										</th>
+										<td>{{ item.data.username }}</td>
+										<td>{{ item.data.fullname }}</td>
+										<td>{{ item.data.resource_name }}</td>
+										<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+										<td>{{ item.data.role }}</td>
+										<td>{{ item.data.resource_type }}</td>
+										<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+										<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+							<div class="col-sm">
+								<div class="text-muted">{{ list_subcon.length }} Results Subcon
 								</div>
-								<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
-									<div class="col-sm">
-										<div class="text-muted">{{ list_subcon.length }} Results Subcon
-										</div>
-									</div>
+							</div>
 
-								</div>
-								<div class="text-center mt-3">
-									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconCme()">Clear
-										Selected</button>
-									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-									<button type="button" class="btn btn-primary" @click="saveSubconCme()">OK</button>
-								</div>
-							</div>
-							<div class="tab-pane" id="group-resources" role="tabpanel">
-								<div class="d-flex mb-1">
-									<div class="flex-grow-1 me-3">
-										Coming soon
-									</div>
-								</div>
-							</div>
+						</div>
+						<div class="text-center mt-3">
+							<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconCme()">Clear
+								Selected</button>
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" @click="saveSubconCme()">OK</button>
 						</div>
 						<!-- end table responsive -->
 					</div>
@@ -223,79 +187,119 @@
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
-						<ul class="nav nav-tabs nav-justified mb-3" role="tablist">
-							<li class="nav-item" role="presentation">
-								<a class="nav-link active" data-bs-toggle="tab" href="#personal-resources" role="tab"
-									aria-selected="true">
-									Personal Resources
-								</a>
-							</li>
-							<li class="nav-item" role="presentation">
-								<a class="nav-link" data-bs-toggle="tab" href="#group-resources" role="tab"
-									aria-selected="false" tabindex="-1">
-									Group Resources
-								</a>
-							</li>
-						</ul>
-						<div class="tab-content text-muted">
-							<div class="tab-pane active show" id="personal-resources" role="tabpanel">
-								<div class="table-responsive mt-4">
-									<table class="table align-middle mb-0">
-										<thead class="table-light table-nowrap">
-											<tr>
-												<th scope="col"> # </th>
-												<th scope="col">Account</th>
-												<th scope="col">User Name</th>
-												<th scope="col">Resource Name</th>
-												<th scope="col">Mapping Source</th>
-												<th scope="col">Role</th>
-												<th scope="col">Resource Type</th>
-												<th scope="col">Resource Group</th>
-												<th scope="col">Assignment</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
-												<th scope="row">
-													<div class="form-check">
-														<input class="form-check-input" type="checkbox" value=""
-															:id="'subconsitac' + item.id" @click="selectSubconSitac(item.id)">
-														<label class="form-check-label" :for="item.id"></label>
-													</div>
-												</th>
-												<td>{{ item.data.username }}</td>
-												<td>{{ item.data.fullname }}</td>
-												<td>{{ item.data.resource_name }}</td>
-												<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
-												<td>{{ item.data.role }}</td>
-												<td>{{ item.data.resource_type }}</td>
-												<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
-												<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
-											</tr>
-										</tbody>
-									</table>
+						<div class="table-responsive">
+							<table class="table align-middle mb-0">
+								<thead class="table-light table-nowrap">
+									<tr>
+										<th scope="col"> # </th>
+										<th scope="col">Account</th>
+										<th scope="col">User Name</th>
+										<th scope="col">Resource Name</th>
+										<th scope="col">Mapping Source</th>
+										<th scope="col">Role</th>
+										<th scope="col">Resource Type</th>
+										<th scope="col">Resource Group</th>
+										<th scope="col">Assignment</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
+										<th scope="row">
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'subconsitac' + item.id"
+													@click="selectSubconSitac(item.id)">
+												<label class="form-check-label" :for="item.id"></label>
+											</div>
+										</th>
+										<td>{{ item.data.username }}</td>
+										<td>{{ item.data.fullname }}</td>
+										<td>{{ item.data.resource_name }}</td>
+										<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+										<td>{{ item.data.role }}</td>
+										<td>{{ item.data.resource_type }}</td>
+										<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+										<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+							<div class="col-sm">
+								<div class="text-muted">{{ list_subcon.length }} Results Subcon
 								</div>
-								<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
-									<div class="col-sm">
-										<div class="text-muted">{{ list_subcon.length }} Results Subcon
-										</div>
-									</div>
+							</div>
 
-								</div>
-								<div class="text-center mt-3">
-									<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconSitac()">Clear
-										Selected</button>
-									<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-									<button type="button" class="btn btn-primary" @click="saveSubconSitac()">OK</button>
+						</div>
+						<div class="text-center mt-3">
+							<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconSitac()">Clear
+								Selected</button>
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" @click="saveSubconSitac()">OK</button>
+						</div>
+						<!-- end table responsive -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="opsiSubconColo" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-xl" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Select Subcon COLO</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<div class="table-responsive">
+							<table class="table align-middle mb-0">
+								<thead class="table-light table-nowrap">
+									<tr>
+										<th scope="col"> # </th>
+										<th scope="col">Account</th>
+										<th scope="col">User Name</th>
+										<th scope="col">Resource Name</th>
+										<th scope="col">Mapping Source</th>
+										<th scope="col">Role</th>
+										<th scope="col">Resource Type</th>
+										<th scope="col">Resource Group</th>
+										<th scope="col">Assignment</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="text-nowrap" v-for="(item, index) in list_subcon" :key="index">
+										<th scope="row">
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'subconcolo' + item.id"
+													@click="selectSubconColo(item.id)">
+												<label class="form-check-label" :for="item.id"></label>
+											</div>
+										</th>
+										<td>{{ item.data.username }}</td>
+										<td>{{ item.data.fullname }}</td>
+										<td>{{ item.data.resource_name }}</td>
+										<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+										<td>{{ item.data.role }}</td>
+										<td>{{ item.data.resource_type }}</td>
+										<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+										<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+							<div class="col-sm">
+								<div class="text-muted">{{ list_subcon.length }} Results Subcon
 								</div>
 							</div>
-							<div class="tab-pane" id="group-resources" role="tabpanel">
-								<div class="d-flex mb-1">
-									<div class="flex-grow-1 me-3">
-										Coming soon
-									</div>
-								</div>
-							</div>
+
+						</div>
+						<div class="text-center mt-3">
+							<button class="btn btn-danger" @click=" selected_subcon = ''; saveSubconColo()">Clear
+								Selected</button>
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" @click="saveSubconColo()">OK</button>
 						</div>
 						<!-- end table responsive -->
 					</div>
@@ -428,6 +432,69 @@
 				</div>
 			</div>
 		</div>
+		<div class="modal fade" id="opsiOwnerColo" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-xl" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Select Owner COLO</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<div class="table-responsive">
+							<table class="table align-middle mb-0">
+								<thead class="table-light table-nowrap">
+									<tr>
+										<th scope="col"> # </th>
+										<th scope="col">Account</th>
+										<th scope="col">User Name</th>
+										<th scope="col">Resource Name</th>
+										<th scope="col">Mapping Source</th>
+										<th scope="col">Role</th>
+										<th scope="col">Resource Type</th>
+										<th scope="col">Resource Group</th>
+										<th scope="col">Assignment</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="text-nowrap" v-for="(item, index) in list_owner" :key="index">
+										<th scope="row">
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" value=""
+													:id="'ownercolo' + item.id" @click="selectOwnerColo(item.id)">
+												<label class="form-check-label" :for="item.id"></label>
+											</div>
+										</th>
+										<td>{{ item.data.username }}</td>
+										<td>{{ item.data.fullname }}</td>
+										<td>{{ item.data.resource_name }}</td>
+										<td>{{ (item.data.mapping_source ? item.data.mapping_source : '-') }}</td>
+										<td>{{ item.data.role }}</td>
+										<td>{{ item.data.resource_type }}</td>
+										<td>{{ (item.data.resource_group ? item.data.resource_group : '-') }}</td>
+										<td>{{ (item.data.assignment ? item.data.assignment : '-') }}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="align-items-center mt-1 row g-3 text-center text-sm-start">
+							<div class="col-sm">
+								<div class="text-muted">{{ list_subcon.length }} Results Subcon
+								</div>
+							</div>
+
+						</div>
+						<div class="text-center mt-3">
+							<button class="btn btn-danger" @click=" selected_owner = ''; saveOwnerColo()">Clear
+								Selected</button>
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" @click="saveOwnerColo()">OK</button>
+						</div>
+						<!-- end table responsive -->
+					</div>
+				</div>
+			</div>
+		</div>
 		<div class="modal fade" id="addTemplate" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
 			aria-hidden="true">
 			<div class="modal-dialog" role="document">
@@ -485,7 +552,8 @@
 											</div>
 										</div>
 										<td>{{
-											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB' : (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
+											file.size > 1024 ? file.size > 1048576 ? (file.size / 1048576).toFixed(2) + 'MB'
+											: (file.size / 1024).toFixed(2) + ' KB' : file.size + ' B'
 										}}</td>
 										<td>
 											<button type="button" class="btn btn-danger btn-sm"
@@ -500,7 +568,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<a href="/template-fiber.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
+						<a href="/template-tower.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
 						<file-upload class="btn btn-sm btn-primary" ref="upload" v-model="files"
 							post-action="/api/projects/import" :multiple="true" :drop="true" :extensions="['csv']"
 							:data="{ _token: csrf_token, id_project: id_project }" @input-file="inputFile"
@@ -521,7 +589,7 @@ import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
 export default {
-	name: "ProjectsFiber",
+	name: "ProjectsTower",
 	data() {
 		return {
 			id_project: '2',
@@ -548,6 +616,7 @@ export default {
 	},
 	methods: {
 		inputFile: function (newFile, oldFile) {
+			console.log(newFile)
 			if (newFile && oldFile && !newFile.active && oldFile.active) {
 				// Get response data
 				if (newFile.xhr) {
@@ -580,39 +649,115 @@ export default {
 				newFile.blob = URL.createObjectURL(newFile.file)
 			}
 		},
-		saveSubcon() {
-			$('#opsiSubcon').modal('hide')
-			$('#opsiSubcon').on('hidden.bs.modal', () => {
-				Subcon.saveSubcon(this.system_id_selected, (this.selected_subcon ? [this.selected_subcon] : []), 'Subcon').then(res => {
+		saveSubconCme() {
+			$('#opsiSubconCme').modal('hide')
+			$('#opsiSubconCme').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_subcon ? [this.selected_subcon] : []), 'Subcon', 'subcon_cme').then(res => {
 					this.refreshGrid()
 				})
 			})
 		},
-		saveOwner() {
-			$('#opsiOwner').modal('hide')
-			$('#opsiOwner').on('hidden.bs.modal', () => {
-				Subcon.saveSubcon(this.system_id_selected, (this.selected_owner ? [this.selected_owner] : []), 'Waspang').then(res => {
+		saveOwnerCme() {
+			$('#opsiOwnerCme').modal('hide')
+			$('#opsiOwnerCme').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_owner ? [this.selected_owner] : []), 'Waspang', 'owner_cme').then(res => {
 					this.refreshGrid()
 				})
 			})
 		},
-		selectSubcon(id) {
+		saveSubconSitac() {
+			$('#opsiSubconSitac').modal('hide')
+			$('#opsiSubconSitac').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_subcon ? [this.selected_subcon] : []), 'Subcon', 'subcon_sitac').then(res => {
+					this.refreshGrid()
+				})
+			})
+		},
+		saveOwnerSitac() {
+			$('#opsiOwnerSitac').modal('hide')
+			$('#opsiOwnerSitac').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_owner ? [this.selected_owner] : []), 'Waspang', 'owner_sitac').then(res => {
+					this.refreshGrid()
+				})
+			})
+		},
+		saveSubconColo() {
+			$('#opsiSubconColo').modal('hide')
+			$('#opsiSubconColo').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_subcon ? [this.selected_subcon] : []), 'Subcon', 'subcon_colo').then(res => {
+					this.refreshGrid()
+				})
+			})
+		},
+		saveOwnerColo() {
+			$('#opsiOwnerColo').modal('hide')
+			$('#opsiOwnerColo').on('hidden.bs.modal', () => {
+				Subcon.saveSubcon(this.system_id_selected, (this.selected_owner ? [this.selected_owner] : []), 'Waspang', 'owner_colo').then(res => {
+					this.refreshGrid()
+				})
+			})
+		},
+		selectSubconSitac(id) {
 			$('.form-check-input').prop('checked', false);
-			$('#' + id).prop('checked', true);
+			$('#subconsitac' + id).prop('checked', true);
 			this.selected_subcon = id
 		},
-		selectOwner(id) {
+		selectOwnerSitac(id) {
 			$('.form-check-input').prop('checked', false);
-			$('#' + id).prop('checked', true);
+			$('#ownersitac' + id).prop('checked', true);
 			this.selected_owner = id
 		},
-		getSubcon(system_id='') {
+		selectSubconCme(id) {
+			$('.form-check-input').prop('checked', false);
+			$('#subconcme' + id).prop('checked', true);
+			this.selected_subcon = id
+		},
+		selectOwnerCme(id) {
+			$('.form-check-input').prop('checked', false);
+			$('#ownercme' + id).prop('checked', true);
+			this.selected_owner = id
+		},
+		selectSubconColo(id) {
+			$('.form-check-input').prop('checked', false);
+			$('#subconcolo' + id).prop('checked', true);
+			this.selected_subcon = id
+		},
+		selectOwnerColo(id) {
+			$('.form-check-input').prop('checked', false);
+			$('#ownercolo' + id).prop('checked', true);
+			this.selected_owner = id
+		},
+		getSubconCme(system_id = '') {
 			Subcon.get('Subcon').then(res => {
 				this.list_subcon = res.data
 			})
 			this.system_id_selected = system_id
 		},
-		getOwner(system_id='') {
+		getOwnerCme(system_id = '') {
+			Subcon.get('Waspang').then(res => {
+				this.list_owner = res.data
+			})
+			this.system_id_selected = system_id
+		},
+		getSubconSitac(system_id = '') {
+			Subcon.get('Subcon').then(res => {
+				this.list_subcon = res.data
+			})
+			this.system_id_selected = system_id
+		},
+		getOwnerSitac(system_id = '') {
+			Subcon.get('Waspang').then(res => {
+				this.list_owner = res.data
+			})
+			this.system_id_selected = system_id
+		},
+		getSubconColo(system_id = '') {
+			Subcon.get('Subcon').then(res => {
+				this.list_subcon = res.data
+			})
+			this.system_id_selected = system_id
+		},
+		getOwnerColo(system_id = '') {
 			Subcon.get('Waspang').then(res => {
 				this.list_owner = res.data
 			})
@@ -620,26 +765,50 @@ export default {
 		},
 		getDataGrid() {
 			var _this = this
-			_this.project.columns.forEach(item => {
+			var column = []
+			_this.project.forEach(item => {
 				if (item.editoptions && item.editoptions.dataInit) { item.editoptions.dataInit = eval("(" + item.editoptions.dataInit + ")"); }
-				if (item.formatter) { item.formatter = eval("(" + item.formatter + ")"); }
+				if (item.searchoptions && item.searchoptions.dataInit) { item.searchoptions.dataInit = eval("(" + item.searchoptions.dataInit + ")"); }
+				if (item.formatter_custom) { item.formatter = eval("(" + item.formatter + ")"); }
+				// column.push(item.label)
 			});
-			$(document).on("click", ".opsiSubcon", function () { var systemid = $(this).data('systemid'); _this.getSubcon(systemid) });
-			$(document).on("click", ".opsiOwner", function () { var systemid = $(this).data('systemid'); _this.getOwner(systemid) });
-			function subcon( cellvalue, options, rowObject, action, actionOptions, rowdata ) {
-				var text = (cellvalue.subcon ? cellvalue.subcon : '<span class="text-muted">Select Subcon</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiSubcon" data-bs-toggle="modal"  data-bs-target="#opsiSubcon" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+			$(document).on("click", ".opsiSubconCme", function () { var systemid = $(this).data('systemid'); _this.getSubconCme(systemid) });
+			$(document).on("click", ".opsiOwnerCme", function () { var systemid = $(this).data('systemid'); _this.getOwnerCme(systemid) });
+			$(document).on("click", ".opsiSubconSitac", function () { var systemid = $(this).data('systemid'); _this.getSubconSitac(systemid) });
+			$(document).on("click", ".opsiOwnerSitac", function () { var systemid = $(this).data('systemid'); _this.getOwnerSitac(systemid) });
+			$(document).on("click", ".opsiSubconColo", function () { var systemid = $(this).data('systemid'); _this.getSubconColo(systemid) });
+			$(document).on("click", ".opsiOwnerColo", function () { var systemid = $(this).data('systemid'); _this.getOwnerColo(systemid) });
+			function subcon_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Subcon CME</span>'
+				var text = (cellvalue.subcon_cme ? cellvalue.subcon_cme : '<span class="text-muted">Select Subcon CME</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiSubconCme" data-bs-toggle="modal"  data-bs-target="#opsiSubconCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
-			function owner(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				var text = (cellvalue.owner ? cellvalue.owner : '<span class="text-muted">Select Owner</span>')
-				return '<a href="#" class="btn btn-sm btn-light opsiOwner" data-bs-toggle="modal"  data-bs-target="#opsiOwner" data-systemid="'+cellvalue.system_id+'" style="width: 100%; text-align: left;">'+text+' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+			function owner_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Owner CME</span>'
+				var text = (cellvalue.owner_cme ? cellvalue.owner_cme : '<span class="text-muted">Select Owner CME</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiOwnerCme" data-bs-toggle="modal"  data-bs-target="#opsiOwnerCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
-			function text_green(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				cellvalue = (cellvalue ? cellvalue : '<span class="text-muted">No Data</span>')
-				return '<span class="text-success">'+cellvalue+'</span>';
+			function subcon_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Subcon SITAC</span>'
+				var text = (cellvalue.subcon_sitac ? cellvalue.subcon_sitac : '<span class="text-muted">Select Subcon SITAC</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+			}
+			function owner_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Owner SITAC</span>'
+				var text = (cellvalue.owner_sitac ? cellvalue.owner_sitac : '<span class="text-muted">Select Owner SITAC</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiOwnerSitac" data-bs-toggle="modal"  data-bs-target="#opsiOwnerSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+			}
+			function subcon_colo(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Subcon COLO</span>'
+				var text = (cellvalue.subcon_colo ? cellvalue.subcon_colo : '<span class="text-muted">Select Subcon COLO</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconColo" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
+			}
+			function owner_colo(cellvalue, options, rowObject, action, actionOptions, rowdata) {
+				if(!cellvalue) return '<span class="text-muted">Select Owner COLO</span>'
+				var text = (cellvalue.owner_colo ? cellvalue.owner_colo : '<span class="text-muted">Select Owner COLO</span>')
+				return '<a href="#" class="btn btn-sm btn-light opsiOwnerColo" data-bs-toggle="modal"  data-bs-target="#opsiOwnerColo" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			jQuery(function ($) {
-
 				var grid_selector = "#grid-table";
 				var pager_selector = "#grid-pager";
 				var parent_column = $(grid_selector).closest('[class*="col-"]');
@@ -647,16 +816,18 @@ export default {
 					$(grid_selector).jqGrid('setGridWidth', parent_column.width());
 				})
 				jQuery(grid_selector).jqGrid({
-					data: _this.project.data,
-					datatype: "local",
-					height: 450,
-					colModel: _this.project.columns,
+					url: '/api/projects?id=2',
+					datatype: "json",
+					colNames: column,
+					colModel: _this.project,
 					colMenu: true,
 					shrinkToFit: false,
-					viewrecords: true,
+					height: 450,
 					rowNum: 10,
-					rowList: [10, 20, 30],
+					loadonce: false,
+					rowList: [10, 50, 100, 500, 1000],
 					pager: pager_selector,
+					viewrecords: true,
 					altRows: true,
 					onSelectRow: function (id, status, e) {
 						if (id && id !== selRow) {
@@ -670,6 +841,11 @@ export default {
 						jQuery(grid_selector).jqGrid('editRow', id
 							, {
 								keys: true,
+								url: '/api/projects/update?_id_project=' + id_project + '&system_id=' + _this.system_id_selected,
+								mtype: "GET",
+								aftersavefunc: function (rowid, response) {
+									_this.refreshGrid()
+								},
 								oneditfunc: function () {
 									// focus e.target.firstChild
 									setTimeout(function () {
@@ -683,11 +859,31 @@ export default {
 						$('.inline-edit-cell').attr('style', 'width: 100%;')
 					},
 					caption: "Listing Projects Tower"
-
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
 				$('.colmenuspan').addClass('ri-filter-3-fill')
-				// disable icon trigger for colMenu
+				// inline add 
+				var id_project = _this.id_project;
+
+				jQuery(grid_selector).jqGrid('inlineNav', pager_selector, {
+					addParams: {
+						// save to api/projects
+						addRowParams: {
+							keys: true,
+							url: '/api/projects/add?_id_project=' + id_project + '',
+							mtype: "GET",
+							aftersavefunc: function (rowid, response) {
+								_this.refreshGrid()
+							}
+						}
+					},
+					edit: false,
+					add: true,
+					save: false,
+					del: false,
+					cancel: true,
+					editParams: false
+				});
 				setTimeout(() => {
 					$('.menu_icon').remove();
 				}, 1000);
@@ -739,19 +935,8 @@ export default {
 			});
 		},
 		async refreshGrid() {
-			$('.loading-jqgrid-data').removeClass('d-none');
-			$('.jqgrid-data').addClass('d-none');
 			$('.btn-action').addClass('d-none'); selRow = null;
-			await Projects.get(this.id_project, this.layout_template).then((res) => {
-				this.project = res.data;
-				$('.loading-jqgrid-data').addClass('d-none');
-				$('.jqgrid-data').removeClass('d-none');
-				$("#grid-table").jqGrid('setGridParam', {
-					data: this.project.data,
-					datatype: "local",
-					page: 1
-				}).trigger('reloadGrid');
-			});
+			jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 		},
 		exportCsv() {
 			var options = { separator: ",", separatorReplace: " ", quote: '"', escquote: '"', newLine: "\r\n", replaceNewLine: " ", includeCaption: true, includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".csv", mimetype: "text/csv;charset=utf-8", onBeforeExport: null, returnAsString: false, loadIndicator: true, treeindent: ' ' }
@@ -775,54 +960,13 @@ export default {
 				beforeShowForm: function (e) {
 					$('#FrmGrid_grid-table').attr('style', 'height: 400px; overflow: auto;')
 					$('#tr_system_id').remove();
-					$('#tr_ntp_spmk_assignment').remove();
-					$('#tr_site_status').remove();
-					$('#tr_site_status').remove();
-					$('#tr_po_number').remove();
-					$('#tr_remarks_po').remove();
-					$('#tr_so_year').remove();
-					$('#tr_tahun_po').remove();
-					$('#tr_po_status').remove();
-					$('#tr_site_type').remove();
-					$('#tr_tower_height').remove();
-					$('#tr_kom_date').remove();
-					$('#tr_drop_cancel').remove();
-					$('#tr_hold').remove();
-					$('#tr_gap_analysis_sitac_cme').remove();
-					$('#tr_milestone_acceptance').remove();
-					$('#tr_status_progress_acceptance').remove();
-					$('#tr_possibility').remove();
-					$('#tr_admin_support').remove();
-					$('#tr_tanggal_po_klien').remove();
-					$('#tr_po_received_date').remove();
-					$('#tr_validity_po_date').remove();
-					$('#tr_po_in').remove();
-					$('#tr_top_1').remove();
-					$('#tr_top_2').remove();
-					$('#tr_top_3').remove();
-					$('#tr_top_4').remove();
-					$('#tr_top_5').remove();
-					$('#tr_top_6').remove();
-					$('#tr_term_1').remove();
-					$('#tr_term_2').remove();
-					$('#tr_term_3').remove();
-					$('#tr_term_4').remove();
-					$('#tr_term_5').remove();
-					$('#tr_term_6').remove();
 				},
 				afterSubmit: function (response, postdata) {
 					// close popup
 					$('.ui-icon-closethick').trigger('click');
 					// refresh grid
 					$('.btn-action').addClass('d-none'); selRow = null;
-					Projects.get(id_project, layout_template).then((res) => {
-						this.project = res.data;
-						$("#grid-table").jqGrid('setGridParam', {
-							data: this.project.data,
-							datatype: "local",
-							page: 1
-						}).trigger('reloadGrid');
-					});
+					jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 					return [true, "", ""]
 				}
 			});
@@ -842,14 +986,7 @@ export default {
 					$('.ui-icon-closethick').trigger('click');
 					// refresh grid
 					$('.btn-action').addClass('d-none'); selRow = null;
-					Projects.get(id_project, layout_template).then((res) => {
-						this.project = res.data;
-						$("#grid-table").jqGrid('setGridParam', {
-							data: this.project.data,
-							datatype: "local",
-							page: 1
-						}).trigger('reloadGrid');
-					});
+					jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 				}
 			});
 			$('.btn-action').addClass('d-none'); selRow = null;
@@ -863,14 +1000,7 @@ export default {
 				mtype: "GET",
 			})
 			setTimeout(() => {
-				Projects.get(id_project).then((res) => {
-					this.project = res.data;
-					$("#grid-table").jqGrid('setGridParam', {
-						data: this.project.data,
-						datatype: "local",
-						page: 1
-					}).trigger('reloadGrid');
-				});
+				jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 			}, 100);
 			$('.btn-action').addClass('d-none'); selRow = null;
 		},
@@ -958,19 +1088,14 @@ export default {
 		},
 	},
 	created() {
-
-		$('.loading-jqgrid-data').removeClass('d-none');
-		$('.jqgrid-data').addClass('d-none');
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
 		setTimeout(() => {
-			Projects.get(this.id_project, this.layout_template).then((res) => {
-				$('.loading-jqgrid-data').addClass('d-none');
-				$('.jqgrid-data').removeClass('d-none');
+			Projects.column(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
 				this.getDataGrid();
 				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
 			});
-		}, 300);
+		}, 1);
 		this.getTemplate()
 	},
 };

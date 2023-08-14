@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\ProjectsLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 class ProjectsController extends Controller
@@ -21,6 +22,68 @@ class ProjectsController extends Controller
     // get form data where form_id
     public function index(Request $request)
     {
+        // add new column
+        $data = DB::raw("ALTER TABLE projects_data ADD COLUMN subcon_colo text AFTER owner_cme");
+        DB::statement($data);
+        $data = DB::raw("ALTER TABLE projects_data ADD COLUMN owner_colo text AFTER subcon_colo");
+        DB::statement($data);
+
+        // truncate projects_data
+        $data = DB::raw("TRUNCATE TABLE projects_data");
+        DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE projects_task");
+        DB::statement($data);
+        $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
+        DB::statement($data);
+        // insert raw data to projects_task_names
+        $data = DB::raw("INSERT INTO `projects_task_names` (`id`, `created_at`, `updated_at`, `todo`, `name`, `id_project`, `milestone`, `responsibility`, `category`, `default_active`) VALUES
+        (1, '2023-08-13 20:36:10', '2023-08-13 23:11:40', 'Survey', '02_survey__date_', 2, 'Survey', NULL, NULL, NULL),
+        (2, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'MOS', '06__mos__date_', 2, 'MOS', NULL, NULL, NULL),
+        (3, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Digging Pole', '07__diging__date_', 2, 'Digging Pole', NULL, NULL, NULL),
+        (4, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Civil Work', '08__civil_work__date_', 2, 'Civil Work', NULL, NULL, NULL),
+        (5, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Cable Work', '09__cable_work__date_', 2, 'Cable Work', NULL, NULL, NULL),
+        (6, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'RFS Partial', 'actual_rfs__date_', 2, 'RFS Partial', NULL, NULL, NULL),
+        (7, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'RFS', '12__dokumen_rfs__date_', 2, 'RFS', NULL, NULL, NULL),
+        (8, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'ATP Operator', '13__atp_operator_approval__date_', 2, 'ATP Operator', NULL, NULL, NULL),
+        (9, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Invitation ATP Fisik', 'invitation_atp_mitra', 2, 'Invitation ATP Fisik', NULL, NULL, NULL),
+        (10, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Pra ATP', 'atp_mitra_aktual', 2, 'Pra ATP', NULL, NULL, NULL),
+        (11, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'ATP Mitra', '14__atp_mitra_approval__date_', 2, 'ATP Mitra', NULL, NULL, NULL),
+        (13, '2023-08-14 12:20:43', NULL, 'Hunting /  Survey', 'plan_hunting____survey', 1, 'Hunting /  Survey', NULL, 'sitac', NULL),
+        (14, '2023-08-14 12:20:43', NULL, 'Validation', 'plan_validation', 1, 'Validation', NULL, 'sitac', NULL),
+        (15, '2023-08-14 12:20:43', NULL, 'BAN', 'plan_ban', 1, 'BAN', NULL, 'sitac', NULL),
+        (16, '2023-08-14 12:20:43', NULL, 'BAK', 'plan_bak', 1, 'BAK', NULL, 'sitac', NULL),
+        (17, '2023-08-14 12:20:43', NULL, 'PKS', 'plan_pks', 1, 'PKS', NULL, 'sitac', NULL),
+        (18, '2023-08-14 12:20:43', NULL, 'IW', 'plan_iw', 1, 'IW', NULL, 'sitac', NULL),
+        (19, '2023-08-14 12:20:43', NULL, 'Rekom', 'plan_rekom', 1, 'Rekom', NULL, 'sitac', NULL),
+        (20, '2023-08-14 12:20:43', NULL, 'Soil Test', 'plan_soil_test', 1, 'Soil Test', NULL, 'sitac', NULL),
+        (21, '2023-08-14 12:20:43', NULL, 'Soil Test', 'plan_soil_test', 1, 'Soil Test', NULL, 'sitac', NULL),
+        (22, '2023-08-14 12:20:43', NULL, 'RFC', 'plan_rfc', 1, 'RFC', NULL, 'sitac', NULL),
+        (23, '2023-08-14 12:20:43', NULL, 'Legal / Binder', 'plan_doc_legal_binder', 1, 'Legal / Binder', NULL, 'sitac', NULL),
+        (24, '2023-08-14 12:20:43', NULL, 'IMB', 'plan_imb', 1, 'IMB', NULL, 'sitac', NULL),
+        (39, '2023-08-14 12:27:47', NULL, 'Bouwplank', 'plan_bouwplank', 1, 'Bouwplank', NULL, 'cme', NULL),
+        (40, '2023-08-14 12:27:47', NULL, 'Excavation', 'plan_excavation', 1, 'Excavation', NULL, 'cme', NULL),
+        (41, '2023-08-14 12:27:47', NULL, 'Rebaring', 'plan_rebaring', 1, 'Rebaring', NULL, 'cme', NULL),
+        (42, '2023-08-14 12:27:47', NULL, 'Pouring', 'plan_pouring', 1, 'Pouring', NULL, 'cme', NULL),
+        (43, '2023-08-14 12:27:47', NULL, 'Pondasi RBS', 'plan_pondasi_rbs', 1, 'Pondasi RBS', NULL, 'cme', NULL),
+        (45, '2023-08-14 12:27:47', NULL, 'Erection', 'plan_erection', 1, 'Erection', NULL, 'cme', NULL),
+        (46, '2023-08-14 12:27:47', NULL, 'ME / Grounding', 'plan_me_grounding', 1, 'ME / Grounding', NULL, 'cme', NULL),
+        (47, '2023-08-14 12:27:47', NULL, 'PLN Connection', 'plan_pln_connection', 1, 'PLN Connection', NULL, 'cme', NULL),
+        (48, '2023-08-14 12:27:47', NULL, 'RFI', 'plan_rfi', 1, 'RFI', NULL, 'cme', NULL),
+        (49, '2023-08-14 12:27:47', NULL, 'Pra ATP', 'plan_pra_atp_tii__date_', 1, 'Pra ATP', NULL, 'cme', NULL),
+        (50, '2023-08-14 12:27:47', NULL, 'ATP', 'plan_atp', 1, 'ATP', NULL, 'cme', NULL),
+        (51, '2023-08-14 12:27:47', NULL, 'Closing ATP', 'plan_closing_atp', 1, 'Closing ATP', NULL, 'cme', NULL),
+        (53, '2023-08-14 12:27:47', NULL, 'Binder', 'plan_doc_legal_binder', 1, 'Binder', NULL, 'cme', NULL),
+        (54, '2023-08-14 12:29:32', NULL, 'Bouwplank', 'plan_bouwplank', 1, 'Bouwplank', NULL, 'colo', NULL),
+        (55, '2023-08-14 12:27:47', NULL, 'Pondasi RBS', 'plan_pondasi_rbs', 1, 'Pondasi RBS', NULL, 'colo', NULL),
+        (56, '2023-08-14 12:27:47', NULL, 'ME / Grounding', 'plan_me_grounding', 1, 'ME / Grounding', NULL, 'colo', NULL),
+        (57, '2023-08-14 12:27:47', NULL, 'RFI', 'plan_rfi', 1, 'RFI', NULL, 'colo', NULL),
+        (58, '2023-08-14 12:27:47', NULL, 'ATP', 'plan_atp', 1, 'ATP', NULL, 'colo', NULL),
+        (59, '2023-08-14 12:27:47', NULL, 'Closing ATP', 'plan_closing_atp', 1, 'Closing ATP', NULL, 'colo', NULL),
+        (60, '2023-08-14 12:27:47', NULL, 'Binder', 'plan_doc_legal_binder', 1, 'Binder', NULL, 'colo', NULL)");
+        DB::statement($data);
+
+        // return response()->json($data);
+        die;
         $id = $request->id;
         $rows = $request->rows;
         $page = $request->page;
@@ -225,6 +288,29 @@ class ProjectsController extends Controller
                         ];
                         // break;
                     }
+                    if ($item_col->name == 'subcon_colo') {
+                        if (@$item->subcon_colo) {
+                            if (@count(json_decode($item->subcon_colo)) == 0) {
+                                $item->subcon_colo = '';
+                            } else if (@count(json_decode($item->subcon_colo)) > 0) {
+                                $item->subcon_colo = json_decode($item->subcon_colo)[0];
+                                $subcon_colo = ProjectsData::where('id', $item->subcon_colo)->first();
+                                if (!$subcon_colo) {
+                                    $item->subcon_colo = '';
+                                } else {
+                                    $subcon_colo = json_decode($subcon_colo->data);
+                                    $item->subcon_colo = $subcon_colo->resource_name;
+                                }
+                            }
+                        } else {
+                            $item->subcon_colo = '';
+                        }
+                        $data->subcon_colo = [
+                            'system_id' => $item->system_id,
+                            'subcon_colo' => @$item->subcon_colo ? $item->subcon_colo : '',
+                        ];
+                        // break;
+                    }
                     if ($item_col->name == 'owner_sitac') {
                         if (@$item->owner_sitac) {
                             if (@count(json_decode($item->owner_sitac)) == 0) {
@@ -246,7 +332,6 @@ class ProjectsController extends Controller
                             'system_id' => $item->system_id,
                             'owner_sitac' => @$item->owner_sitac ? $item->owner_sitac : '',
                         ];
-                        // break;
                     }
                     if ($item_col->name == 'owner_cme') {
                         if (@$item->owner_cme) {
@@ -268,6 +353,29 @@ class ProjectsController extends Controller
                         $data->owner_cme = [
                             'system_id' => $item->system_id,
                             'owner_cme' => @$item->owner_cme ? $item->owner_cme : '',
+                        ];
+                        // break;
+                    }
+                    if ($item_col->name == 'owner_colo') {
+                        if (@$item->owner_colo) {
+                            if (@count(json_decode($item->owner_colo)) == 0) {
+                                $item->owner_colo = '';
+                            } else if (@count(json_decode($item->owner_colo)) > 0) {
+                                $item->owner_colo = json_decode($item->owner_colo)[0];
+                                $owner_colo = ProjectsData::where('id', $item->owner_colo)->first();
+                                if (!$owner_colo) {
+                                    $item->owner_colo = '';
+                                } else {
+                                    $owner_colo = json_decode($owner_colo->data);
+                                    $item->owner_colo = $owner_colo->fullname;
+                                }
+                            }
+                        } else {
+                            $item->owner_colo = '';
+                        }
+                        $data->owner_colo = [
+                            'system_id' => $item->system_id,
+                            'owner_colo' => @$item->owner_colo ? $item->owner_colo : '',
                         ];
                         // break;
                     }
@@ -474,20 +582,30 @@ class ProjectsController extends Controller
         ini_set('display_errors', 1);
         $_id_project = $request->id_project;
         $file = $request->file('file');
-        $contents = file($file);
+        $contents = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $contents = str_replace(array("\r\n", "\n\r", "\n", "\r"), ',', $contents);
+        // print_r($contents);die;
+        // remove first column
+        // if ($_id_project == 2) {
+        $contents = array_slice($contents, 1);
+        // }
 
         $_header = array_shift($contents);
         $_header = str_replace("\r\n", "", $_header);
         $header = explode(";", $_header);
         $body = [];
+        // force to 357 length of array separate by ;
+
         foreach ($contents as $line) {
             $line = str_replace("\r\n", "", $line);
             $body[] = explode(";", $line);
         }
         $processed = 0;
         $unprocessed = 0;
-
+        
+        // dd($body[1]);
         foreach ($body as $item) {
+
             if (count($header) != count($item)) {
                 $unprocessed += 1;
                 continue;
@@ -510,33 +628,52 @@ class ProjectsController extends Controller
                 $system_id = "FIB-" . date('Ymd-His') . "-" . rand(1000, 9999);
             }
             $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();
-            foreach ($project_task_name as $item) {
-                $type = '';
-                if ($data['project_type'] == 'COLO') {
-                    $type = 'colocation';
-                } else {
-                    $type = $data['project_type'];
-                }
-                $type = strtolower($type);
-                $status = 0;
-                if ($item->category == $type) {
-                    $status = 1;
-                }
-                if ($type == 'turnkey') {
-                    if ($item->category == 'cme') {
-                        $status = 1;
-                    } else if ($item->category == 'sitac') {
+            foreach ($project_task_name as $item2) {
+                if($_id_project == 1){
+                    $type = '';
+                    // dd($data);
+                    if ($data['project_type'] == 'COLO') {
+                        $type = 'colocation';
+                    } else {
+                        $type = $data['project_type'];
+                    }
+                    $type = strtolower($type);
+                    $status = 0;
+                    if ($item2->category == $type) {
                         $status = 1;
                     }
+                    if ($type == 'turnkey') {
+                        if ($item2->category == 'cme') {
+                            $status = 1;
+                        } else if ($item2->category == 'sitac') {
+                            $status = 1;
+                        }
+                    }
+                    $project_task = new ProjectsTask();
+                    $project_task->id_project = $_id_project;
+                    $project_task->system_id = $system_id;
+                    $project_task->task = $item2->todo;
+                    $project_task->milestone = $item2->milestone;
+                    $project_task->active = $status;
+                    $project_task->category = $item2->category;
+                    $project_task->save();
+                }else{
+                    $status = 0;
+                    // if item2 in array $data
+                    // dd($header);
+                    if (in_array($item2->name, $header)) {
+                        $status = 1;
+                    }
+                    // if($item2->)
+                    $project_task = new ProjectsTask();
+                    $project_task->id_project = $_id_project;
+                    $project_task->system_id = $system_id;
+                    $project_task->task = $item2->todo;
+                    $project_task->milestone = $item2->milestone;
+                    $project_task->active = $status;
+                    $project_task->category = $item2->category;
+                    $project_task->save();
                 }
-                $project_task = new ProjectsTask();
-                $project_task->id_project = $_id_project;
-                $project_task->system_id = $system_id;
-                $project_task->task = $item->todo;
-                $project_task->milestone = $item->milestone;
-                $project_task->active = $status;
-                $project_task->category = $item->category;
-                $project_task->save();
             }
             if ($_id_project == 1) {
                 // get first index
@@ -546,30 +683,47 @@ class ProjectsController extends Controller
                     $date = null;
                 }
                 $data['ntp_spmk_assignment'] = $date;
-                $_data = array_slice($data, 1, 112);
-                $_milestone = array_slice($data, 113);
-                $milestone = [];
-                $task = ProjectsTask::where('system_id', $system_id)->get();
-                foreach ($task as $item) {
-                    $check_milestone_csv = @$_milestone[$item->task] ? $_milestone[$item->task] : '';
+                foreach ($project_task_name as $item2) {
+                    $check_milestone_csv = @$data[$item2->name] ? $data[$item2->name] : '';
                     if ($check_milestone_csv != '') {
                         ProjectsTask::where([
-                            'task' => $item->task,
+                            'task' => $item2->todo,
                             'system_id' => $system_id
                         ])->update([
                             'is_import' => 1,
                         ]);
                     }
                 }
-                $data = array_merge($_data, $milestone);
             }
+            if ($_id_project == 2) {
+                // get first index
+                $date = date('Y-m-d', strtotime($data['spk_ntp']));
+                // if date is not valid
+                if ($date == '1970-01-01') {
+                    $date = null;
+                }
+                $data['spk_ntp'] = $date;
+                // $task = ProjectsTask::where('system_id', $system_id)->get();
+                foreach ($project_task_name as $item2) {
+                    $check_milestone_csv = @$data[$item2->name] ? $data[$item2->name] : '';
+                    if ($check_milestone_csv != '') {
+                        ProjectsTask::where([
+                            'task' => $item2->todo,
+                            'system_id' => $system_id
+                        ])->update([
+                            'is_import' => 1,
+                        ]);
+                    }
+                }
+            }
+            // dd($data);
 
 
             $data['system_id'] = $system_id;
             $project_data = new ProjectsData();
             $project_data->system_id = $system_id;
             $project_data->id_project = $_id_project;
-            $project_data->so_id = $data['so_id'];
+            $project_data->so_id = @$data['so_id'] ? $data['so_id'] : (@$data['sonumb'] ? $data['sonumb'] : '');
             $project_data->data = json_encode($data);
             $project_data->save();
             $processed += 1;
@@ -582,44 +736,99 @@ class ProjectsController extends Controller
             'unprocessed' => $unprocessed,
         ]);
     }
+    // public function import_data(Request $request)
+    // {
+    //     ini_set('display_errors', 1);
+    //     $_id_project = $request->id_project;
+    //     $file = $request->file('file');
+    //     $contents = file($file);
+    //     $arr = explode(';', $contents[0]);
+    //     // { "label": "Project", "name": "project", "editable": true, "autosize": true, "edittype": "text" },
+    //     $data = [];
+    //     $text = '';
+    //     foreach ($arr as $item) {
+    //         // clean string from whitespace first
+    //         $item = trim($item);
+    //         $name = strtolower(str_replace(' ', '_', $item));
+    //         // if name contains "/" then replace with "_"
+    //         if (strpos($name, '/') !== false) {
+    //             $name = str_replace('/', '_', $name);
+    //         }
+    //         // if name contains "-" then replace with "_"
+    //         if (strpos($name, '-') !== false) {
+    //             $name = str_replace('-', '_', $name);
+    //         }
+    //         // if name contains "(" then replace with "_"
+    //         if (strpos($name, '(') !== false) {
+    //             $name = str_replace('(', '_', $name);
+    //         }
+    //         // if name contains ")" then replace with "_"
+    //         if (strpos($name, ')') !== false) {
+    //             $name = str_replace(')', '_', $name);
+    //         }
+    //         // if name contains "." then replace with "_"
+    //         if (strpos($name, '.') !== false) {
+    //             $name = str_replace('.', '_', $name);
+    //         }
+    //         // if name contains "," then replace with "_"
+    //         if (strpos($name, ',') !== false) {
+    //             $name = str_replace(',', '_', $name);
+    //         }
+    //         // if name contains """ then replace with ""
+    //         if (strpos($name, '"') !== false) {
+    //             $name = str_replace('"', '', $name);
+    //         }
+    //         // check unique name from array
+    //         if (in_array(strtolower(str_replace(' ', '_', $item)), array_column($data, 'name'))) {
+    //             $name = strtolower(str_replace(' ', '_', $item)) .'_'. rand(1, 9999);
+    //         }
+
+    //         // output separate with ;
+            
+    //         $data[] = [
+    //             'label' => $item,
+    //             'name' => $name,
+    //             'editable' => true,
+    //             'autosize' => true,
+    //             'edittype' => 'text'
+    //         ];
+    //         $text .= ';'.$name;
+
+    //     }
+    //     // dd($text);
+    //     // print_r($data);die;
+    //     // json encode
+    //     // print_r($text);die;
+    //     // clean string from whitespace first from $text
+    //     $newString = mb_convert_encoding($data, "UTF-8", "auto");
+    //     // dd($newString);
+    //     return response()->json([
+    //         'status' => 'success',
+    //         'message' => 'Imported data successfully',
+    //         'data' => $newString,
+    //         'text' => $text
+    //     ]);
+    // }
 
     public function add(Request $request)
     {
         $data = $request->query();
-        // $_id_project = 1;
         $_id_project = $data['_id_project'];
         unset($data['_id_project']);
         unset($data['oper']);
         unset($data['id']);
-        // SID-202305102001
         if ($_id_project == 1) {
-            // project tower
             $system_id = "TOW-" . date('Ymd-His') . "-" . rand(1000, 9999);
         } else if ($_id_project == 2) {
-            // project fiber
             $system_id = "FIB-" . date('Ymd-His') . "-" . rand(1000, 9999);
         } else if ($_id_project == 3) {
-            // project subcon
             $system_id = "SUB-" . date('Ymd-His');
-            // generate username with fullname
             $data['username'] = strtolower(explode(' ', $data['fullname'])[0]) . date('ymd-His');
-            // generate password
             $data['password'] = substr(md5(rand()), 0, 8);
         } else if ($_id_project == 4) {
-            // project subcon
             $system_id = "PT-" . date('Ymd-His');
         }
         $data['system_id'] = $system_id;
-        $to_insert = [
-            'system_id' => $system_id,
-        ];
-        // merge to to_insert
-        $data = array_merge($to_insert, $data);
-        // dd($to_insert);
-        // set system_id first array
-        // remove key set array index
-        // dd($data);
-        // $data = array_values($to_insert);
         $project_data = new ProjectsData();
         $project_data->system_id = $system_id;
         $project_data->id_project = $_id_project;
@@ -635,21 +844,28 @@ class ProjectsController extends Controller
             $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();
             // loop
             foreach ($project_task_name as $item) {
-                $type = '';
-                if ($data['project_type'] == 'COLO') {
-                    $type = 'colocation';
-                } else {
-                    $type = $data['project_type'];
-                }
-                $type = strtolower($type);
-                $status = 0;
-                if ($item->category == $type) {
-                    $status = 1;
-                }
-                if ($type == 'turnkey') {
-                    if ($item->category == 'cme') {
+                if($_id_project == 1){
+                    $type = '';
+                    if ($data['project_type'] == 'COLO') {
+                        $type = 'colocation';
+                    } else {
+                        $type = $data['project_type'];
+                    }
+                    $type = strtolower($type);
+                    $status = 0;
+                    if ($item->category == $type) {
                         $status = 1;
-                    } else if ($item->category == 'sitac') {
+                    }
+                    if ($type == 'turnkey') {
+                        if ($item->category == 'cme') {
+                            $status = 1;
+                        } else if ($item->category == 'sitac') {
+                            $status = 1;
+                        }
+                    }
+                }else{
+                    $status = 0;
+                    if ($item->category == $data['project_type']) {
                         $status = 1;
                     }
                 }
@@ -790,6 +1006,10 @@ class ProjectsController extends Controller
         $data = $request->query();
         $id_project = $data['_id_project'];
         $system_id = $data['system_id'];
+
+        if(@!$system_id){
+            return $this->add($request);
+        }
         unset($data['id']);
         unset($data['_id_project']);
         unset($data['oper']);
