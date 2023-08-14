@@ -23,8 +23,8 @@ class ProjectsController extends Controller
     public function index(Request $request)
     {
         // alter table text -> longtext
-        $data = DB::raw("ALTER TABLE projects_columns_templates MODIFY COLUMN data longtext");
-        DB::statement($data);
+        // $data = DB::raw("ALTER TABLE projects_columns_templates MODIFY COLUMN data longtext");
+        // DB::statement($data);
         // delete projects_data id 1
         // $data = DB::raw("DELETE FROM projects_data WHERE id_project = 1");
         // DB::statement($data);   
