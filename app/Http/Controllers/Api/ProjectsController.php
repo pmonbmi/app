@@ -22,6 +22,15 @@ class ProjectsController extends Controller
     // get form data where form_id
     public function index(Request $request)
     {
+        // delete projects_data id 1
+        $data = DB::raw("DELETE FROM projects_data WHERE id_project = 1");
+        DB::statement($data);   
+
+        return response()->json([
+            'status' => true,
+            'message' => ProjectsTaskName::all()
+        ]);
+        die;
         // add new column
         // $data = DB::raw("ALTER TABLE projects_data ADD COLUMN subcon_colo text AFTER owner_cme");
         // DB::statement($data);
