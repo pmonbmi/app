@@ -486,7 +486,7 @@ class DashboardController extends Controller
         // this.po_fiber = response.data.po_fiber
         // this.markers = response.data.markers
         $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
-        $all_tower = count($project_tower);
+        $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
@@ -496,7 +496,7 @@ class DashboardController extends Controller
         }
         $po_tower = number_format($po_tower, 0, ',', '.');
         $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
-        $all_fiber = count($project_fiber);
+        $all_fiber = number_format(count($project_fiber), 0, ',', '.');
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
