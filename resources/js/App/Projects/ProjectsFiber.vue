@@ -5,11 +5,11 @@
 			<div class="row">
 				<div class="col-12">
 					<div class="page-title-box d-sm-flex align-items-center justify-content-between">
-						<h4 class="mb-sm-0">Project Tower</h4>
+						<h4 class="mb-sm-0">Project Non Tower (Fiber)</h4>
 						<div class="page-title-right">
 							<ol class="breadcrumb m-0">
 								<li class="breadcrumb-item"><a href="javascript: void(0);">Projects</a></li>
-								<li class="breadcrumb-item active">Project Tower</li>
+								<li class="breadcrumb-item active">Project Non Tower (Fiber)</li>
 							</ol>
 						</div>
 					</div>
