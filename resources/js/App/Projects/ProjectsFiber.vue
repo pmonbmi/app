@@ -858,7 +858,7 @@ export default {
 
 						$('.inline-edit-cell').attr('style', 'width: 100%;')
 					},
-					caption: "Listing Projects Tower"
+					caption: "Listing Projects Non Tower (Fiber)"
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
 				$('.colmenuspan').addClass('ri-filter-3-fill')

@@ -516,7 +516,7 @@ class DashboardController extends Controller
         foreach ($project_fiber as $item) {
             if(@$item->data->lat){
                 $locations[] = [
-                    'name' => 'Fiber - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : $item->data->site_name_final),
+                    'name' => 'Fiber - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : (@$item->data->site_name_final ?$item->data->site_name_final : '')),
                     'position' => [$item->data->lat, $item->data->long],
                 ];
             }
