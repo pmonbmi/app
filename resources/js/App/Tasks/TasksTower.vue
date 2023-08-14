@@ -134,7 +134,7 @@
                                     </thead>
                                     <tbody class="list form-check-all">
                                         <tr v-for="(item, index) in data.data" :key="index">
-                                            <td>{{ index + 1 }}.</td>
+                                            <td>{{ index + 1 + offset }}.</td>
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
                                             <td><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
                                             <td>
