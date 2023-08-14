@@ -31,7 +31,7 @@ class ProjectsController extends Controller
         // DB::statement($data);
         // $data = DB::raw("TRUNCATE TABLE projects_tasks");
         // DB::statement($data);
-        $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN 'name' varchar(255) AFTER todo");
+        $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
         DB::statement($data);
 
 
