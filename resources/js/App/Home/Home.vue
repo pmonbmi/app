@@ -250,28 +250,16 @@ export default {
                 },
                 xaxis: {
                     categories: [
-                        "Januari",
-                        "Februari",
-                        "Maret",
-                        "April",
-                        "Mei",
-                        "Juni",
-                        "Juli",
-                        "Agustus",
-                        "September",
-                        "Oktober",
-                        "November",
-                        "Desember"
-                    ]
+                        ]
                 },
             },
             series_bar: [{
                 name: 'Tower',
-                data: [0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0]
+                data: []
             },
             {
                 name: 'Fiber',
-                data: [0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0]
+                data: []
             }],
             msg: "Welcome to Your Vue.js App",
             pfa: 0,
