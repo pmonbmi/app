@@ -490,19 +490,22 @@ class DashboardController extends Controller
         $po_tower = 0;
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->po_in){
+            if(@$item->data->po_in_){
                 $po_tower++;
             }
         }
+        $po_tower = number_format($po_tower, 0, ',', '.');
         $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
         $all_fiber = count($project_fiber);
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->po_in){
+            if(@$item->data->po_number){
                 $po_fiber++;
             }
         }
+
+        $po_fiber = number_format($po_fiber, 0, ',', '.');
 
         $locations = [];
         foreach ($project_tower as $item) {
