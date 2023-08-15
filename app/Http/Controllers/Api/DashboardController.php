@@ -473,11 +473,14 @@ class DashboardController extends Controller
         ]);
     }
 
-    function dashboard()
+    function dashboard(Request $request)
     {
+        $selected_tp = @$request->tp ? $request->tp : '';
         $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
+        // Centratama:Centratama;Edotco:Edotco;Ericson:Ericson;H3I:H3I;Huawei:Huawei;IBS:IBS;ICON+:ICON+;Indosat:Indosat;IOH:IOH;JIP:JIP;Mitratel:Mitratel;PKP:PKP;Protelindo:Protelindo;Sansaine:Sansaine;TBG:TBG;Telkomsel:Telkomsel
+        $tp = [ 'Centratama', 'Edotco', 'Ericson', 'H3I', 'Huawei', 'IBS', 'ICON+', 'Indosat', 'IOH', 'JIP', 'Mitratel', 'PKP', 'Protelindo', 'Sansaine', 'TBG', 'Telkomsel' ];
         $all_data = [
             'SITAC' => 0,
             'CME' => 0,
@@ -495,27 +498,52 @@ class DashboardController extends Controller
         ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->project_type == 'SITAC'){
-                $all_data['SITAC']++;
-            }else if(@$item->data->project_type == 'CME'){
-                $all_data['CME']++;
-            }else if(@$item->data->project_type == 'COLO'){
-                $all_data['COLO']++;
-            }else if(@$item->data->project_type == 'Turn Key'){
-                $all_data['TURNKEY']++;
-            }
-
-            if(@$item->data->site_status == 'Active'){
-                $all_data['status_site_active']++;
-            }else if(@$item->data->site_status == 'Inactive'){
-                $all_data['status_site_inactive']++;
-            }
-            
-            if(@$item->data->po_in_){
-                $all_data['status_po_available']++;
-                $po_tower++;
-            }else{
-                $all_data['status_po_not_available']++;
+            if($selected_tp == $item->data->tp){
+                if(@$item->data->project_type == 'SITAC'){
+                    $all_data['SITAC']++;
+                }else if(@$item->data->project_type == 'CME'){
+                    $all_data['CME']++;
+                }else if(@$item->data->project_type == 'COLO'){
+                    $all_data['COLO']++;
+                }else if(@$item->data->project_type == 'Turn Key'){
+                    $all_data['TURNKEY']++;
+                }
+    
+                if(@$item->data->site_status == 'Active'){
+                    $all_data['status_site_active']++;
+                }else if(@$item->data->site_status == 'Inactive'){
+                    $all_data['status_site_inactive']++;
+                }
+                
+                if(@$item->data->po_in_){
+                    $all_data['status_po_available']++;
+                    $po_tower++;
+                }else{
+                    $all_data['status_po_not_available']++;
+                }
+            }else if($selected_tp == ''){
+                if(@$item->data->project_type == 'SITAC'){
+                    $all_data['SITAC']++;
+                }else if(@$item->data->project_type == 'CME'){
+                    $all_data['CME']++;
+                }else if(@$item->data->project_type == 'COLO'){
+                    $all_data['COLO']++;
+                }else if(@$item->data->project_type == 'Turn Key'){
+                    $all_data['TURNKEY']++;
+                }
+    
+                if(@$item->data->site_status == 'Active'){
+                    $all_data['status_site_active']++;
+                }else if(@$item->data->site_status == 'Inactive'){
+                    $all_data['status_site_inactive']++;
+                }
+                
+                if(@$item->data->po_in_){
+                    $all_data['status_po_available']++;
+                    $po_tower++;
+                }else{
+                    $all_data['status_po_not_available']++;
+                }
             }
         }
         $po_tower = number_format($po_tower, 0, ',', '.');
@@ -524,21 +552,40 @@ class DashboardController extends Controller
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->category == 'FO'){
-                $all_data['FO']++;
-            }
+            if($selected_tp == $item->data->tp){
+                if(@$item->data->category == 'FO'){
+                    $all_data['FO']++;
+                }
 
-            if(@$item->data->status_site == 'Active'){
-                $all_data['status_site_active_fo']++;
-            }else if(@$item->data->status_site == 'Inactive'){
-                $all_data['status_site_inactive_fo']++;
-            }
+                if(@$item->data->status_site == 'Active'){
+                    $all_data['status_site_active_fo']++;
+                }else if(@$item->data->status_site == 'Inactive'){
+                    $all_data['status_site_inactive_fo']++;
+                }
 
-            if(@$item->data->po_number){
-                $all_data['status_po_available_fo']++;
-                $po_fiber++;
-            }else{
-                $all_data['status_po_not_available_fo']++;
+                if(@$item->data->po_number){
+                    $all_data['status_po_available_fo']++;
+                    $po_fiber++;
+                }else{
+                    $all_data['status_po_not_available_fo']++;
+                }
+            }else if($selected_tp == ''){
+                if(@$item->data->category == 'FO'){
+                    $all_data['FO']++;
+                }
+
+                if(@$item->data->status_site == 'Active'){
+                    $all_data['status_site_active_fo']++;
+                }else if(@$item->data->status_site == 'Inactive'){
+                    $all_data['status_site_inactive_fo']++;
+                }
+
+                if(@$item->data->po_number){
+                    $all_data['status_po_available_fo']++;
+                    $po_fiber++;
+                }else{
+                    $all_data['status_po_not_available_fo']++;
+                }
             }
         }
 
@@ -621,6 +668,7 @@ class DashboardController extends Controller
                 ],
                 'locations' => $locations,
                 'info_tp' => $all_data,
+                'tp' => $tp,
             ]
         ]);
     }

@@ -157,15 +157,15 @@
                         <div class="card-body">
                             <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1" @click="getData()">
                                         All
                                     </a>
                                 </li>
-                                <!-- <li class="nav-item" role="presentation">
-                                    <a class="nav-link" data-bs-toggle="tab" href="#tbg" role="tab" aria-selected="true">
-                                        TBG
+                                <li class="nav-item" role="presentation" v-for="(item, index) in tp">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#all" role="tab" aria-selected="true" @click="getData(item)">
+                                        {{item}}
                                     </a>
-                                </li> -->
+                                </li>
                             </ul>
                             <div class="tab-content text-muted">
                                 <div class="tab-pane active show" id="all" role="tabpanel">
@@ -460,6 +460,7 @@ export default {
             pff: 0,
             po_tower: 0,
             info_tp: [],
+            tp: [],
             po_fiber: 0,
             zoom: 10.5,
             center: [-6.1753924, 106.8271528],
@@ -505,10 +506,11 @@ export default {
             this.newLng = e.latlng.lng
             this.newLoc = 'Location on click: ' + (e.latlng.lat).toFixed(6) + ',' + (e.latlng.lng).toFixed(6)
         },
-        getData() {
-            Dashboard.getDashboard().then((response) => {
+        getData(tp = null) {
+            Dashboard.getDashboard(tp).then((response) => {
                 // response.data.data
                 this.info_tp = response.data.data.info_tp;
+                this.tp = response.data.data.tp;
                 this.pfa = response.data.data.pfa;
                 this.pta = response.data.data.pta;
                 this.pt = response.data.data.pt;
