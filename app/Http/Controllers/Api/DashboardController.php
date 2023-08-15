@@ -591,6 +591,16 @@ class DashboardController extends Controller
             }
         }
 
+        if($selected_tp){
+            return response()->json([
+                'status' => true,
+                'data' => [
+                    'info_tp' => $all_data,
+                    'tp' => $tp,
+                ]
+            ]);
+        }
+
         $po_fiber = number_format($po_fiber, 0, ',', '.');
 
         $locations = [];

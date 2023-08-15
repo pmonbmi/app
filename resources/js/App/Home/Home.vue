@@ -509,46 +509,50 @@ export default {
         getData(tp = null) {
             Dashboard.getDashboard(tp).then((response) => {
                 // response.data.data
-                this.info_tp = response.data.data.info_tp;
-                this.tp = response.data.data.tp;
-                this.pfa = response.data.data.pfa;
-                this.pta = response.data.data.pta;
-                this.pt = response.data.data.pt;
-                this.pf = response.data.data.pf;
-                this.series = [response.data.data.pt, response.data.data.pf];
-                this.series_bar = [{
-                    name: 'Tower',
-                    data: response.data.data.chart_tower.value
-                },
-                {
-                    name: 'Fiber',
-                    data: response.data.data.chart_fiber.value
-                }];
-                // response.data.data.chart_tower.label merge with response.data.data.chart_fiber.label with different value
-                var label = []
-                response.data.data.chart_tower.label.forEach(item => {
-                    label.push(item)
-                });
-                response.data.data.chart_fiber.label.forEach(item => {
-                    if (!label.includes(item)) {
-                        label.push(item)
-                    }
-                });
-                this.options_bar = {
-                    chart: {
-                        id: 'vuechart-example',
-                        height: 340,
+                if(tp){
+                    this.info_tp = response.data.data.info_tp;
+                }else{
+                    this.info_tp = response.data.data.info_tp;
+                    this.tp = response.data.data.tp;
+                    this.pfa = response.data.data.pfa;
+                    this.pta = response.data.data.pta;
+                    this.pt = response.data.data.pt;
+                    this.pf = response.data.data.pf;
+                    this.series = [response.data.data.pt, response.data.data.pf];
+                    this.series_bar = [{
+                        name: 'Tower',
+                        data: response.data.data.chart_tower.value
                     },
-                    xaxis: {
-                        categories: label
+                    {
+                        name: 'Fiber',
+                        data: response.data.data.chart_fiber.value
+                    }];
+                    // response.data.data.chart_tower.label merge with response.data.data.chart_fiber.label with different value
+                    var label = []
+                    response.data.data.chart_tower.label.forEach(item => {
+                        label.push(item)
+                    });
+                    response.data.data.chart_fiber.label.forEach(item => {
+                        if (!label.includes(item)) {
+                            label.push(item)
+                        }
+                    });
+                    this.options_bar = {
+                        chart: {
+                            id: 'vuechart-example',
+                            height: 340,
+                        },
+                        xaxis: {
+                            categories: label
+                        }
                     }
+                    this.locations = response.data.data.locations
+                    // re render map
+                    this.ptf = response.data.data.ptf;
+                    this.pff = response.data.data.pff;
+                    this.po_tower = response.data.data.po_tower;
+                    this.po_fiber = response.data.data.po_fiber;
                 }
-                this.locations = response.data.data.locations
-                // re render map
-                this.ptf = response.data.data.ptf;
-                this.pff = response.data.data.pff;
-                this.po_tower = response.data.data.po_tower;
-                this.po_fiber = response.data.data.po_fiber;
             });
         },
     },
