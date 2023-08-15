@@ -91,7 +91,8 @@
                                 <div class="col-xxl-2 col-sm-2">
                                     <div class="search-box">
                                         <input type="text" class="form-control search form-control-sm"
-                                            @keyup="search($event)" placeholder="Search for project (SID)">
+                                            placeholder="Search for project (SID)"
+                                            @keyup.enter="search($event)" />
                                         <i class="ri-search-line search-icon"></i>
                                     </div>
                                 </div>
@@ -266,6 +267,7 @@ export default {
             pending: 0,
             completed: 0,
             selectFilter: '',
+            _search: '',
             limit:100,
             pending: 0,
             all: 0,
@@ -281,7 +283,7 @@ export default {
     },
     methods: {
         getData() {
-            Projects.getProjectStatus(this.limit, this.offset).then((response) => {
+            Projects.getProjectStatus(this.limit, this.offset, this._search).then((response) => {
                 this.data = response.data.data;
                 this.all_page = response.data.total;
                 this.dataBackup = response.data.data;
@@ -357,17 +359,8 @@ export default {
         },
         search(e) {
             // filter this.data by e.target.value
-            var value = e.target.value;
-            this.data = this.dataBackup;
-            if (value.length > 0) {
-                var filtered = this.data.filter(function (item) {
-                    return item.data.system_id.indexOf(value) > -1;
-                });
-                console.log(filtered);
-                this.data = filtered;
-            } else {
-                this.getData();
-            }
+            this._search = e.target.value;
+            this.getData();
         },
         filterStatus(e) {
             var value = e

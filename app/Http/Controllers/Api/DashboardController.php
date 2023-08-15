@@ -479,6 +479,7 @@ class DashboardController extends Controller
         $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
+        $gap_analysis = [];
         // Centratama:Centratama;Edotco:Edotco;Ericson:Ericson;H3I:H3I;Huawei:Huawei;IBS:IBS;ICON+:ICON+;Indosat:Indosat;IOH:IOH;JIP:JIP;Mitratel:Mitratel;PKP:PKP;Protelindo:Protelindo;Sansaine:Sansaine;TBG:TBG;Telkomsel:Telkomsel
         $tp = [ 'Centratama', 'Edotco', 'Ericson', 'H3I', 'Huawei', 'IBS', 'ICON+', 'Indosat', 'IOH', 'JIP', 'Mitratel', 'PKP', 'Protelindo', 'Sansaine', 'TBG', 'Telkomsel' ];
         $all_data = [
@@ -498,6 +499,7 @@ class DashboardController extends Controller
         ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
+            $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
             if(@$item->data->po_in_){
                 $po_tower++;
             }
@@ -547,6 +549,7 @@ class DashboardController extends Controller
                 }
             }
         }
+        $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
         $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
         $all_fiber = number_format(count($project_fiber), 0, ',', '.');
@@ -681,6 +684,7 @@ class DashboardController extends Controller
                 'locations' => $locations,
                 'info_tp' => $all_data,
                 'tp' => $tp,
+                'gap_analysis' => $gap_analysis
             ]
         ]);
     }

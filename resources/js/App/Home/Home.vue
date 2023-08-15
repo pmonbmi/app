@@ -342,23 +342,33 @@
                         </div><!-- end card-body -->
                     </div>
                 </div>
-                <div class="col-8">
+                <div class="col-6">
+                    <div class="card crm-widget">
+                        <div class="card-header">
+                            Gap Analysis (Tower)
+                        </div>
+                        <div class="card-body">
+                            <apexchart type="pie" width="670" :options="options_tower" :series="series_tower"></apexchart>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card crm-widget">
+                        <div class="card-header">
+                            Total Projects (Tower & Fiber)
+                        </div>
+                        <div class="card-body">
+                            <apexchart type="pie" width="480" :options="options" :series="series"></apexchart>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
                     <div class="card crm-widget">
                         <div class="card-header">
                             Project Growth / Increased (Tower & Fiber)
                         </div>
                         <div class="card-body">
                             <apexchart type="bar" :options="options_bar" :series="series_bar"></apexchart>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-4">
-                    <div class="card crm-widget">
-                        <div class="card-header">
-                            Project Growth / Increased (Tower & Fiber)
-                        </div>
-                        <div class="card-body">
-                            <apexchart type="pie" width="480" :options="options" :series="series"></apexchart>
                         </div>
                     </div>
                 </div>
@@ -415,6 +425,21 @@ export default {
     name: "Home",
     data() {
         return {
+            options_tower: {
+                chart: {
+                    type: 'pie',
+                },
+                labels: ['Tower', 'Fiber'],
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }]
+            },
+            series_tower: [44, 55],
             options: {
                 chart: {
                     width: 380,
@@ -518,6 +543,28 @@ export default {
                     this.pta = response.data.data.pta;
                     this.pt = response.data.data.pt;
                     this.pf = response.data.data.pf;
+                    // looping key and value for submitting to options_tower and series_tower
+                    var key = []
+                    var value = []
+                    for (const [key_, value_] of Object.entries(response.data.data.gap_analysis)) {
+                        key.push(key_)
+                        value.push(value_)
+                    }
+                    this.options_tower = {
+                        chart: {
+                            type: 'pie',
+                        },
+                        labels: key,
+                        responsive: [{
+                            options: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            }
+                        }]
+                    }
+                    this.series_tower = value
+                    
                     this.series = [response.data.data.pt, response.data.data.pf];
                     this.series_bar = [{
                         name: 'Tower',

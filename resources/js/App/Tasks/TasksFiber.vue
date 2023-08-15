@@ -5,12 +5,12 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0">Tasks Non Tower (FO)</h4>
+                        <h4 class="mb-sm-0">Tasks Non Tower (Fiber)</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tasks</a></li>
-                                <li class="breadcrumb-item active">Tasks Non Tower (FO)</li>
+                                <li class="breadcrumb-item active">Tasks Non Tower (Fiber)</li>
                             </ol>
                         </div>
 
@@ -91,7 +91,8 @@
                                     <div class="col-xxl-2 col-sm-2">
                                         <div class="search-box">
                                             <input type="text" class="form-control search form-control-sm"
-                                                placeholder="Search for project (SID)">
+                                                placeholder="Search for project (SID)"
+                                                @keyup.enter="search($event)" />
                                             <i class="ri-search-line search-icon"></i>
                                         </div>
                                     </div>
@@ -223,6 +224,7 @@ export default {
             completed: 0,
             limit: 100,
             offset: 0,
+            _search: '',
             all_page: 0,
         };
     },
@@ -245,8 +247,13 @@ export default {
             }
             this.getData(2);
         },
+        search(e) {
+            // filter this.data by e.target.value
+            this._search = e.target.value;
+            this.getData(2);
+        },
         getData(id) {
-            Task.get(id, this.limit, this.offset).then((response) => {
+            Task.get(id, this.limit, this.offset, this._search).then((response) => {
                 this.data = response.data;
                 this.all_page = response.data.total;
             });

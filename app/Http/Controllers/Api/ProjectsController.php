@@ -1327,12 +1327,20 @@ class ProjectsController extends Controller
     {
         $limit = $request->limit;
         $offset = $request->offset;
-        $data = ProjectsData::where('id_project', 2)
-        ->orwhere('id_project', 1)
-        ->limit($limit)
-        ->offset($offset)
-        ->orderBy('id', 'desc')
-        ->get();
+        $search = $request->search;
+        $data = ProjectsData::where(function ($query) {
+            $query->where('id_project', '=', 2)
+            ->orWhere('id_project', '=', 1);
+        });
+        if ($search) {
+            $data->where('system_id', 'like', '%' . $search . '%');
+        }
+        // $data->orwhere('id_project', 1);
+        $data->limit($limit);
+        // search
+        $data->offset($offset);
+        $data->orderBy('id', 'desc');
+        $data = $data->get();
         foreach ($data as $item) {
             $item->data = json_decode($item->data);
             $item->task = ProjectsTask::where([
@@ -1341,7 +1349,15 @@ class ProjectsController extends Controller
             ])->first();
             // decline
         }
-        $total_data = ProjectsData::where('id_project', 2)->orwhere('id_project', 1)->count();
+        $total_data = ProjectsData::where(function ($query) {
+            $query->where('id_project', '=', 2)
+            ->orWhere('id_project', '=', 1);
+        });
+        if ($search) {
+            $total_data->where('system_id', 'like', '%' . $search . '%');
+        }
+        // count
+        $total_data = $total_data->count();
         $return = [
             'data' => $data,
             'task' => ProjectsTaskName::get(),

@@ -17,14 +17,15 @@ class TaskController extends Controller
     {
         $limit = $request->limit;
         $offset = $request->offset;
-        $data = ProjectsData::where([
-            'id_project' => $request->id,
-            'deleted' => '0'
-        ])
-        ->limit($limit)
-        ->offset($offset)
-        ->orderBy('id', 'desc')
-        ->get();
+        $search = $request->search;
+        $data = ProjectsData::where( 'id_project', $request->id );
+        if ($search) {
+            $data->where('system_id', 'like', '%' . $search . '%');
+        }
+        $data->limit($limit);
+        $data->offset($offset);
+        $data->orderBy('id', 'desc');
+        $data = $data->get();
         foreach ($data as $item) {
             $item->data = json_decode($item->data);
             $item->task = ProjectsTask::where([
@@ -33,10 +34,8 @@ class TaskController extends Controller
             ])->first();
             // decline
         }
-        $total_data = ProjectsData::where([
-            'id_project' => $request->id,
-            'deleted' => '0'
-        ])->count();
+        $total_data = ProjectsData::where( 'id_project', $request->id );
+        $total_data = $total_data->count();
         return response()->json([
             'data' => $data,
             'page' => ceil($offset / $limit),
