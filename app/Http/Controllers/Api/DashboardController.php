@@ -498,6 +498,9 @@ class DashboardController extends Controller
         ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
+            if(@$item->data->po_in_){
+                $po_tower++;
+            }
             if($selected_tp == $item->data->tp){
                 if(@$item->data->project_type == 'SITAC'){
                     $all_data['SITAC']++;
@@ -517,7 +520,6 @@ class DashboardController extends Controller
                 
                 if(@$item->data->po_in_){
                     $all_data['status_po_available']++;
-                    $po_tower++;
                 }else{
                     $all_data['status_po_not_available']++;
                 }
@@ -540,7 +542,6 @@ class DashboardController extends Controller
                 
                 if(@$item->data->po_in_){
                     $all_data['status_po_available']++;
-                    $po_tower++;
                 }else{
                     $all_data['status_po_not_available']++;
                 }
@@ -552,6 +553,9 @@ class DashboardController extends Controller
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
+            if(@$item->data->po_number){
+                $po_fiber++;
+            }
             if($selected_tp == $item->data->tp){
                 if(@$item->data->category == 'FO'){
                     $all_data['FO']++;
@@ -565,7 +569,6 @@ class DashboardController extends Controller
 
                 if(@$item->data->po_number){
                     $all_data['status_po_available_fo']++;
-                    $po_fiber++;
                 }else{
                     $all_data['status_po_not_available_fo']++;
                 }
@@ -582,7 +585,6 @@ class DashboardController extends Controller
 
                 if(@$item->data->po_number){
                     $all_data['status_po_available_fo']++;
-                    $po_fiber++;
                 }else{
                     $all_data['status_po_not_available_fo']++;
                 }
