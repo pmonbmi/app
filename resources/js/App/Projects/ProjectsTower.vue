@@ -555,6 +555,45 @@
 									:options="column_data_1" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
+						<div class="row mt-3">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[2]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(2, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[2]" placeholder="Please select value"
+									:options="column_data_2" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[3]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(3, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[3]" placeholder="Please select value"
+									:options="column_data_3" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[4]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(4, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[4]" placeholder="Please select value"
+									:options="column_data_4" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
 
 						<!-- add button search -->
 					</div>
@@ -1157,18 +1196,45 @@ export default {
 				if(id == 1){
 					this.column_data_1 = res.data 
 				}
+				if(id == 2){
+					this.column_data_2 = res.data 
+				}
+				if(id == 3){
+					this.column_data_3 = res.data 
+				}
+				if(id == 4){
+					this.column_data_4 = res.data 
+				}
 			});
 		},
 		saveFilter() {
 			this.column_value[0]
 			var _filters = []
 			if(this.column_value[0]){
-				_filters.push({ "field": this.column_value[0].name, "op": "cn", "data": this.value_data[0][0] })
+				if(this.value_data[0]){
+					_filters.push({ "field": this.column_value[0].name, "op": "cn", "data": this.value_data[0][0] })
+				}
 			}
 			if(this.column_value[1]){
-				_filters.push({ "field": this.column_value[1].name, "op": "eq", "data": this.value_data[1][0] })
+				if(this.value_data[1]){
+					_filters.push({ "field": this.column_value[1].name, "op": "cn", "data": this.value_data[1][0] })
+				}
 			}
-			// console.log(filters)
+			if(this.column_value[2]){
+				if(this.value_data[2]){
+					_filters.push({ "field": this.column_value[2].name, "op": "cn", "data": this.value_data[2][0] })
+				}
+			}
+			if(this.column_value[3]){
+				if(this.value_data[3]){
+					_filters.push({ "field": this.column_value[3].name, "op": "cn", "data": this.value_data[3][0] })
+				}
+			}
+			if(this.column_value[4]){
+				if(this.value_data[4]){
+					_filters.push({ "field": this.column_value[4].name, "op": "cn", "data": this.value_data[4][0] })
+				}
+			}
 
 			jQuery("#grid-table").jqGrid('setGridParam', { 
 				datatype: 'json',
