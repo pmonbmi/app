@@ -499,11 +499,11 @@ class DashboardController extends Controller
         ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
-            $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
             if(@$item->data->po_in_){
                 $po_tower++;
             }
             if($selected_tp == $item->data->tp){
+                $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                 if(@$item->data->project_type == 'SITAC'){
                     $all_data['SITAC']++;
                 }else if(@$item->data->project_type == 'CME'){
@@ -526,6 +526,8 @@ class DashboardController extends Controller
                     $all_data['status_po_not_available']++;
                 }
             }else if($selected_tp == ''){
+                $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+
                 if(@$item->data->project_type == 'SITAC'){
                     $all_data['SITAC']++;
                 }else if(@$item->data->project_type == 'CME'){
@@ -594,15 +596,15 @@ class DashboardController extends Controller
             }
         }
 
-        if($selected_tp){
-            return response()->json([
-                'status' => true,
-                'data' => [
-                    'info_tp' => $all_data,
-                    'tp' => $tp,
-                ]
-            ]);
-        }
+        // if($selected_tp){
+        //     return response()->json([
+        //         'status' => true,
+        //         'data' => [
+        //             'info_tp' => $all_data,
+        //             'tp' => $tp,
+        //         ]
+        //     ]);
+        // }
 
         $po_fiber = number_format($po_fiber, 0, ',', '.');
 

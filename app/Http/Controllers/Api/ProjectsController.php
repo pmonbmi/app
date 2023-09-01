@@ -151,6 +151,7 @@ class ProjectsController extends Controller
                 if (@$request->filters) {
                     $filters = json_decode($request->filters);
                     foreach ($filters->rules as $item) {
+                        // dd($item);
                         // "field": "system_id",
                         if ($item->field == 'so_id') {
                             $item->data = explode('/', $item->data);
@@ -1076,45 +1077,75 @@ class ProjectsController extends Controller
                 $item->save();
             }
         }
-        // remove . from $data['po_in']
-        $data['po_in'] = str_replace('.', '', @$data['po_in']);
-        // calculate po_in with top_1 % and save to amount_top_1
-        if (@$data['po_in'] && @strpos($data['top_1'], '%')) {
-            $data['amount_top_1'] = (int) $data['po_in'] * str_replace('%', '', $data['top_1']) / 100;
+
+        $data['consumed_subcon'] = @$data['consumed_subcon'] != '-' ? str_replace('.', '', @$data['consumed_subcon']) : 0;
+        $data['consumed_material'] = @$data['consumed_material'] != '-' ? str_replace('.', '', @$data['consumed_material']) : 0;
+        $data['consumed_delivery'] = @$data['consumed_delivery'] != '-' ? str_replace('.', '', @$data['consumed_delivery']) : 0;
+        $data['consumed_expenses'] = @$data['consumed_expenses'] != '-' ? str_replace('.', '', @$data['consumed_expenses']) : 0;
+        
+        $data['consumed_subcon'] = @$data['consumed_subcon'] ? str_replace('.', '', @$data['consumed_subcon']) : 0;
+        $data['consumed_material'] = @$data['consumed_material'] ? str_replace('.', '', @$data['consumed_material']) : 0;
+        $data['consumed_delivery'] = @$data['consumed_delivery'] ? str_replace('.', '', @$data['consumed_delivery']) : 0;
+        $data['consumed_expenses'] = @$data['consumed_expenses'] ? str_replace('.', '', @$data['consumed_expenses']) : 0;
+        $data['total_consumed_budget'] = (int) $data['consumed_subcon'] + (int) $data['consumed_material'] + (int) $data['consumed_delivery'] + (int) $data['consumed_expenses'];
+        
+        $data['consumed_delivery'] = number_format($data['consumed_delivery'], 0, ',', '.');
+        $data['consumed_subcon'] = number_format($data['consumed_subcon'], 0, ',', '.');
+        $data['consumed_material'] = number_format($data['consumed_material'], 0, ',', '.');
+        $data['consumed_expenses'] = number_format($data['consumed_expenses'], 0, ',', '.');
+        $data['total_consumed_budget'] = number_format($data['total_consumed_budget'], 0, ',', '.');
+        // remove . from $data['po_in_']
+        $data['po_in_'] = str_replace('.', '', @$data['po_in_']);
+        // calculate po_in_ with top_1 % and save to amount_top_1
+        if (@$data['po_in_'] && @strpos($data['top_1'], '%')) {
+            $data['amount_top_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_1']) / 100;
+            $data['amount_top_1'] = number_format($data['amount_top_1'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['top_2'], '%')) {
-            $data['amount_top_2'] = (int) $data['po_in'] * str_replace('%', '', $data['top_2']) / 100;
+        if (@$data['po_in_'] && @strpos($data['top_2'], '%')) {
+            $data['amount_top_2'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_2']) / 100;
+            $data['amount_top_2'] = number_format($data['amount_top_2'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['top_3'], '%')) {
-            $data['amount_top_3'] = (int) $data['po_in'] * str_replace('%', '', $data['top_3']) / 100;
+        if (@$data['po_in_'] && @strpos($data['top_3'], '%')) {
+            $data['amount_top_3'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_3']) / 100;
+            $data['amount_top_3'] = number_format($data['amount_top_3'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['top_4'], '%')) {
-            $data['amount_top_4'] = (int) $data['po_in'] * str_replace('%', '', $data['top_4']) / 100;
+        if (@$data['po_in_'] && @strpos($data['top_4'], '%')) {
+            $data['amount_top_4'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_4']) / 100;
+            $data['amount_top_4'] = number_format($data['amount_top_4'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['top_5'], '%')) {
-            $data['amount_top_5'] = (int) $data['po_in'] * str_replace('%', '', $data['top_5']) / 100;
+        if (@$data['po_in_'] && @strpos($data['top_5'], '%')) {
+            $data['amount_top_5'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_5']) / 100;
+            $data['amount_top_5'] = number_format($data['amount_top_5'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['top_6'], '%')) {
-            $data['amount_top_6'] = (int) $data['po_in'] * str_replace('%', '', $data['top_6']) / 100;
+        if (@$data['po_in_'] && @strpos($data['top_6'], '%')) {
+            $data['amount_top_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_6']) / 100;
+            $data['amount_top_6'] = number_format($data['amount_top_6'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_1'], '%')) {
-            $data['invoice_amount_term_1'] = (int) $data['po_in'] * str_replace('%', '', $data['term_1']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_1'], '%')) {
+            $data['invoice_amount_term_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_1']) / 100;
+            $data['invoice_amount_term_1'] = number_format($data['invoice_amount_term_1'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_2'], '%')) {
-            $data['invoice_amount_term_2'] = (int) $data['po_in'] * str_replace('%', '', $data['term_2']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_2'], '%')) {
+            $data['invoice_amount_term_2'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_2']) / 100;
+            $data['invoice_amount_term_2'] = number_format($data['invoice_amount_term_2'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_3'], '%')) {
-            $data['invoice_amount_term_3'] = (int) $data['po_in'] * str_replace('%', '', $data['term_3']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_3'], '%')) {
+            $data['invoice_amount_term_3'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_3']) / 100;
+            $data['invoice_amount_term_3'] = number_format($data['invoice_amount_term_3'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_4'], '%')) {
-            $data['invoice_amount_term_4'] = (int) $data['po_in'] * str_replace('%', '', $data['term_4']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_4'], '%')) {
+            $data['invoice_amount_term_4'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_4']) / 100;
+            $data['invoice_amount_term_4'] = number_format($data['invoice_amount_term_4'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_5'], '%')) {
-            $data['invoice_amount_term_5'] = (int) $data['po_in'] * str_replace('%', '', $data['term_5']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_5'], '%')) {
+            $data['invoice_amount_term_5'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_5']) / 100;
+            $data['invoice_amount_term_5'] = number_format($data['invoice_amount_term_5'], 0, ',', '.');
         }
-        if (@$data['po_in'] && @strpos($data['term_6'], '%')) {
-            $data['invoice_amount_term_6'] = (int) $data['po_in'] * str_replace('%', '', $data['term_6']) / 100;
+        if (@$data['po_in_'] && @strpos($data['term_6'], '%')) {
+            $data['invoice_amount_term_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_6']) / 100;
+            $data['invoice_amount_term_6'] = number_format($data['invoice_amount_term_6'], 0, ',', '.');
         }
+        $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
 
         $this->log_row($id_project, $system_id, $data, $project_data->data);
         $project_data->data = json_encode($data);
@@ -1595,5 +1626,34 @@ class ProjectsController extends Controller
             'week' => $week,
             'month' => Date('F', strtotime($date)),
         ]);
+        
+    }
+    public function filter(Request $request){
+        $id = $request->id;
+        $filter = $request->filter['name'];
+
+        $data = ProjectsData::where('id_project', $id)->get();
+        $return = [];
+        foreach($data as $item){
+            $item->data = json_decode($item->data);
+            // check if $return already have $item->data->$filter
+            if(in_array($item->data->$filter, $return)){
+                continue;
+            }
+            $return[] = $item->data->$filter;
+        }
+        return response()->json($return);
+    }
+    public function save_filter(Request $request){
+        $id = $request->id;
+        $filter = $request->value['name'];
+        $value = $request->filter[0];
+        
+        $data = ProjectsData::where('id_project', $id)
+        ->where(function ($query) use ($filter, $value) {
+            $query->where('data', 'like', '%"'.$filter.'":"'.$value.'"%')
+            ->orWhere('data', 'like', '%"'.$filter.'":"'.$value.'"%');
+        })->get();
+        return response()->json($data);
     }
 }

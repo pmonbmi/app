@@ -342,7 +342,7 @@
                         </div><!-- end card-body -->
                     </div>
                 </div>
-                <div class="col-6">
+                <div class="col-9">
                     <div class="card crm-widget">
                         <div class="card-header">
                             Gap Analysis (Tower)
@@ -352,13 +352,45 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="card crm-widget">
-                        <div class="card-header">
-                            Total Projects (Tower & Fiber)
-                        </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-header align-items-center d-flex">
+                            <h4 class="card-title mb-0 flex-grow-1">GAP Analysis SITAC CME</h4>
+                        </div><!-- end card header -->
+
                         <div class="card-body">
-                            <apexchart type="pie" width="480" :options="options" :series="series"></apexchart>
+                            <div class="table-responsive table-card" style="max-height: 340px;">
+                                <table class="table table-borderless table-centered align-middle table-nowrap mb-0">
+                                    <thead class="text-muted table-light">
+                                        <tr>
+                                            <th scope="col">Milestone</th>
+                                            <th scope="col">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-for="(item, index) in table_view" :key="index">
+                                        <tr>
+                                            <!-- key -->
+                                            <td>{{index}}</td>
+                                            <!-- value -->
+                                            <td class="text-end">{{item}}</td>
+                                        </tr>
+                                    </tbody><!-- end tbody -->
+                                    <tfoot>
+                                    </tfoot>
+                                </table><!-- end table -->
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col-6">
+                                    Grand Total
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="text-end">{{ 
+                                        total_table_view | toCurrency
+                                        }}</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -497,6 +529,8 @@ export default {
             newLoc: '',
             newLt: 0,
             newLng: 0,
+            total_table_view: 0,
+            table_view: 0,
             locations: [
                 // { name: 'Jakarta', position: [-6.1753924, 106.8271528] },
                 // { name: 'Bogor', position: [-6.597147, 106.806038] },
@@ -534,6 +568,7 @@ export default {
         getData(tp = null) {
             Dashboard.getDashboard(tp).then((response) => {
                 // response.data.data
+                tp = null
                 if(tp){
                     this.info_tp = response.data.data.info_tp;
                 }else{
@@ -543,12 +578,15 @@ export default {
                     this.pta = response.data.data.pta;
                     this.pt = response.data.data.pt;
                     this.pf = response.data.data.pf;
+                    this.table_view = response.data.data.gap_analysis
                     // looping key and value for submitting to options_tower and series_tower
                     var key = []
                     var value = []
+                    this.total_table_view = 0
                     for (const [key_, value_] of Object.entries(response.data.data.gap_analysis)) {
                         key.push(key_)
                         value.push(value_)
+                        this.total_table_view += value_
                     }
                     this.options_tower = {
                         chart: {

@@ -68,4 +68,10 @@ export default {
             }
         })
     },
+    filter(id, filter) {
+        return Api.post("/projects/filter", { id: id, filter: filter })
+    },
+    saveFilter(id, value, filter) {
+        return Api.post("/projects/save_filter", { id: id, value: value, filter: filter })
+    },
 };

@@ -83,6 +83,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::get('/project_type', [ProjectsController::class, 'project_type']);
         Route::get('/achievement', [ProjectsController::class, 'achievement']);
         Route::get('/acceptance', [ProjectsController::class, 'acceptance']);
+        Route::post('/filter', [ProjectsController::class, 'filter']);
+        Route::post('/save_filter', [ProjectsController::class, 'save_filter']);
+
     });
     Route::group(['prefix' => 'subcon'], function () {
         Route::get('/', [UserController::class, 'subcon']);
