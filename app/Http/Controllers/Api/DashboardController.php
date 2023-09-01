@@ -475,6 +475,8 @@ class DashboardController extends Controller
 
     function dashboard(Request $request)
     {
+        // ini_set('display_errors', 1);
+        ini_set('memory_limit', '1024M');
         $selected_tp = @$request->tp ? $request->tp : '';
         $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
         $all_tower = number_format(count($project_tower), 0, ',', '.');
