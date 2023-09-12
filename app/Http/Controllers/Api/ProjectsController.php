@@ -1121,30 +1121,31 @@ class ProjectsController extends Controller
             $data['amount_top_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_6']) / 100;
             $data['amount_top_6'] = number_format($data['amount_top_6'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_1'], '%')) {
-            $data['invoice_amount_term_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_1']) / 100;
-            $data['invoice_amount_term_1'] = number_format($data['invoice_amount_term_1'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_i'], '%')) {
+            $data['invoice_amount__term_i_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_i']) / 100;
+            $data['invoice_amount__term_i_'] = number_format($data['invoice_amount__term_i_'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_2'], '%')) {
-            $data['invoice_amount_term_2'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_2']) / 100;
-            $data['invoice_amount_term_2'] = number_format($data['invoice_amount_term_2'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_ii'], '%')) {
+            $data['invoice_amount__term_ii_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_ii']) / 100;
+            $data['invoice_amount__term_ii_'] = number_format($data['invoice_amount__term_ii_'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_3'], '%')) {
-            $data['invoice_amount_term_3'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_3']) / 100;
-            $data['invoice_amount_term_3'] = number_format($data['invoice_amount_term_3'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_iii'], '%')) {
+            $data['invoice_amount__term_iii_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_iii']) / 100;
+            $data['invoice_amount__term_iii_'] = number_format($data['invoice_amount__term_iii_'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_4'], '%')) {
-            $data['invoice_amount_term_4'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_4']) / 100;
-            $data['invoice_amount_term_4'] = number_format($data['invoice_amount_term_4'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_iv'], '%')) {
+            $data['invoice_amount__term_iv_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_iv']) / 100;
+            $data['invoice_amount__term_iv_'] = number_format($data['invoice_amount__term_iv_'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_5'], '%')) {
-            $data['invoice_amount_term_5'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_5']) / 100;
-            $data['invoice_amount_term_5'] = number_format($data['invoice_amount_term_5'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_v'], '%')) {
+            $data['invoice_amount__term_v_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_v']) / 100;
+            $data['invoice_amount__term_v_'] = number_format($data['invoice_amount__term_v_'], 0, ',', '.');
         }
-        if (@$data['po_in_'] && @strpos($data['term_6'], '%')) {
-            $data['invoice_amount_term_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['term_6']) / 100;
-            $data['invoice_amount_term_6'] = number_format($data['invoice_amount_term_6'], 0, ',', '.');
+        if (@$data['po_in_'] && @strpos($data['terms_vi'], '%')) {
+            $data['invoice_amount__term_vi_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_vi']) / 100;
+            $data['invoice_amount__term_vi_'] = number_format($data['invoice_amount__term_vi_'], 0, ',', '.');
         }
+        
         $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
 
         $this->log_row($id_project, $system_id, $data, $project_data->data);
@@ -1629,6 +1630,8 @@ class ProjectsController extends Controller
         
     }
     public function filter(Request $request){
+        // ini set memmory
+        ini_set('memory_limit', '1024M');
         $id = $request->id;
         $filter = $request->filter['name'];
 

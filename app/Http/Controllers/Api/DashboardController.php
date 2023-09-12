@@ -665,7 +665,6 @@ class DashboardController extends Controller
             $date_fiber[] = Date('M Y', strtotime($item['date']));
             $value_fiber[] = $item['value'];
         }
-
         return response()->json([
             'status' => true,
             'data' => [
@@ -673,8 +672,20 @@ class DashboardController extends Controller
                 'pfa' => ProjectsData::where([ 'status' => 'PENDING', 'id_project' => '2' ])->count(),
                 'pt' => ProjectsData::where([ 'id_project' => '1' ])->count(),
                 'pf' => ProjectsData::where([ 'id_project' => '2' ])->count(),
-                'ptf' => ProjectsData::where([ 'status' => 'SUCCESS', 'id_project' => '1' ])->count(),
-                'pff' => ProjectsData::where([ 'status' => 'SUCCESS', 'id_project' => '2' ])->count(),
+                'ptf' => ProjectsData::where(
+                    function ($query) {
+                        $query->where('id_project', '1')
+                            ->where('data->progress', '100%');
+                    }
+
+                )->count(),
+                'pff' => ProjectsData::where(
+                    function ($query) {
+                        $query->where('id_project', '2')
+                            ->where('data->latest_milestone', '17. CLOSED');
+                    }
+
+                )->count(),
                 'po_tower' => "$po_tower/$all_tower",
                 'po_fiber' => "$po_fiber/$all_fiber",
                 'chart_tower' => [

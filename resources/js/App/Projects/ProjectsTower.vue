@@ -598,7 +598,7 @@
 						<!-- add button search -->
 					</div>
 					<div class="modal-footer">
-						<!-- <button type="button" class="btn btn-sm btn-light"><i class="ri-add-box-line align-middle"></i> Add Filter</button> -->
+						<button type="button" class="btn btn-sm btn-light" @click="resetFilter"><i class="ri-delete-back-2-line align-middle"></i> Clear Filter</button>
 						<button type="button" class="btn btn-sm btn-primary" @click="saveFilter"><i class=" ri-save-3-fill align-middle"></i> Apply Filter</button>
 					</div>
 				</div>
@@ -1206,6 +1206,24 @@ export default {
 					this.column_data_4 = res.data 
 				}
 			});
+		},
+		resetFilter() {
+			this.column_value = []
+			this.value_data = []
+			this.column_data_0 = []
+			this.column_data_1 = []
+			this.column_data_2 = []
+			this.column_data_3 = []
+			this.column_data_4 = []
+			jQuery("#grid-table").jqGrid('setGridParam', { 
+				datatype: 'json',
+				postData: {
+					filters: JSON.stringify({ 
+						"groupOp": "AND", 
+						"rules": []
+					})
+				}
+			}).trigger('reloadGrid');
 		},
 		saveFilter() {
 			this.column_value[0]
