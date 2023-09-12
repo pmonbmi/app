@@ -512,13 +512,13 @@ class DashboardController extends Controller
             // print_r($item->data->ntp_spmk_assignment. "\n");
 
             // dd(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment));
-            if($item->data->gap_analysis_sitac_cme != '1. NY BAN'){
-                $item->data->gap_analysis_sitac_cme = ProjectsTask::where([
-                    'system_id' => $item->system_id
-                ])->first();
-                dd($item->data->gap_analysis_sitac_cme);
-            }
-            // if(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment) && strtotime($date->start) <= strtotime($item->data->ntp_spmk_assignment)){
+            // if($item->data->gap_analysis_sitac_cme != '1. NY BAN'){
+            //     $item->data->gap_analysis_sitac_cme = ProjectsTask::where([
+            //         'system_id' => $item->system_id
+            //     ])->first();
+            //     // dd($item->data->gap_analysis_sitac_cme);
+            // }
+            if(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment) && strtotime($date->start) <= strtotime($item->data->ntp_spmk_assignment)){
                 if($selected_tp == $item->data->tp){
                     // if date->start between date->end on item->data->ntp_spmk_assignment
                     $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
@@ -568,9 +568,9 @@ class DashboardController extends Controller
                         $all_data['status_po_not_available']++;
                     }
                 }
-            // }
+            }
         }
-        dd($gap_analysis);
+        // dd($gap_analysis);
         // die;
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
