@@ -679,6 +679,7 @@ class ProjectsController extends Controller
                     $project_task->milestone = $item2->milestone;
                     $project_task->active = $status;
                     $project_task->category = $item2->category;
+                    $project_task->name = $item2->name;
                     $project_task->save();
                 }else{
                     $status = 0;
@@ -695,6 +696,7 @@ class ProjectsController extends Controller
                     $project_task->milestone = $item2->milestone;
                     $project_task->active = $status;
                     $project_task->category = $item2->category;
+                    $project_task->name = $item2->name;
                     $project_task->save();
                 }
             }
@@ -708,6 +710,7 @@ class ProjectsController extends Controller
                 $data['ntp_spmk_assignment'] = $date;
                 foreach ($project_task_name as $item2) {
                     $check_milestone_csv = @$data[$item2->name] ? $data[$item2->name] : '';
+                    // dd($check_milestone_csv);
                     if ($check_milestone_csv != '') {
                         ProjectsTask::where([
                             'task' => $item2->todo,

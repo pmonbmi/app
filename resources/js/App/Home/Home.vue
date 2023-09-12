@@ -155,6 +155,15 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
+                            <VueDatePicker v-model="date" range class="mb-3" 
+                            @input="getData()"
+                            >
+                                <template #activator="{ date }">
+                                    <button class="btn btn-primary" ref="activator" style="background-color: #577bc4;">
+                                        <i class=" bx bx-calendar"></i> {{ date }}
+                                    </button>
+                                </template>
+                            </VueDatePicker>
                             <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1" @click="getData()">
@@ -442,7 +451,7 @@ ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
 
 import Dashboard from '../../Api/Dashboard/Dashboard';
 
-
+import { VueDatePicker } from '@mathieustan/vue-datepicker';
 import { LMap, LTileLayer, LMarker, LPopup } from 'vue2-leaflet';
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -457,6 +466,10 @@ export default {
     name: "Home",
     data() {
         return {
+            date: {
+                start: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+                end: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0)
+            },
             options_tower: {
                 chart: {
                     type: 'pie',
@@ -547,6 +560,7 @@ export default {
         LTileLayer,
         LMarker,
         LPopup,
+        VueDatePicker
     },
     mounted() {
         //   this.$nextTick(() => {
@@ -566,7 +580,7 @@ export default {
             this.newLoc = 'Location on click: ' + (e.latlng.lat).toFixed(6) + ',' + (e.latlng.lng).toFixed(6)
         },
         getData(tp = null) {
-            Dashboard.getDashboard(tp).then((response) => {
+            Dashboard.getDashboard(tp, this.date).then((response) => {
                 // response.data.data
                 tp = null
                 if(tp){

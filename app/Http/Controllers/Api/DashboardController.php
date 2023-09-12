@@ -475,6 +475,11 @@ class DashboardController extends Controller
 
     function dashboard(Request $request)
     {
+        // date - 1 month
+        $date = json_decode($request->date);
+        // format y-m-d
+        $date->start = Date('Y-m-d', strtotime($date->start));
+        $date->end = Date('Y-m-d', strtotime($date->end));
         // ini_set('display_errors', 1);
         ini_set('memory_limit', '1024M');
         $selected_tp = @$request->tp ? $request->tp : '';
@@ -504,55 +509,69 @@ class DashboardController extends Controller
             if(@$item->data->po_in_){
                 $po_tower++;
             }
-            if($selected_tp == $item->data->tp){
-                $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
-                if(@$item->data->project_type == 'SITAC'){
-                    $all_data['SITAC']++;
-                }else if(@$item->data->project_type == 'CME'){
-                    $all_data['CME']++;
-                }else if(@$item->data->project_type == 'COLO'){
-                    $all_data['COLO']++;
-                }else if(@$item->data->project_type == 'Turn Key'){
-                    $all_data['TURNKEY']++;
-                }
-    
-                if(@$item->data->site_status == 'Active'){
-                    $all_data['status_site_active']++;
-                }else if(@$item->data->site_status == 'Inactive'){
-                    $all_data['status_site_inactive']++;
-                }
-                
-                if(@$item->data->po_in_){
-                    $all_data['status_po_available']++;
-                }else{
-                    $all_data['status_po_not_available']++;
-                }
-            }else if($selected_tp == ''){
-                $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+            // print_r($item->data->ntp_spmk_assignment. "\n");
 
-                if(@$item->data->project_type == 'SITAC'){
-                    $all_data['SITAC']++;
-                }else if(@$item->data->project_type == 'CME'){
-                    $all_data['CME']++;
-                }else if(@$item->data->project_type == 'COLO'){
-                    $all_data['COLO']++;
-                }else if(@$item->data->project_type == 'Turn Key'){
-                    $all_data['TURNKEY']++;
-                }
-    
-                if(@$item->data->site_status == 'Active'){
-                    $all_data['status_site_active']++;
-                }else if(@$item->data->site_status == 'Inactive'){
-                    $all_data['status_site_inactive']++;
-                }
-                
-                if(@$item->data->po_in_){
-                    $all_data['status_po_available']++;
-                }else{
-                    $all_data['status_po_not_available']++;
-                }
+            // dd(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment));
+            if($item->data->gap_analysis_sitac_cme != '1. NY BAN'){
+                $item->data->gap_analysis_sitac_cme = ProjectsTask::where([
+                    'system_id' => $item->system_id
+                ])->first();
+                dd($item->data->gap_analysis_sitac_cme);
             }
+            // if(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment) && strtotime($date->start) <= strtotime($item->data->ntp_spmk_assignment)){
+                if($selected_tp == $item->data->tp){
+                    // if date->start between date->end on item->data->ntp_spmk_assignment
+                    $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+                    if(@$item->data->project_type == 'SITAC'){
+                        $all_data['SITAC']++;
+                    }else if(@$item->data->project_type == 'CME'){
+                        $all_data['CME']++;
+                    }else if(@$item->data->project_type == 'COLO'){
+                        $all_data['COLO']++;
+                    }else if(@$item->data->project_type == 'Turn Key'){
+                        $all_data['TURNKEY']++;
+                    }
+        
+                    if(@$item->data->site_status == 'Active'){
+                        $all_data['status_site_active']++;
+                    }else if(@$item->data->site_status == 'Inactive'){
+                        $all_data['status_site_inactive']++;
+                    }
+                    
+                    if(@$item->data->po_in_){
+                        $all_data['status_po_available']++;
+                    }else{
+                        $all_data['status_po_not_available']++;
+                    }
+                }else if($selected_tp == ''){
+                    $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+
+                    if(@$item->data->project_type == 'SITAC'){
+                        $all_data['SITAC']++;
+                    }else if(@$item->data->project_type == 'CME'){
+                        $all_data['CME']++;
+                    }else if(@$item->data->project_type == 'COLO'){
+                        $all_data['COLO']++;
+                    }else if(@$item->data->project_type == 'Turn Key'){
+                        $all_data['TURNKEY']++;
+                    }
+        
+                    if(@$item->data->site_status == 'Active'){
+                        $all_data['status_site_active']++;
+                    }else if(@$item->data->site_status == 'Inactive'){
+                        $all_data['status_site_inactive']++;
+                    }
+                    
+                    if(@$item->data->po_in_){
+                        $all_data['status_po_available']++;
+                    }else{
+                        $all_data['status_po_not_available']++;
+                    }
+                }
+            // }
         }
+        dd($gap_analysis);
+        // die;
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
         $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
