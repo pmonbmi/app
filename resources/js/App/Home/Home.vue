@@ -462,7 +462,8 @@ export default {
     name: "Home",
     data() {
         return {
-            date: new Date(),
+            // date with YYYY
+            date: new Date().getFullYear(),
             options_tower: {
                 chart: {
                     type: 'pie',
