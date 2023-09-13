@@ -164,12 +164,12 @@
                             </VueDatePicker>
                             <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1" @click="getData()">
+                                    <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab" aria-selected="false" tabindex="-1" @click="getData('','2023')">
                                         All
                                     </a>
                                 </li>
                                 <li class="nav-item" role="presentation" v-for="(item, index) in tp">
-                                    <a class="nav-link" data-bs-toggle="tab" href="#all" role="tab" aria-selected="true" @click="getData(item)">
+                                    <a class="nav-link" data-bs-toggle="tab" href="#all" role="tab" aria-selected="true" @click="getData(item, '2023')">
                                         {{item}}
                                     </a>
                                 </li>
