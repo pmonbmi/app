@@ -476,10 +476,8 @@ class DashboardController extends Controller
     function dashboard(Request $request)
     {
         // date - 1 month
-        $date = json_decode($request->date);
+        $year_date = $request->date;
         // format y-m-d
-        $date->start = Date('Y-m-d', strtotime($date->start));
-        $date->end = Date('Y-m-d', strtotime($date->end));
         // ini_set('display_errors', 1);
         ini_set('memory_limit', '1024M');
         $selected_tp = @$request->tp ? $request->tp : '';
@@ -518,7 +516,8 @@ class DashboardController extends Controller
             //     ])->first();
             //     // dd($item->data->gap_analysis_sitac_cme);
             // }
-            if(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment) && strtotime($date->start) <= strtotime($item->data->ntp_spmk_assignment)){
+            // year_date check $item->data->ntp_spmk_assignment
+            if($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))){
                 if($selected_tp == $item->data->tp){
                     // if date->start between date->end on item->data->ntp_spmk_assignment
                     $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
@@ -582,6 +581,7 @@ class DashboardController extends Controller
             if(@$item->data->po_number){
                 $po_fiber++;
             }
+            if($year_date == Date('Y', strtotime($item->data->spk_ntp))){
             if($selected_tp == $item->data->tp){
                 if(@$item->data->category == 'FO'){
                     $all_data['FO']++;
@@ -614,6 +614,7 @@ class DashboardController extends Controller
                 }else{
                     $all_data['status_po_not_available_fo']++;
                 }
+            }
             }
         }
 

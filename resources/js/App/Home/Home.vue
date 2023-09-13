@@ -155,9 +155,7 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <VueDatePicker v-model="date" range class="mb-3" 
-                            @input="getData()"
-                            >
+                            <VueDatePicker v-model="date" class="mb-3" @input="getData()" format="YYYY" min-date="1980" type="year" >
                                 <template #activator="{ date }">
                                     <button class="btn btn-primary" ref="activator" style="background-color: #577bc4;">
                                         <i class=" bx bx-calendar"></i> {{ date }}
@@ -448,9 +446,7 @@
 import { Bar } from 'vue-chartjs'
 import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale } from 'chart.js'
 ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale)
-
 import Dashboard from '../../Api/Dashboard/Dashboard';
-
 import { VueDatePicker } from '@mathieustan/vue-datepicker';
 import { LMap, LTileLayer, LMarker, LPopup } from 'vue2-leaflet';
 import L from 'leaflet'
@@ -466,10 +462,7 @@ export default {
     name: "Home",
     data() {
         return {
-            date: {
-                start: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
-                end: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0)
-            },
+            date: new Date(),
             options_tower: {
                 chart: {
                     type: 'pie',

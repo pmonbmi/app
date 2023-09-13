@@ -529,7 +529,7 @@
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body">
-						<div class="row mt-3">
+						<div class="row mt-3 filter-0">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[0]" placeholder="Select column" label="label" track-by="label"
@@ -542,7 +542,7 @@
 									:options="column_data_0" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
-						<div class="row mt-3">
+						<div class="row mt-3 d-none filter-1">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[1]" placeholder="Select column" label="label" track-by="label"
@@ -555,7 +555,7 @@
 									:options="column_data_1" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
-						<div class="row mt-3">
+						<div class="row mt-3 d-none filter-2">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[2]" placeholder="Select column" label="label" track-by="label"
@@ -568,7 +568,7 @@
 									:options="column_data_2" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
-						<div class="row mt-3">
+						<div class="row mt-3 d-none filter-3">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[3]" placeholder="Select column" label="label" track-by="label"
@@ -581,7 +581,7 @@
 									:options="column_data_3" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
-						<div class="row mt-3">
+						<div class="row mt-3 d-none filter-4">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[4]" placeholder="Select column" label="label" track-by="label"
@@ -594,6 +594,7 @@
 									:options="column_data_4" :multiple="true" :taggable="true"></multiselect>
 							</div>
 						</div>
+						<button v-if="curr_filt!=4" class="btn btn-sm btn-light mt-3" @click="addFilter"><i class="ri-add-line align-middle"></i> Add Filter Column</button>
 
 						<!-- add button search -->
 					</div>
@@ -680,6 +681,7 @@ export default {
 	name: "ProjectsTower",
 	data() {
 		return {
+			curr_filt : 0,
 			id_project: '1',
 			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
 			msg: "Welcome to Your Vue.js App",
@@ -1208,6 +1210,11 @@ export default {
 			});
 		},
 		resetFilter() {
+			this.curr_filt = 0
+			$('.filter-1').addClass('d-none')
+			$('.filter-2').addClass('d-none')
+			$('.filter-3').addClass('d-none')
+			$('.filter-4').addClass('d-none')
 			this.column_value = []
 			this.value_data = []
 			this.column_data_0 = []
@@ -1263,6 +1270,10 @@ export default {
 					})
 				}
 			}).trigger('reloadGrid');
+		},
+		addFilter() {
+			this.curr_filt++
+			$('.filter-'+this.curr_filt).removeClass('d-none')
 		},
 	},
 	created() {
