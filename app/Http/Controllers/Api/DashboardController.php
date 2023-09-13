@@ -520,8 +520,13 @@ class DashboardController extends Controller
             if($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))){
                 if($selected_tp == $item->data->tp){
                     // if date->start between date->end on item->data->ntp_spmk_assignment
-                    dd($item->data->gap_analysis_sitac_cme);
-                    $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+                    $last_milestone = ProjectsTask::where([
+                        'system_id' => $item->system_id,
+                        'is_import' => 1
+                    ])->orderBy('id', 'DESC')->first();
+                    if($last_milestone){
+                        $gap_analysis[] = $last_milestone->milestone;
+                    }
                     if(@$item->data->project_type == 'SITAC'){
                         $all_data['SITAC']++;
                     }else if(@$item->data->project_type == 'CME'){
@@ -548,7 +553,9 @@ class DashboardController extends Controller
                         'system_id' => $item->system_id,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
-                    $gap_analysis[] = @$last_milestone ? $last_milestone->milestone : '';
+                    if($last_milestone){
+                        $gap_analysis[] = $last_milestone->milestone;
+                    }
 
                     if(@$item->data->project_type == 'SITAC'){
                         $all_data['SITAC']++;
