@@ -463,7 +463,7 @@ export default {
     data() {
         return {
             // date with YYYY
-            date: new Date().getFullYear(),
+            date: new Date(),
             options_tower: {
                 chart: {
                     type: 'pie',
@@ -573,8 +573,11 @@ export default {
             this.newLng = e.latlng.lng
             this.newLoc = 'Location on click: ' + (e.latlng.lat).toFixed(6) + ',' + (e.latlng.lng).toFixed(6)
         },
-        getData(tp = null) {
-            Dashboard.getDashboard(tp, this.date).then((response) => {
+        getData(tp = null, date = null) {
+            if(!date){
+                date = this.date
+            }
+            Dashboard.getDashboard(tp, date).then((response) => {
                 // response.data.data
                 tp = null
                 if(tp){
@@ -650,7 +653,7 @@ export default {
         },
     },
     created() {
-        this.getData()
+        this.getData('','2023')
     },
 };
 </script>
