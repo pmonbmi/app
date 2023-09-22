@@ -155,7 +155,9 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <VueDatePicker v-model="date" class="mb-3" @input="getData()" format="YYYY" min-date="1980" type="year" >
+                            <VueDatePicker v-model="date" class="mb-3" @input="getData()" format="YYYY" min-date="1980" type="year" 
+                                max-date="2023"
+                            >
                                 <template #activator="{ date }">
                                     <button class="btn btn-primary" ref="activator" style="background-color: #577bc4;">
                                         <i class=" bx bx-calendar"></i> {{ date }}
@@ -355,7 +357,7 @@
                             Gap Analysis (Tower)
                         </div>
                         <div class="card-body">
-                            <apexchart type="pie" width="670" :options="options_tower" :series="series_tower"></apexchart>
+                            <apexchart type="bar" width="670" :options="options_tower" :series="series_tower"></apexchart>
                         </div>
                     </div>
                 </div>
@@ -421,7 +423,8 @@
                                 <l-map style="height: 550px" :zoom="zoom" :center="center" @click="onMapClick">
                                     <l-tile-layer :url="url" :attribution="attribution"></l-tile-layer>
                                     <l-marker v-for="(location, index) in locations" :lat-lng="location.position"
-                                        v-bind:key="index">
+                                        v-bind:key="index"
+                                        :icon=" location.name.includes('Tower') ? icon_blue : icon_red " >
                                         <l-popup :content="location.name"></l-popup>
                                     </l-marker>
                                 </l-map>
@@ -468,7 +471,7 @@ export default {
                 chart: {
                     type: 'pie',
                 },
-                labels: ['Tower', 'Fiber'],
+                labels: ['', ''],
                 responsive: [{
                     breakpoint: 480,
                     options: {
@@ -524,10 +527,24 @@ export default {
             pff: 0,
             po_tower: 0,
             info_tp: [],
+            icon_red: L.icon({
+                iconSize: [35, 35],
+                iconAnchor: [35, 35],
+                popupAnchor: [2, -40],
+                // marker from fontawesome
+                iconUrl: "/assets/images/marker-red.png",
+            }),
+            icon_blue: L.icon({
+                iconSize: [35, 35],
+                iconAnchor: [35, 35],
+                popupAnchor: [2, -40],
+                // marker from fontawesome
+                iconUrl: "/assets/images/marker-blue.png",
+            }),
             tp: [],
             po_fiber: 0,
-            zoom: 10.5,
-            center: [-6.1753924, 106.8271528],
+            zoom: 5.4,
+            center: [-1.1753924, 114.8271528],
             url: 'http://{s}.tile.osm.org/{z}/{x}/{y}.png',
             attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
                 '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
@@ -592,27 +609,26 @@ export default {
                     this.table_view = response.data.data.gap_analysis
                     // looping key and value for submitting to options_tower and series_tower
                     var key = []
+                    var bar = []
                     var value = []
                     this.total_table_view = 0
                     for (const [key_, value_] of Object.entries(response.data.data.gap_analysis)) {
                         key.push(key_)
                         value.push(value_)
+                        bar.push({
+                            name: key_,
+                            data: [value_]
+                        })
                         this.total_table_view += value_
                     }
                     this.options_tower = {
                         chart: {
-                            type: 'pie',
+                            id: 'vuechart-example',
+                            height: 340,
+                            width: '100%',
                         },
-                        labels: key,
-                        responsive: [{
-                            options: {
-                                legend: {
-                                    position: 'bottom'
-                                }
-                            }
-                        }]
                     }
-                    this.series_tower = value
+                    this.series_tower = bar
                     
                     this.series = [response.data.data.pt, response.data.data.pf];
                     this.series_bar = [{
@@ -642,7 +658,22 @@ export default {
                             categories: label
                         }
                     }
-                    this.locations = response.data.data.locations
+                    // check if geo is valid
+                    const regexLat = /^(-?[1-8]?\d(?:\.\d{1,18})?|90(?:\.0{1,18})?)$/;
+                    const regexLon = /^(-?(?:1[0-7]|[1-9])?\d(?:\.\d{1,18})?|180(?:\.0{1,18})?)$/;
+
+                    function check_lat_lon(lat, lon) {
+                        let validLat = regexLat.test(lat);
+                        let validLon = regexLon.test(lon);
+                        return validLat && validLon;
+                    }
+                    response.data.data.locations.forEach(loc => {
+                        if (check_lat_lon(loc.position[0], loc.position[1])) {
+                            this.locations.push(loc)
+                        }
+                    });
+                    console.log(this.locations)
+                    // this.locations = response.data.data.locations
                     // re render map
                     this.ptf = response.data.data.ptf;
                     this.pff = response.data.data.pff;
