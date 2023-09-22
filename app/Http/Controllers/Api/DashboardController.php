@@ -662,12 +662,25 @@ class DashboardController extends Controller
 
         $cart = [];
         $grouped = $project_tower->groupBy(function ($item, $key) {
-            return $item->created_at->format('Y-m');
+            return Date('Y-m', strtotime($item->data->ntp_spmk_assignment));
         });
+        $_group = [];
         foreach ($grouped as $key => $value) {
-            $cart[] = [
+            $_group[] = [
                 'date' => $key,
                 'val' => count($value)
+            ];
+        }
+        usort($_group, function ($a, $b) {
+            return $a['date'] <=> $b['date'];
+        });
+        foreach ($_group as $_item) {
+            if(strtotime($_item['date']) < strtotime('2000-01-01')){
+                continue;
+            }
+            $cart[] = [
+                'date' => $_item['date'],
+                'val' => $_item['val']
             ];
         }
         // split date and value different array
@@ -681,14 +694,29 @@ class DashboardController extends Controller
         
         $cart = [];
         $grouped = $project_fiber->groupBy(function ($item, $key) {
-            return $item->created_at->format('Y-m');
+            return Date('Y-m', strtotime($item->data->spk_ntp));
         });
-        foreach ($grouped as $key => $val) {
-            $cart[] = [
+        $_group = [];
+        foreach ($grouped as $key => $v) {
+            $_group[] = [
                 'date' => $key,
-                'value' => count($val)
+                'val' => count($v)
             ];
         }
+        usort($_group, function ($a, $b) {
+            return $a['date'] <=> $b['date'];
+        });
+        foreach ($_group as $_item) {
+            if(strtotime($_item['date']) < strtotime('2000-01-01')){
+                continue;
+            }
+            $cart[] = [
+                'date' => $_item['date'],
+                'val' => $_item['val']
+            ];
+        }
+
+        
         // split date and value different array
         $date_fiber = [];
         $value_fiber = [];
