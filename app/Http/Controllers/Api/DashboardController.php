@@ -723,7 +723,7 @@ class DashboardController extends Controller
         foreach ($cart as $key => $item) {
             // convert date to month and year
             $date_fiber[] = Date('M Y', strtotime($item['date']));
-            $value_fiber[] = $item['value'];
+            $value_fiber[] = $item['val'];
         }
         return response()->json([
             'status' => true,
