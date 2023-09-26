@@ -67,18 +67,18 @@ class DashboardController extends Controller
                             if ($value == $id_user) {
                                 $item->category = 'cme';
                                 $summary_projects[] = $item;
-                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
-                                ->where('status', '!=', 'COMPLETED')
-                                ->where('category', 'cme')
-                                ->get()->toArray());
-                            // check if all_todo is 0
-                            if (count($all_todo) == 0) {
                                 $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
-                                ->where('status', '!=', 'COMPLETED')
-                                ->where('category', 'colocation')
-                                ->get()->toArray());
-                            }
-                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->where('category', 'cme')
+                                    ->get()->toArray());
+                                // check if all_todo is 0
+                                if (count($all_todo) == 0) {
+                                    $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                        ->where('status', '!=', 'COMPLETED')
+                                        ->where('category', 'colocation')
+                                        ->get()->toArray());
+                                }
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
                                 $found = true;
                             }
                         }
@@ -92,28 +92,26 @@ class DashboardController extends Controller
                             if ($value == $id_user) {
                                 $item->category = 'sitac';
                                 $summary_projects[] = $item;
-                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
-                                ->where('status', '!=', 'COMPLETED')
-                                ->where('category', 'sitac')
-                                ->get()->toArray());
-                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->where('category', 'sitac')
+                                    ->get()->toArray());
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
                                 $found = true;
                             }
-                            
                         }
                     }
-
-                }else if ($role == 'owner') {
+                } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
                         foreach ($item->owner_cme as $key => $value) {
                             if ($value == $id_user) {
                                 $item->category = 'cme';
                                 $summary_projects[] = $item;
-                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
-                                ->where('status', '!=', 'COMPLETED')
-                                ->get()->toArray());
-                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->get()->toArray());
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
                                 $found = true;
                             }
                         }
@@ -127,10 +125,10 @@ class DashboardController extends Controller
                             if ($value == $id_user) {
                                 $item->category = 'sitac';
                                 $summary_projects[] = $item;
-                            $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
-                                ->where('status', '!=', 'COMPLETED')
-                                ->get()->toArray());
-                            $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->get()->toArray());
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
                                 $found = true;
                             }
                         }
@@ -184,7 +182,9 @@ class DashboardController extends Controller
                                 'system_id' => $item->system_id,
                                 'status' => 'INPROGRESS'
                             ])->first();
-                            if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                            if ($item->milestone != null) {
+                                $item->milestone = $item->milestone->milestone;
+                            }
                             $projects[] = $item;
                         }
                     }
@@ -198,7 +198,9 @@ class DashboardController extends Controller
                                 'system_id' => $item->system_id,
                                 'status' => 'INPROGRESS'
                             ])->first();
-                            if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                            if ($item->milestone != null) {
+                                $item->milestone = $item->milestone->milestone;
+                            }
                             $projects[] = $item;
                         }
                     }
@@ -216,7 +218,9 @@ class DashboardController extends Controller
                                     'status' => 'INPROGRESS',
                                     'category' => 'cme'
                                 ])->first();
-                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
                                 $projects[] = $item;
                                 $found = true;
                             }
@@ -235,7 +239,9 @@ class DashboardController extends Controller
                                     'status' => 'INPROGRESS',
                                     'category' => 'sitac'
                                 ])->first();
-                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
                                 $projects[] = $item;
                                 $found = true;
                             }
@@ -244,7 +250,7 @@ class DashboardController extends Controller
                 } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
-                        
+
                         foreach ($item->owner_cme as $key => $value) {
                             if ($value == $id_user) {
                                 $item->category = 'cme';
@@ -253,7 +259,9 @@ class DashboardController extends Controller
                                     'status' => 'INPROGRESS',
                                     'category' => 'cme'
                                 ])->first();
-                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
                                 $projects[] = $item;
                                 $found = true;
                             }
@@ -272,7 +280,9 @@ class DashboardController extends Controller
                                     'status' => 'INPROGRESS',
                                     'category' => 'sitac'
                                 ])->first();
-                                if ($item->milestone != null) { $item->milestone = $item->milestone->milestone; }
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
                                 $projects[] = $item;
                                 $found = true;
                             }
@@ -344,7 +354,7 @@ class DashboardController extends Controller
                             }
                         }
                     }
-                }else if ($role == 'owner') {
+                } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
                         foreach ($item->owner_cme as $key => $value) {
@@ -418,7 +428,7 @@ class DashboardController extends Controller
         ])->first();
 
         // remove string from attachment 
-        $data->attachment = str_replace($file. ',', '', $data->attachment);
+        $data->attachment = str_replace($file . ',', '', $data->attachment);
 
         // save data
         $data->save();
@@ -427,7 +437,6 @@ class DashboardController extends Controller
             'status' => true,
             'message' => 'success',
         ]);
-
     }
     function up_attachment($type, $system_id, $milestone, Request $request)
     {
@@ -481,12 +490,20 @@ class DashboardController extends Controller
         // ini_set('display_errors', 1);
         ini_set('memory_limit', '1024M');
         $selected_tp = @$request->tp ? $request->tp : '';
-        $project_tower = ProjectsData::where([ 'id_project' => '1' ])->get();
+
+        // caching this data 
+        // if (session()->has('project_tower')) {
+        //     $project_tower = session()->get('project_tower');
+        // } else {
+        //     session()->put('project_tower', $project_tower, 1);
+        // }
+        $project_tower = ProjectsData::where(['id_project' => '1'])->get();
+
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
         $gap_analysis = [];
         // Centratama:Centratama;Edotco:Edotco;Ericson:Ericson;H3I:H3I;Huawei:Huawei;IBS:IBS;ICON+:ICON+;Indosat:Indosat;IOH:IOH;JIP:JIP;Mitratel:Mitratel;PKP:PKP;Protelindo:Protelindo;Sansaine:Sansaine;TBG:TBG;Telkomsel:Telkomsel
-        $tp = [ 'Centratama', 'Edotco', 'Ericson', 'H3I', 'Huawei', 'IBS', 'ICON+', 'Indosat', 'IOH', 'JIP', 'Mitratel', 'PKP', 'Protelindo', 'Sansaine', 'TBG', 'Telkomsel' ];
+        $tp = ['Centratama', 'Edotco', 'Ericson', 'H3I', 'Huawei', 'IBS', 'ICON+', 'Indosat', 'IOH', 'JIP', 'Mitratel', 'PKP', 'Protelindo', 'Sansaine', 'TBG', 'Telkomsel'];
         $all_data = [
             'SITAC' => 0,
             'CME' => 0,
@@ -504,7 +521,7 @@ class DashboardController extends Controller
         ];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->po_in_){
+            if (@$item->data->po_in_) {
                 $po_tower++;
             }
             // print_r($item->data->ntp_spmk_assignment. "\n");
@@ -517,65 +534,65 @@ class DashboardController extends Controller
             //     // dd($item->data->gap_analysis_sitac_cme);
             // }
             // year_date check $item->data->ntp_spmk_assignment
-            if($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))){
-                if($selected_tp == $item->data->tp){
+            if ($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))) {
+                if ($selected_tp == $item->data->tp) {
                     // if date->start between date->end on item->data->ntp_spmk_assignment
                     $last_milestone = ProjectsTask::where([
                         'system_id' => $item->system_id,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
-                    if($last_milestone){
+                    if ($last_milestone) {
                         $gap_analysis[] = $last_milestone->milestone;
                     }
-                    if(@$item->data->project_type == 'SITAC'){
+                    if (@$item->data->project_type == 'SITAC') {
                         $all_data['SITAC']++;
-                    }else if(@$item->data->project_type == 'CME'){
+                    } else if (@$item->data->project_type == 'CME') {
                         $all_data['CME']++;
-                    }else if(@$item->data->project_type == 'COLO'){
+                    } else if (@$item->data->project_type == 'COLO') {
                         $all_data['COLO']++;
-                    }else if(@$item->data->project_type == 'Turn Key'){
+                    } else if (@$item->data->project_type == 'Turn Key') {
                         $all_data['TURNKEY']++;
                     }
-        
-                    if(@$item->data->site_status == 'Active'){
+
+                    if (@$item->data->site_status == 'Active') {
                         $all_data['status_site_active']++;
-                    }else if(@$item->data->site_status == 'Inactive'){
+                    } else if (@$item->data->site_status == 'Inactive') {
                         $all_data['status_site_inactive']++;
                     }
-                    
-                    if(@$item->data->po_in_){
+
+                    if (@$item->data->po_in_) {
                         $all_data['status_po_available']++;
-                    }else{
+                    } else {
                         $all_data['status_po_not_available']++;
                     }
-                }else if($selected_tp == ''){
+                } else if ($selected_tp == '') {
                     $last_milestone = ProjectsTask::where([
                         'system_id' => $item->system_id,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
-                    if($last_milestone){
+                    if ($last_milestone) {
                         $gap_analysis[] = $last_milestone->milestone;
                     }
 
-                    if(@$item->data->project_type == 'SITAC'){
+                    if (@$item->data->project_type == 'SITAC') {
                         $all_data['SITAC']++;
-                    }else if(@$item->data->project_type == 'CME'){
+                    } else if (@$item->data->project_type == 'CME') {
                         $all_data['CME']++;
-                    }else if(@$item->data->project_type == 'COLO'){
+                    } else if (@$item->data->project_type == 'COLO') {
                         $all_data['COLO']++;
-                    }else if(@$item->data->project_type == 'Turn Key'){
+                    } else if (@$item->data->project_type == 'Turn Key') {
                         $all_data['TURNKEY']++;
                     }
-        
-                    if(@$item->data->site_status == 'Active'){
+
+                    if (@$item->data->site_status == 'Active') {
                         $all_data['status_site_active']++;
-                    }else if(@$item->data->site_status == 'Inactive'){
+                    } else if (@$item->data->site_status == 'Inactive') {
                         $all_data['status_site_inactive']++;
                     }
-                    
-                    if(@$item->data->po_in_){
+
+                    if (@$item->data->po_in_) {
                         $all_data['status_po_available']++;
-                    }else{
+                    } else {
                         $all_data['status_po_not_available']++;
                     }
                 }
@@ -585,48 +602,48 @@ class DashboardController extends Controller
         // die;
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
-        $project_fiber = ProjectsData::where([ 'id_project' => '2' ])->get();
+        $project_fiber = ProjectsData::where(['id_project' => '2'])->get();
         $all_fiber = number_format(count($project_fiber), 0, ',', '.');
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
-            if(@$item->data->po_number){
+            if (@$item->data->po_number) {
                 $po_fiber++;
             }
-            if($year_date == Date('Y', strtotime($item->data->spk_ntp))){
-            if($selected_tp == $item->data->tp){
-                if(@$item->data->category == 'FO'){
-                    $all_data['FO']++;
-                }
+            if ($year_date == Date('Y', strtotime($item->data->spk_ntp))) {
+                if ($selected_tp == $item->data->tp) {
+                    if (@$item->data->category == 'FO') {
+                        $all_data['FO']++;
+                    }
 
-                if(@$item->data->status_site == 'Active'){
-                    $all_data['status_site_active_fo']++;
-                }else if(@$item->data->status_site == 'Inactive'){
-                    $all_data['status_site_inactive_fo']++;
-                }
+                    if (@$item->data->status_site == 'Active') {
+                        $all_data['status_site_active_fo']++;
+                    } else if (@$item->data->status_site == 'Inactive') {
+                        $all_data['status_site_inactive_fo']++;
+                    }
 
-                if(@$item->data->po_number){
-                    $all_data['status_po_available_fo']++;
-                }else{
-                    $all_data['status_po_not_available_fo']++;
-                }
-            }else if($selected_tp == ''){
-                if(@$item->data->category == 'FO'){
-                    $all_data['FO']++;
-                }
+                    if (@$item->data->po_number) {
+                        $all_data['status_po_available_fo']++;
+                    } else {
+                        $all_data['status_po_not_available_fo']++;
+                    }
+                } else if ($selected_tp == '') {
+                    if (@$item->data->category == 'FO') {
+                        $all_data['FO']++;
+                    }
 
-                if(@$item->data->status_site == 'Active'){
-                    $all_data['status_site_active_fo']++;
-                }else if(@$item->data->status_site == 'Inactive'){
-                    $all_data['status_site_inactive_fo']++;
-                }
+                    if (@$item->data->status_site == 'Active') {
+                        $all_data['status_site_active_fo']++;
+                    } else if (@$item->data->status_site == 'Inactive') {
+                        $all_data['status_site_inactive_fo']++;
+                    }
 
-                if(@$item->data->po_number){
-                    $all_data['status_po_available_fo']++;
-                }else{
-                    $all_data['status_po_not_available_fo']++;
+                    if (@$item->data->po_number) {
+                        $all_data['status_po_available_fo']++;
+                    } else {
+                        $all_data['status_po_not_available_fo']++;
+                    }
                 }
-            }
             }
         }
 
@@ -644,17 +661,17 @@ class DashboardController extends Controller
 
         $locations = [];
         foreach ($project_tower as $item) {
-            if(@$item->data->lat){
+            if (@$item->data->lat) {
                 $locations[] = [
-                    'name' => 'Tower - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : (@$item->data->site_name_final ? $item->data->site_name_final : '')),
+                    'name' => 'Tower - ' . $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : (@$item->data->site_name_final ? $item->data->site_name_final : '')),
                     'position' => [$item->data->lat, $item->data->long],
                 ];
             }
         }
         foreach ($project_fiber as $item) {
-            if(@$item->data->lat){
+            if (@$item->data->lat) {
                 $locations[] = [
-                    'name' => 'Fiber - '. $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : (@$item->data->site_name_final ?$item->data->site_name_final : '')),
+                    'name' => 'Fiber - ' . $item->system_id . ' - ' . (@$item->data->site_name ? $item->data->site_name : (@$item->data->site_name_final ? $item->data->site_name_final : '')),
                     'position' => [$item->data->lat, $item->data->long],
                 ];
             }
@@ -675,7 +692,7 @@ class DashboardController extends Controller
             return $a['date'] <=> $b['date'];
         });
         foreach ($_group as $_item) {
-            if(strtotime($_item['date']) < strtotime('2000-01-01')){
+            if (strtotime($_item['date']) < strtotime('2000-01-01')) {
                 continue;
             }
             $cart[] = [
@@ -691,7 +708,7 @@ class DashboardController extends Controller
             $date[] = Date('M Y', strtotime($item['date']));
             $value[] = $item['val'];
         }
-        
+
         $cart = [];
         $grouped = $project_fiber->groupBy(function ($item, $key) {
             return Date('Y-m', strtotime($item->data->spk_ntp));
@@ -707,7 +724,7 @@ class DashboardController extends Controller
             return $a['date'] <=> $b['date'];
         });
         foreach ($_group as $_item) {
-            if(strtotime($_item['date']) < strtotime('2000-01-01')){
+            if (strtotime($_item['date']) < strtotime('2000-01-01')) {
                 continue;
             }
             $cart[] = [
@@ -716,7 +733,7 @@ class DashboardController extends Controller
             ];
         }
 
-        
+
         // split date and value different array
         $date_fiber = [];
         $value_fiber = [];
@@ -728,10 +745,10 @@ class DashboardController extends Controller
         return response()->json([
             'status' => true,
             'data' => [
-                'pta' => ProjectsData::where([ 'status' => 'PENDING', 'id_project' => '1' ])->count(),
-                'pfa' => ProjectsData::where([ 'status' => 'PENDING', 'id_project' => '2' ])->count(),
-                'pt' => ProjectsData::where([ 'id_project' => '1' ])->count(),
-                'pf' => ProjectsData::where([ 'id_project' => '2' ])->count(),
+                'pta' => ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count(),
+                'pfa' => ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count(),
+                'pt' => ProjectsData::where(['id_project' => '1'])->count(),
+                'pf' => ProjectsData::where(['id_project' => '2'])->count(),
                 'ptf' => ProjectsData::where(
                     function ($query) {
                         $query->where('id_project', '1')
@@ -763,6 +780,4 @@ class DashboardController extends Controller
             ]
         ]);
     }
-
-
 }

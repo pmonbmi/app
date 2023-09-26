@@ -359,9 +359,6 @@ export default {
 
         },
         saveColumn(code = false) {
-            if (code == true) {
-                this.form = JSON.parse(this.code)
-            }
             if (this.form.edittype == 'select') {
                 this.form.editoptions = { "value": this.select_option }
             }
@@ -402,6 +399,9 @@ export default {
             if (this.readonly) {
                 // append readonly to editoptions
                 this.form.editoptions = { "readonly": "readonly" }
+            }
+            if (code == true) {
+                this.form = JSON.parse(this.code)
             }
             for (var key in this.form) {
                 // check if "true" convert to boolean

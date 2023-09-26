@@ -5,11 +5,11 @@
 			<div class="row">
 				<div class="col-12">
 					<div class="page-title-box d-sm-flex align-items-center justify-content-between">
-						<h4 class="mb-sm-0">Project Non Tower (Fiber)</h4>
+						<h4 class="mb-sm-0">Project Fiber</h4>
 						<div class="page-title-right">
 							<ol class="breadcrumb m-0">
 								<li class="breadcrumb-item"><a href="javascript: void(0);">Projects</a></li>
-								<li class="breadcrumb-item active">Project Non Tower (Fiber)</li>
+								<li class="breadcrumb-item active">Project Fiber</li>
 							</ol>
 						</div>
 					</div>
@@ -25,8 +25,11 @@
 											class="ri-add-fill align-bottom"></i> Add Project</button>
 									<button class="btn btn-sm btn-soft-primary" @click="refreshGrid"><i
 											class="ri-refresh-line align-bottom"></i> Refresh</button>
-									<button class="btn btn-sm btn-light" @click="rowSelect"><i
-											class="ri-search-line align-bottom"></i> Query Data</button>
+									<button class="btn btn-sm btn-light" data-bs-toggle="modal"
+										data-bs-target="#advanceFilter"><i class="ri-search-line align-bottom"></i> Query
+										Data</button>
+									<!-- <button class="btn btn-sm btn-light" @click="rowSelect"><i
+											class="ri-search-line align-bottom"></i> Query Data</button> -->
 									<button class="btn btn-sm btn-light" v-if="role == 'admin'"
 										@click="$router.push({ name: 'Projects/SettingColumn', params: { id: id_project } })"><i
 											class="ri-settings-line align-bottom"></i>
@@ -207,8 +210,7 @@
 										<th scope="row">
 											<div class="form-check">
 												<input class="form-check-input" type="checkbox" value=""
-													:id="'subconsitac' + item.id"
-													@click="selectSubconSitac(item.id)">
+													:id="'subconsitac' + item.id" @click="selectSubconSitac(item.id)">
 												<label class="form-check-label" :for="item.id"></label>
 											</div>
 										</th>
@@ -271,8 +273,7 @@
 										<th scope="row">
 											<div class="form-check">
 												<input class="form-check-input" type="checkbox" value=""
-													:id="'subconcolo' + item.id"
-													@click="selectSubconColo(item.id)">
+													:id="'subconcolo' + item.id" @click="selectSubconColo(item.id)">
 												<label class="form-check-label" :for="item.id"></label>
 											</div>
 										</th>
@@ -519,6 +520,91 @@
 				</div>
 			</div>
 		</div>
+		<div class="modal fade" id="advanceFilter" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-lg" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Advance Filter</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<div class="row mt-3 filter-0">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[0]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(0, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[0]" placeholder="Please select value"
+									:options="column_data_0" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3 d-none filter-1">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[1]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(1, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[1]" placeholder="Please select value"
+									:options="column_data_1" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3 d-none filter-2">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[2]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(2, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[2]" placeholder="Please select value"
+									:options="column_data_2" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3 d-none filter-3">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[3]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(3, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[3]" placeholder="Please select value"
+									:options="column_data_3" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<div class="row mt-3 d-none filter-4">
+							<div class="col-sm-4">
+								<!-- single select -->
+								<multiselect v-model="column_value[4]" placeholder="Select column" label="label" track-by="label"
+									:options="column_options" :multiple="false" :taggable="true"
+									@input="onInputSingle(4, $event)"
+									></multiselect>
+							</div>
+							<div class="col-sm-8">
+								<multiselect v-model="value_data[4]" placeholder="Please select value"
+									:options="column_data_4" :multiple="true" :taggable="true"></multiselect>
+							</div>
+						</div>
+						<button v-if="curr_filt!=4" class="btn btn-sm btn-light mt-3" @click="addFilter"><i class="ri-add-line align-middle"></i> Add Filter Column</button>
+
+						<!-- add button search -->
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-sm btn-light" @click="resetFilter"><i class="ri-delete-back-2-line align-middle"></i> Clear Filter</button>
+						<button type="button" class="btn btn-sm btn-primary" @click="saveFilter"><i class=" ri-save-3-fill align-middle"></i> Apply Filter</button>
+					</div>
+				</div>
+			</div>
+		</div>
 		<div class="modal fade" id="import" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
 			aria-hidden="true">
 			<div class="modal-dialog" role="document">
@@ -568,7 +654,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<a href="/template-tower.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
+						<a href="/template-Fiber.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
 						<file-upload class="btn btn-sm btn-primary" ref="upload" v-model="files"
 							post-action="/api/projects/import" :multiple="true" :drop="true" :extensions="['csv']"
 							:data="{ _token: csrf_token, id_project: id_project }" @input-file="inputFile"
@@ -588,10 +674,14 @@ var selRow
 import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
+import Multiselect from 'vue-multiselect'
+// import style multiselect
+import 'vue-multiselect/dist/vue-multiselect.min.css'
 export default {
-	name: "ProjectsTower",
+	name: "ProjectsFiber",
 	data() {
 		return {
+			curr_filt : 0,
 			id_project: '2',
 			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
 			msg: "Welcome to Your Vue.js App",
@@ -609,10 +699,23 @@ export default {
 			selected_subcon: '',
 			selected_owner: '',
 			rowid_selected: '',
+			column_value: [],
+			column_options: [],
+			value_data: [],
+			column_data_0: [],
+			column_data_1: [],
+			column_data_2: [],
+			column_data_3: [],
+			column_data_4: [],
+			column_data_5: [],
+			column_data_6: [],
+			column_data_7: [],
+			column_data_8: [],
 		};
 	},
 	components: {
 		'file-upload': VueUploadComponent,
+		Multiselect
 	},
 	methods: {
 		inputFile: function (newFile, oldFile) {
@@ -779,32 +882,32 @@ export default {
 			$(document).on("click", ".opsiSubconColo", function () { var systemid = $(this).data('systemid'); _this.getSubconColo(systemid) });
 			$(document).on("click", ".opsiOwnerColo", function () { var systemid = $(this).data('systemid'); _this.getOwnerColo(systemid) });
 			function subcon_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Subcon CME</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Subcon CME</span>'
 				var text = (cellvalue.subcon_cme ? cellvalue.subcon_cme : '<span class="text-muted">Select Subcon CME</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiSubconCme" data-bs-toggle="modal"  data-bs-target="#opsiSubconCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_cme(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Owner CME</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Owner CME</span>'
 				var text = (cellvalue.owner_cme ? cellvalue.owner_cme : '<span class="text-muted">Select Owner CME</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiOwnerCme" data-bs-toggle="modal"  data-bs-target="#opsiOwnerCme" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function subcon_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Subcon SITAC</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Subcon SITAC</span>'
 				var text = (cellvalue.subcon_sitac ? cellvalue.subcon_sitac : '<span class="text-muted">Select Subcon SITAC</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_sitac(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Owner SITAC</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Owner SITAC</span>'
 				var text = (cellvalue.owner_sitac ? cellvalue.owner_sitac : '<span class="text-muted">Select Owner SITAC</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiOwnerSitac" data-bs-toggle="modal"  data-bs-target="#opsiOwnerSitac" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function subcon_colo(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Subcon COLO</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Subcon COLO</span>'
 				var text = (cellvalue.subcon_colo ? cellvalue.subcon_colo : '<span class="text-muted">Select Subcon COLO</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiSubconSitac" data-bs-toggle="modal"  data-bs-target="#opsiSubconColo" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
 			function owner_colo(cellvalue, options, rowObject, action, actionOptions, rowdata) {
-				if(!cellvalue) return '<span class="text-muted">Select Owner COLO</span>'
+				if (!cellvalue) return '<span class="text-muted">Select Owner COLO</span>'
 				var text = (cellvalue.owner_colo ? cellvalue.owner_colo : '<span class="text-muted">Select Owner COLO</span>')
 				return '<a href="#" class="btn btn-sm btn-light opsiOwnerColo" data-bs-toggle="modal"  data-bs-target="#opsiOwnerColo" data-systemid="' + cellvalue.system_id + '" style="width: 100%; text-align: left;">' + text + ' <i class="bx bx-dots-horizontal" style="float: right; margin-top: 2px;"></i></a>';
 			}
@@ -858,7 +961,7 @@ export default {
 
 						$('.inline-edit-cell').attr('style', 'width: 100%;')
 					},
-					caption: "Listing Projects Non Tower (Fiber)"
+					caption: "Listing Projects Fiber"
 				});
 				$('.colmenuspan').removeClass('ui-icon ui-icon-comment')
 				$('.colmenuspan').addClass('ri-filter-3-fill')
@@ -939,15 +1042,15 @@ export default {
 			jQuery("#grid-table").jqGrid('setGridParam', { datatype: 'json' }).trigger('reloadGrid');
 		},
 		exportCsv() {
-			var options = { separator: ",", separatorReplace: " ", quote: '"', escquote: '"', newLine: "\r\n", replaceNewLine: " ", includeCaption: true, includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".csv", mimetype: "text/csv;charset=utf-8", onBeforeExport: null, returnAsString: false, loadIndicator: true, treeindent: ' ' }
+			var options = { separator: ",", separatorReplace: " ", quote: '"', escquote: '"', newLine: "\r\n", replaceNewLine: " ", includeCaption: true, includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-Fiber-" + new Date().toISOString().slice(0, 10) + ".csv", mimetype: "text/csv;charset=utf-8", onBeforeExport: null, returnAsString: false, loadIndicator: true, treeindent: ' ' }
 			$("#grid-table").jqGrid('exportToCsv', options);
 		},
 		exportExcel() {
-			var options = { includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".xlsx", mimetype: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", maxlength: 40, onBeforeExport: null, replaceStr: null, customizeData: null, loadIndicator: true, visibleTreeNodes: false, treeindent: ' ' }
+			var options = { includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-Fiber-" + new Date().toISOString().slice(0, 10) + ".xlsx", mimetype: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", maxlength: 40, onBeforeExport: null, replaceStr: null, customizeData: null, loadIndicator: true, visibleTreeNodes: false, treeindent: ' ' }
 			$("#grid-table").jqGrid('exportToExcel', options);
 		},
 		exportPDF() {
-			var options = { title: null, orientation: 'landscape', pageSize: 'A0', description: null, onBeforeExport: null, download: 'download', includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".pdf", mimetype: "application/pdf", loadIndicator: true, visibleTreeNodes: false, treeindent: "-" }
+			var options = { title: null, orientation: 'landscape', pageSize: 'A0', description: null, onBeforeExport: null, download: 'download', includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-Fiber-" + new Date().toISOString().slice(0, 10) + ".pdf", mimetype: "application/pdf", loadIndicator: true, visibleTreeNodes: false, treeindent: "-" }
 			$("#grid-table").jqGrid('exportToPdf', options);
 		},
 		addProject() {
@@ -960,6 +1063,27 @@ export default {
 				beforeShowForm: function (e) {
 					$('#FrmGrid_grid-table').attr('style', 'height: 400px; overflow: auto;')
 					$('#tr_system_id').remove();
+					$('.FormData').addClass('d-none')
+					$('#tr_spk_ntp').removeClass('d-none')
+					$('#tr_spk_number').removeClass('d-none')
+					$('#tr_sonumb').removeClass('d-none')
+					$('#tr_project').removeClass('d-none')
+					$('#tr_status_site').removeClass('d-none')
+					$('#tr_region').removeClass('d-none')
+					$('#tr_residence').removeClass('d-none')
+					$('#tr_site_id').removeClass('d-none')
+					$('#tr_site_name').removeClass('d-none')
+					$('#tr_site_id_opr').removeClass('d-none')
+					$('#tr_site_name_opr').removeClass('d-none')
+					$('#tr_ring_id').removeClass('d-none')
+					$('#tr_span_id').removeClass('d-none')
+					$('#tr_project_type').removeClass('d-none')
+					$('#tr_tenant').removeClass('d-none')
+					$('#tr_sow').removeClass('d-none')
+					$('#tr_scope').removeClass('d-none')
+					$('#tr_tp').removeClass('d-none')
+					$('#tr_remarks_po').removeClass('d-none')
+					$('#tr_tahun_po').removeClass('d-none')
 				},
 				afterSubmit: function (response, postdata) {
 					// close popup
@@ -1086,12 +1210,99 @@ export default {
 			});
 			$('#addTemplate').modal('hide')
 		},
+		onInputSingle(id, value) {
+			this.value_data[id] = []
+			Projects.filter(this.id_project, value).then((res) => {
+				if(id == 0){
+					this.column_data_0 = res.data 
+				}
+				if(id == 1){
+					this.column_data_1 = res.data 
+				}
+				if(id == 2){
+					this.column_data_2 = res.data 
+				}
+				if(id == 3){
+					this.column_data_3 = res.data 
+				}
+				if(id == 4){
+					this.column_data_4 = res.data 
+				}
+			});
+		},
+		resetFilter() {
+			this.curr_filt = 0
+			$('.filter-1').addClass('d-none')
+			$('.filter-2').addClass('d-none')
+			$('.filter-3').addClass('d-none')
+			$('.filter-4').addClass('d-none')
+			this.column_value = []
+			this.value_data = []
+			this.column_data_0 = []
+			this.column_data_1 = []
+			this.column_data_2 = []
+			this.column_data_3 = []
+			this.column_data_4 = []
+			jQuery("#grid-table").jqGrid('setGridParam', { 
+				datatype: 'json',
+				postData: {
+					filters: JSON.stringify({ 
+						"groupOp": "AND", 
+						"rules": []
+					})
+				}
+			}).trigger('reloadGrid');
+		},
+		saveFilter() {
+			this.column_value[0]
+			var _filters = []
+			if(this.column_value[0]){
+				if(this.value_data[0]){
+					_filters.push({ "field": this.column_value[0].name, "op": "cn", "data": this.value_data[0][0] })
+				}
+			}
+			if(this.column_value[1]){
+				if(this.value_data[1]){
+					_filters.push({ "field": this.column_value[1].name, "op": "cn", "data": this.value_data[1][0] })
+				}
+			}
+			if(this.column_value[2]){
+				if(this.value_data[2]){
+					_filters.push({ "field": this.column_value[2].name, "op": "cn", "data": this.value_data[2][0] })
+				}
+			}
+			if(this.column_value[3]){
+				if(this.value_data[3]){
+					_filters.push({ "field": this.column_value[3].name, "op": "cn", "data": this.value_data[3][0] })
+				}
+			}
+			if(this.column_value[4]){
+				if(this.value_data[4]){
+					_filters.push({ "field": this.column_value[4].name, "op": "cn", "data": this.value_data[4][0] })
+				}
+			}
+
+			jQuery("#grid-table").jqGrid('setGridParam', { 
+				datatype: 'json',
+				postData: {
+					filters: JSON.stringify({ 
+						"groupOp": "AND", 
+						"rules": _filters
+					})
+				}
+			}).trigger('reloadGrid');
+		},
+		addFilter() {
+			this.curr_filt++
+			$('.filter-'+this.curr_filt).removeClass('d-none')
+		},
 	},
 	created() {
 		this.layout_template = (sessionStorage.getItem('table-template-' + this.id_project) ? sessionStorage.getItem('table-template-' + this.id_project) : '');
 		setTimeout(() => {
 			Projects.column(this.id_project, this.layout_template).then((res) => {
 				this.project = res.data;
+				this.column_options = res.data
 				this.getDataGrid();
 				sessionStorage.getItem('data-layout-mode') == 'dark' ? $('.table-responsive').css('filter', 'invert(0.9)') : ''
 			});

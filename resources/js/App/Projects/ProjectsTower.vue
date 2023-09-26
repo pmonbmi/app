@@ -1063,6 +1063,23 @@ export default {
 				beforeShowForm: function (e) {
 					$('#FrmGrid_grid-table').attr('style', 'height: 400px; overflow: auto;')
 					$('#tr_system_id').remove();
+					$('.FormData').addClass('d-none')
+					$('#tr_island').removeClass('d-none')
+					$('#tr_city_kab').removeClass('d-none')
+					$('#tr_so_id').removeClass('d-none')
+					$('#tr_project_id').removeClass('d-none')
+					$('#tr_site_id').removeClass('d-none')
+					$('#tr_site_name').removeClass('d-none')
+					$('#tr_site_id_opr').removeClass('d-none')
+					$('#tr_site_name_opr').removeClass('d-none')
+					$('#tr_tp').removeClass('d-none')
+					$('#tr_tenant').removeClass('d-none')
+					$('#tr_category').removeClass('d-none')
+					$('#tr_sow').removeClass('d-none')
+					$('#tr_scope').removeClass('d-none')
+					$('#tr_lat').removeClass('d-none')
+					$('#tr_long').removeClass('d-none')
+					$('#tr_alamat').removeClass('d-none')
 				},
 				afterSubmit: function (response, postdata) {
 					// close popup

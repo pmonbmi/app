@@ -1081,123 +1081,125 @@ class ProjectsController extends Controller
             }
         }
 
-        $data['consumed_subcon'] = @$data['consumed_subcon'] != '-' ? str_replace('.', '', @$data['consumed_subcon']) : 0;
-        $data['consumed_material'] = @$data['consumed_material'] != '-' ? str_replace('.', '', @$data['consumed_material']) : 0;
-        $data['consumed_delivery'] = @$data['consumed_delivery'] != '-' ? str_replace('.', '', @$data['consumed_delivery']) : 0;
-        $data['consumed_expenses'] = @$data['consumed_expenses'] != '-' ? str_replace('.', '', @$data['consumed_expenses']) : 0;
-        
-        $data['consumed_subcon'] = @$data['consumed_subcon'] ? str_replace('.', '', @$data['consumed_subcon']) : 0;
-        $data['consumed_material'] = @$data['consumed_material'] ? str_replace('.', '', @$data['consumed_material']) : 0;
-        $data['consumed_delivery'] = @$data['consumed_delivery'] ? str_replace('.', '', @$data['consumed_delivery']) : 0;
-        $data['consumed_expenses'] = @$data['consumed_expenses'] ? str_replace('.', '', @$data['consumed_expenses']) : 0;
-        $data['total_consumed_budget'] = (int) $data['consumed_subcon'] + (int) $data['consumed_material'] + (int) $data['consumed_delivery'] + (int) $data['consumed_expenses'];
-        
-        $data['consumed_delivery'] = number_format($data['consumed_delivery'], 0, ',', '.');
-        $data['consumed_subcon'] = number_format($data['consumed_subcon'], 0, ',', '.');
-        $data['consumed_material'] = number_format($data['consumed_material'], 0, ',', '.');
-        $data['consumed_expenses'] = number_format($data['consumed_expenses'], 0, ',', '.');
-        $data['total_consumed_budget'] = number_format($data['total_consumed_budget'], 0, ',', '.');
-        // remove . from $data['po_in_']
-        $data['po_in_'] = str_replace('.', '', @$data['po_in_']);
-        // calculate po_in_ with top_1 % and save to amount_top_1
-        $amount_top_1 = 0;
-        $amount_top_2 = 0;
-        $amount_top_3 = 0;
-        $amount_top_4 = 0;
-        $amount_top_5 = 0;
-        $amount_top_6 = 0;
-        if (@$data['po_in_'] && @strpos($data['top_1'], '%')) {
-            $data['amount_top_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_1']) / 100;
-            $amount_top_1 = $data['amount_top_1'];
-            $data['amount_top_1'] = number_format($data['amount_top_1'], 0, ',', '.');
+        if($id_project == 1){
+            $data['consumed_subcon'] = @$data['consumed_subcon'] != '-' ? str_replace('.', '', @$data['consumed_subcon']) : 0;
+            $data['consumed_material'] = @$data['consumed_material'] != '-' ? str_replace('.', '', @$data['consumed_material']) : 0;
+            $data['consumed_delivery'] = @$data['consumed_delivery'] != '-' ? str_replace('.', '', @$data['consumed_delivery']) : 0;
+            $data['consumed_expenses'] = @$data['consumed_expenses'] != '-' ? str_replace('.', '', @$data['consumed_expenses']) : 0;
+            
+            $data['consumed_subcon'] = @$data['consumed_subcon'] ? str_replace('.', '', @$data['consumed_subcon']) : 0;
+            $data['consumed_material'] = @$data['consumed_material'] ? str_replace('.', '', @$data['consumed_material']) : 0;
+            $data['consumed_delivery'] = @$data['consumed_delivery'] ? str_replace('.', '', @$data['consumed_delivery']) : 0;
+            $data['consumed_expenses'] = @$data['consumed_expenses'] ? str_replace('.', '', @$data['consumed_expenses']) : 0;
+            $data['total_consumed_budget'] = (int) $data['consumed_subcon'] + (int) $data['consumed_material'] + (int) $data['consumed_delivery'] + (int) $data['consumed_expenses'];
+            
+            $data['consumed_delivery'] = number_format($data['consumed_delivery'], 0, ',', '.');
+            $data['consumed_subcon'] = number_format($data['consumed_subcon'], 0, ',', '.');
+            $data['consumed_material'] = number_format($data['consumed_material'], 0, ',', '.');
+            $data['consumed_expenses'] = number_format($data['consumed_expenses'], 0, ',', '.');
+            $data['total_consumed_budget'] = number_format($data['total_consumed_budget'], 0, ',', '.');
+            // remove . from $data['po_in_']
+            $data['po_in_'] = str_replace('.', '', @$data['po_in_']);
+            // calculate po_in_ with top_1 % and save to amount_top_1
+            $amount_top_1 = 0;
+            $amount_top_2 = 0;
+            $amount_top_3 = 0;
+            $amount_top_4 = 0;
+            $amount_top_5 = 0;
+            $amount_top_6 = 0;
+            if (@$data['po_in_'] && @strpos($data['top_1'], '%')) {
+                $data['amount_top_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_1']) / 100;
+                $amount_top_1 = $data['amount_top_1'];
+                $data['amount_top_1'] = number_format($data['amount_top_1'], 0, ',', '.');
+            }
+            if (@$data['po_in_'] && @strpos($data['top_2'], '%')) {
+                $data['amount_top_2'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_2']) / 100;
+                $amount_top_2 = $data['amount_top_2'];
+                $data['amount_top_2'] = number_format($data['amount_top_2'], 0, ',', '.');
+            }
+            if (@$data['po_in_'] && @strpos($data['top_3'], '%')) {
+                $data['amount_top_3'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_3']) / 100;
+                $amount_top_3 = $data['amount_top_3'];
+                $data['amount_top_3'] = number_format($data['amount_top_3'], 0, ',', '.');
+            }
+            if (@$data['po_in_'] && @strpos($data['top_4'], '%')) {
+                $data['amount_top_4'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_4']) / 100;
+                $amount_top_4 = $data['amount_top_4'];
+                $data['amount_top_4'] = number_format($data['amount_top_4'], 0, ',', '.');
+            }
+            if (@$data['po_in_'] && @strpos($data['top_5'], '%')) {
+                $data['amount_top_5'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_5']) / 100;
+                $amount_top_5 = $data['amount_top_5'];
+                $data['amount_top_5'] = number_format($data['amount_top_5'], 0, ',', '.');
+            }
+            if (@$data['po_in_'] && @strpos($data['top_6'], '%')) {
+                $data['amount_top_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_6']) / 100;
+                $amount_top_6 = $data['amount_top_6'];
+                $data['amount_top_6'] = number_format($data['amount_top_6'], 0, ',', '.');
+            }
+            $data['invoice_amount__term_i_'] = $data['amount_top_1'];
+            $data['terms_i'] = $data['top_1'];
+    
+            $data['invoice_amount__term_ii_'] = $data['amount_top_2'];
+            $data['terms_ii'] = $data['top_2'];
+    
+            $data['invoice_amount__term_iii_'] = $data['amount_top_3'];
+            $data['terms_iii'] = $data['top_3'];
+    
+            $data['invoice_amount__term_iv_'] = $data['amount_top_4'];
+            $data['terms_iv'] = $data['top_4'];
+    
+            $data['invoice_amount__term_v_'] = $data['amount_top_5'];
+            $data['terms_v'] = $data['top_5'];
+    
+            $data['invoice_amount__term_vi_'] = $data['amount_top_6'];
+            $data['terms_vi'] = $data['top_6'];
+    
+            $data['progress'] = ((int) $data['top_1'] + (int) $data['top_2'] + (int) $data['top_3'] + (int) $data['top_4'] + (int) $data['top_5'] + (int) $data['top_6']). '%';
+            
+            $data['invoiced_total'] = $amount_top_1 + $amount_top_2 + $amount_top_3 + $amount_top_4 + $amount_top_5 + $amount_top_6;
+            
+            $data['outstanding'] = (int) $data['po_in_'] - (int) $data['invoiced_total'];
+            $data['outstanding'] = number_format($data['outstanding'], 0, ',', '.');
+            $data['invoiced_total'] = number_format($data['invoiced_total'], 0, ',', '.');
+            
+            $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
+    
+            if(@$data['plan_t1']){
+                $data['week_plan_t1'] = "W".Date('W', strtotime($data['plan_t1'])) . "-" . date('Y', strtotime($data['plan_t1']));
+                $data['month_plan_t1'] = date('M-y', strtotime($data['plan_t1']));
+            }
+    
+            if(@$data['plan_t2']){
+                $data['week_plan_t2'] = "W".Date('W', strtotime($data['plan_t2'])) . "-" . date('Y', strtotime($data['plan_t2']));
+                $data['month_plan_t2'] = date('M-y', strtotime($data['plan_t2']));
+            }
+    
+            if(@$data['plan_t3']){
+                $data['week_plan_t3'] = "W".Date('W', strtotime($data['plan_t3'])) . "-" . date('Y', strtotime($data['plan_t3']));
+                $data['month_plan_t3'] = date('M-y', strtotime($data['plan_t3']));
+            }
+    
+            if(@$data['plan_t4']){
+                $data['week_plan_t4'] = "W".Date('W', strtotime($data['plan_t4'])) . "-" . date('Y', strtotime($data['plan_t4']));
+                $data['month_plan_t4'] = date('M-y', strtotime($data['plan_t4']));
+            }
+    
+            if(@$data['plan_t5']){
+                $data['week_plan_t5'] = "W".Date('W', strtotime($data['plan_t5'])) . "-" . date('Y', strtotime($data['plan_t5']));
+                $data['month_plan_t5'] = date('M-y', strtotime($data['plan_t5']));
+            }
+    
+            if(@$data['plan_t6']){
+                $data['week_plan_t6'] = "W".Date('W', strtotime($data['plan_t6'])) . "-" . date('Y', strtotime($data['plan_t6']));
+                $data['month_plan_t6'] = date('M-y', strtotime($data['plan_t6']));
+            }
+            
+            $data['week_plan_revenue'] = "W".Date('W', strtotime($data['plan_revenue'])) . "-" . date('Y', strtotime($data['plan_revenue']));
+            $data['month_plan_revenue'] = date('M-y', strtotime($data['plan_revenue']));
+            
+    
         }
-        if (@$data['po_in_'] && @strpos($data['top_2'], '%')) {
-            $data['amount_top_2'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_2']) / 100;
-            $amount_top_2 = $data['amount_top_2'];
-            $data['amount_top_2'] = number_format($data['amount_top_2'], 0, ',', '.');
-        }
-        if (@$data['po_in_'] && @strpos($data['top_3'], '%')) {
-            $data['amount_top_3'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_3']) / 100;
-            $amount_top_3 = $data['amount_top_3'];
-            $data['amount_top_3'] = number_format($data['amount_top_3'], 0, ',', '.');
-        }
-        if (@$data['po_in_'] && @strpos($data['top_4'], '%')) {
-            $data['amount_top_4'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_4']) / 100;
-            $amount_top_4 = $data['amount_top_4'];
-            $data['amount_top_4'] = number_format($data['amount_top_4'], 0, ',', '.');
-        }
-        if (@$data['po_in_'] && @strpos($data['top_5'], '%')) {
-            $data['amount_top_5'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_5']) / 100;
-            $amount_top_5 = $data['amount_top_5'];
-            $data['amount_top_5'] = number_format($data['amount_top_5'], 0, ',', '.');
-        }
-        if (@$data['po_in_'] && @strpos($data['top_6'], '%')) {
-            $data['amount_top_6'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_6']) / 100;
-            $amount_top_6 = $data['amount_top_6'];
-            $data['amount_top_6'] = number_format($data['amount_top_6'], 0, ',', '.');
-        }
-        $data['invoice_amount__term_i_'] = $data['amount_top_1'];
-        $data['terms_i'] = $data['top_1'];
-
-        $data['invoice_amount__term_ii_'] = $data['amount_top_2'];
-        $data['terms_ii'] = $data['top_2'];
-
-        $data['invoice_amount__term_iii_'] = $data['amount_top_3'];
-        $data['terms_iii'] = $data['top_3'];
-
-        $data['invoice_amount__term_iv_'] = $data['amount_top_4'];
-        $data['terms_iv'] = $data['top_4'];
-
-        $data['invoice_amount__term_v_'] = $data['amount_top_5'];
-        $data['terms_v'] = $data['top_5'];
-
-        $data['invoice_amount__term_vi_'] = $data['amount_top_6'];
-        $data['terms_vi'] = $data['top_6'];
-
-        $data['progress'] = ((int) $data['top_1'] + (int) $data['top_2'] + (int) $data['top_3'] + (int) $data['top_4'] + (int) $data['top_5'] + (int) $data['top_6']). '%';
-        
-        $data['invoiced_total'] = $amount_top_1 + $amount_top_2 + $amount_top_3 + $amount_top_4 + $amount_top_5 + $amount_top_6;
-        
-        $data['outstanding'] = (int) $data['po_in_'] - (int) $data['invoiced_total'];
-        $data['outstanding'] = number_format($data['outstanding'], 0, ',', '.');
-        $data['invoiced_total'] = number_format($data['invoiced_total'], 0, ',', '.');
-        
-        $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
-
-        if(@$data['plan_t1']){
-            $data['week_plan_t1'] = "W".Date('W', strtotime($data['plan_t1'])) . "-" . date('Y', strtotime($data['plan_t1']));
-            $data['month_plan_t1'] = date('M-y', strtotime($data['plan_t1']));
-        }
-
-        if(@$data['plan_t2']){
-            $data['week_plan_t2'] = "W".Date('W', strtotime($data['plan_t2'])) . "-" . date('Y', strtotime($data['plan_t2']));
-            $data['month_plan_t2'] = date('M-y', strtotime($data['plan_t2']));
-        }
-
-        if(@$data['plan_t3']){
-            $data['week_plan_t3'] = "W".Date('W', strtotime($data['plan_t3'])) . "-" . date('Y', strtotime($data['plan_t3']));
-            $data['month_plan_t3'] = date('M-y', strtotime($data['plan_t3']));
-        }
-
-        if(@$data['plan_t4']){
-            $data['week_plan_t4'] = "W".Date('W', strtotime($data['plan_t4'])) . "-" . date('Y', strtotime($data['plan_t4']));
-            $data['month_plan_t4'] = date('M-y', strtotime($data['plan_t4']));
-        }
-
-        if(@$data['plan_t5']){
-            $data['week_plan_t5'] = "W".Date('W', strtotime($data['plan_t5'])) . "-" . date('Y', strtotime($data['plan_t5']));
-            $data['month_plan_t5'] = date('M-y', strtotime($data['plan_t5']));
-        }
-
-        if(@$data['plan_t6']){
-            $data['week_plan_t6'] = "W".Date('W', strtotime($data['plan_t6'])) . "-" . date('Y', strtotime($data['plan_t6']));
-            $data['month_plan_t6'] = date('M-y', strtotime($data['plan_t6']));
-        }
-        
-        $data['week_plan_revenue'] = "W".Date('W', strtotime($data['plan_revenue'])) . "-" . date('Y', strtotime($data['plan_revenue']));
-        $data['month_plan_revenue'] = date('M-y', strtotime($data['plan_revenue']));
-        
-
         
         $this->log_row($id_project, $system_id, $data, $project_data->data);
         $project_data->data = json_encode($data);
