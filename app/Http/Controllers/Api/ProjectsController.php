@@ -413,10 +413,12 @@ class ProjectsController extends Controller
                             $data['plan_' . $names] = 'Done';
                             $data['week_plan_' . $names] = 'Done';
                         } else
-                        if ($item_task['active']) {
+                        {
+                            
                             $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['task'])));
                             $data[$names] = null;
                             if (@$item_task['actual_date']) {
+                                // dd($item_task);  
                                 $data[$names] = $item_task['actual_date'];
                                 $data['week_' . $names] = 'W' . Date('W', strtotime($data[$names]));
                             }
@@ -1162,8 +1164,9 @@ class ProjectsController extends Controller
             $data['outstanding'] = (int) $data['po_in_'] - (int) $data['invoiced_total'];
             $data['outstanding'] = number_format($data['outstanding'], 0, ',', '.');
             $data['invoiced_total'] = number_format($data['invoiced_total'], 0, ',', '.');
-            
-            $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
+            if(@$data['po_in_']){
+                $data['po_in_'] = number_format($data['po_in_'], 0, ',', '.');
+            }
     
             if(@$data['plan_t1']){
                 $data['week_plan_t1'] = "W".Date('W', strtotime($data['plan_t1'])) . "-" . date('Y', strtotime($data['plan_t1']));
