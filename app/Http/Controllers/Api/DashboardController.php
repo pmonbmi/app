@@ -541,6 +541,13 @@ class DashboardController extends Controller
                         'system_id' => $item->system_id,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
+                    if (!$last_milestone) {
+                        $last_milestone = ProjectsTask::where([
+                            'system_id' => $item->system_id,
+                            // actual_date is not null
+                            'actual_date' => '!=', null
+                        ])->orderBy('id', 'DESC')->first();
+                    }
                     if ($last_milestone) {
                         $gap_analysis[] = $last_milestone->milestone;
                     }
