@@ -524,16 +524,6 @@ class DashboardController extends Controller
             if (@$item->data->po_in_) {
                 $po_tower++;
             }
-            // print_r($item->data->ntp_spmk_assignment. "\n");
-
-            // dd(strtotime($date->start) >= strtotime($item->data->ntp_spmk_assignment));
-            // if($item->data->gap_analysis_sitac_cme != '1. NY BAN'){
-            //     $item->data->gap_analysis_sitac_cme = ProjectsTask::where([
-            //         'system_id' => $item->system_id
-            //     ])->first();
-            //     // dd($item->data->gap_analysis_sitac_cme);
-            // }
-            // year_date check $item->data->ntp_spmk_assignment
             if ($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))) {
                 if ($selected_tp == $item->data->tp) {
                     // if date->start between date->end on item->data->ntp_spmk_assignment
@@ -578,6 +568,14 @@ class DashboardController extends Controller
                         'system_id' => $item->system_id,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
+                    if (!$last_milestone) {
+                        $last_milestone = ProjectsTask::where([
+                            'system_id' => $item->system_id,
+                        ])
+                        // if not null 
+                        ->whereNotNull('actual_date')
+                        ->orderBy('id', 'DESC')->first();
+                    }
                     if ($last_milestone) {
                         $gap_analysis[] = $last_milestone->milestone;
                     }
@@ -606,8 +604,6 @@ class DashboardController extends Controller
                 }
             }
         }
-        // dd($gap_analysis);
-        // die;
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
         $project_fiber = ProjectsData::where(['id_project' => '2'])->get();

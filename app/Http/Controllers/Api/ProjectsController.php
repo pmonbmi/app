@@ -404,30 +404,34 @@ class ProjectsController extends Controller
                     }
                     // sitac
                     $data = (array) $data;
+                    $gap_analysis_sitac_cme = '';
+                    // sort by updated_at desc
+
                     foreach ($task as $item_task) {
                         if ($item_task['is_import']) {
-                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['task'])));
-                            $data[$names] = null;
+                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
                             $data[$names] = 'Done';
-                            $data['week_' . $names] = 'Done';
+                            $data['week_actual_' . $names] = 'Done';
                             $data['plan_' . $names] = 'Done';
                             $data['week_plan_' . $names] = 'Done';
+                            $gap_analysis_sitac_cme = $item_task['task'];
                         } else
-                        {
-                            
-                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['task'])));
-                            $data[$names] = null;
+                        {   
+                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
+                            // $data[$names] = null;
                             if (@$item_task['actual_date']) {
-                                // dd($item_task);  
                                 $data[$names] = $item_task['actual_date'];
-                                $data['week_' . $names] = 'W' . Date('W', strtotime($data[$names]));
+                                $data['week_actual_' . $names] = 'W' . Date('W', strtotime($data[$names]));
+                                $gap_analysis_sitac_cme = $item_task['task'];
                             }
                             if (@$item_task['plan_date']) {
                                 $data['plan_' . $names] = $item_task['plan_date'];
                                 $data['week_plan_' . $names] = 'W' . Date('W', strtotime($data['plan_' . $names]));
+                                $gap_analysis_sitac_cme = $item_task['task'];
                             }
                         }
                     }
+                    $data['gap_analysis_sitac_cme'] = $gap_analysis_sitac_cme;
                     $data = (object) $data;
                 }
             }
@@ -901,6 +905,7 @@ class ProjectsController extends Controller
                 $project_task->id_project = $_id_project;
                 $project_task->system_id = $system_id;
                 $project_task->task = $item->todo;
+                $project_task->name = $item->name;
                 $project_task->milestone = $item->milestone;
                 $project_task->active = $status;
                 $project_task->category = $item->category;
