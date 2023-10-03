@@ -19,7 +19,7 @@
                                             </div>
                                             <div class="col-md">
                                                 <div>
-                                                    <h4 class="fw-bold">{{ data.system_id }}</h4>
+                                                    <h4 class="fw-bold">{{ data.system_id }} / {{ data.data.site_name }}</h4>
                                                     <div class="hstack gap-3 flex-wrap">
                                                         <div>Created Date : <span class="fw-medium">{{
                                                             data.created_at.replace('T', ' ').replace('.000000Z', '')
@@ -97,9 +97,8 @@
                                                     <div class="card-body">
                                                         <div class="d-flex">
                                                             <div class="flex-grow-1">
-                                                                <h6 class="mb-0"><b class="text-primary">{{ data.progress
-                                                                }}%</b> Project
-                                                                    in progress...</h6>
+                                                                <h6 class="mb-0"><b class="text-primary">{{ progress
+                                                                }}%</b> Project in progress...</h6>
                                                             </div>
                                                             <div class="flex-shrink-0">
                                                                 <h6 class="mb-0">{{
@@ -111,7 +110,7 @@
                                                     <div
                                                         class="progress bg-soft-primary rounded-0 custom-progress animated-progress">
                                                         <div class="progress-bar bg-primary" role="progressbar" :style="{
-                                                                    width: data.progress + '%'
+                                                                    width: progress + '%'
                                                                 }" aria-valuenow="60" aria-valuemin="0"
                                                             aria-valuemax="100"></div>
                                                     </div>
@@ -216,18 +215,23 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr v-for="(item, index1) in data.task" :key="index1"
+                                                        <tr v-for="(item, index) in data.task" :key="index"
                                                             v-if="item.category == 'sitac' && item.active == 1">
-                                                            <td>{{ index1 + 1 }}.</td>
+                                                            <td>{{ index + 1 }}.</td>
                                                             <td>{{ item.milestone }}</td>
                                                             <td>{{ item.task }}</td>
                                                             <td>
                                                                 <input type="date" class="form-control"
                                                                     :value="item.plan_date"
-                                                                    @change="updatePlan($event.target.value, item.id)">
+                                                                    @change="updatePlan($event.target.value, item.id)" 
+                                                                    :disabled="(item.is_import ? true : false)"
+                                                                    >
                                                             </td>
-                                                            <td>{{ (item.actual_date ? item.actual_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.actual_date ? item.actual_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 {{
                                                                     // days count from plan_date - actual_date
                                                                     (item.plan_date && item.actual_date ?
@@ -236,6 +240,9 @@
                                                                         '-'
                                                                     )
                                                                 }}
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
                                                             </td>
                                                             <td>
                                                                 <div class="d-flex align-items-center"
@@ -258,8 +265,11 @@
                                                                     <i>(No Attachment Found)</i>
                                                                 </div>
                                                             </td>
-                                                            <td>{{ (item.upload_date ? item.upload_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.upload_date ? item.upload_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 <span class="text-dark" v-if="item.status == 'WAITING'"><i
                                                                         class="bx bx-info-circle"></i> Waiting</span>
                                                                 <span class="text-warning"
@@ -271,6 +281,9 @@
                                                                 <span class="text-danger"
                                                                     v-if="item.status == 'DECLINED'"><i
                                                                         class="bx bx-x-circle"></i> Declined</span>
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success"><i class="bx bx-check-circle"></i> Completed</span>
                                                             </td>
                                                             <td>
                                                                 <!-- waiting for uploading attachment -->
@@ -344,10 +357,15 @@
                                                             <td>
                                                                 <input type="date" class="form-control"
                                                                     :value="item.plan_date"
-                                                                    @change="updatePlan($event.target.value, item.id)">
+                                                                    @change="updatePlan($event.target.value, item.id)" 
+                                                                    :disabled="(item.is_import ? true : false)"
+                                                                    >
                                                             </td>
-                                                            <td>{{ (item.actual_date ? item.actual_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.actual_date ? item.actual_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 {{
                                                                     // days count from plan_date - actual_date
                                                                     (item.plan_date && item.actual_date ?
@@ -356,6 +374,9 @@
                                                                         '-'
                                                                     )
                                                                 }}
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
                                                             </td>
                                                             <td>
                                                                 <div class="d-flex align-items-center"
@@ -378,8 +399,11 @@
                                                                     <i>(No Attachment Found)</i>
                                                                 </div>
                                                             </td>
-                                                            <td>{{ (item.upload_date ? item.upload_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.upload_date ? item.upload_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 <span class="text-dark" v-if="item.status == 'WAITING'"><i
                                                                         class="bx bx-info-circle"></i> Waiting</span>
                                                                 <span class="text-warning"
@@ -391,6 +415,9 @@
                                                                 <span class="text-danger"
                                                                     v-if="item.status == 'DECLINED'"><i
                                                                         class="bx bx-x-circle"></i> Declined</span>
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success"><i class="bx bx-check-circle"></i> Completed</span>
                                                             </td>
                                                             <td>
                                                                 <!-- waiting for uploading attachment -->
@@ -464,10 +491,15 @@
                                                             <td>
                                                                 <input type="date" class="form-control"
                                                                     :value="item.plan_date"
-                                                                    @change="updatePlan($event.target.value, item.id)">
+                                                                    @change="updatePlan($event.target.value, item.id)" 
+                                                                    :disabled="(item.is_import ? true : false)"
+                                                                    >
                                                             </td>
-                                                            <td>{{ (item.actual_date ? item.actual_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.actual_date ? item.actual_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 {{
                                                                     // days count from plan_date - actual_date
                                                                     (item.plan_date && item.actual_date ?
@@ -476,6 +508,9 @@
                                                                         '-'
                                                                     )
                                                                 }}
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
                                                             </td>
                                                             <td>
                                                                 <div class="d-flex align-items-center"
@@ -498,8 +533,11 @@
                                                                     <i>(No Attachment Found)</i>
                                                                 </div>
                                                             </td>
-                                                            <td>{{ (item.upload_date ? item.upload_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.upload_date ? item.upload_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 <span class="text-dark" v-if="item.status == 'WAITING'"><i
                                                                         class="bx bx-info-circle"></i> Waiting</span>
                                                                 <span class="text-warning"
@@ -511,6 +549,9 @@
                                                                 <span class="text-danger"
                                                                     v-if="item.status == 'DECLINED'"><i
                                                                         class="bx bx-x-circle"></i> Declined</span>
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success"><i class="bx bx-check-circle"></i> Completed</span>
                                                             </td>
                                                             <td>
                                                                 <!-- waiting for uploading attachment -->
@@ -581,16 +622,21 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr v-for="(item, index) in data.task" :key="index">
-                                                            <td>{{ index + 1 }}.</td>
+                                                            <td>{{ index1 + 1 }}.</td>
                                                             <td>{{ item.milestone }}</td>
                                                             <td>{{ item.task }}</td>
                                                             <td>
                                                                 <input type="date" class="form-control"
                                                                     :value="item.plan_date"
-                                                                    @change="updatePlan($event.target.value, item.id)">
+                                                                    @change="updatePlan($event.target.value, item.id)" 
+                                                                    :disabled="(item.is_import ? true : false)"
+                                                                    >
                                                             </td>
-                                                            <td>{{ (item.actual_date ? item.actual_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.actual_date ? item.actual_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 {{
                                                                     // days count from plan_date - actual_date
                                                                     (item.plan_date && item.actual_date ?
@@ -599,6 +645,9 @@
                                                                         '-'
                                                                     )
                                                                 }}
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
                                                             </td>
                                                             <td>
                                                                 <div class="d-flex align-items-center"
@@ -621,8 +670,11 @@
                                                                     <i>(No Attachment Found)</i>
                                                                 </div>
                                                             </td>
-                                                            <td>{{ (item.upload_date ? item.upload_date : '-') }}</td>
-                                                            <td>
+                                                            <td v-if="!item.is_import">{{ (item.upload_date ? item.upload_date : '-') }}</td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success">Done</span>
+                                                            </td>
+                                                            <td v-if="!item.is_import">
                                                                 <span class="text-dark" v-if="item.status == 'WAITING'"><i
                                                                         class="bx bx-info-circle"></i> Waiting</span>
                                                                 <span class="text-warning"
@@ -634,6 +686,9 @@
                                                                 <span class="text-danger"
                                                                     v-if="item.status == 'DECLINED'"><i
                                                                         class="bx bx-x-circle"></i> Declined</span>
+                                                            </td>
+                                                            <td v-if="item.is_import">
+                                                                <span class="text-success"><i class="bx bx-check-circle"></i> Completed</span>
                                                             </td>
                                                             <td>
                                                                 <!-- waiting for uploading attachment -->
@@ -1205,6 +1260,7 @@ export default {
             selected_task: '',
             is_sitac: 0,
             is_cme: 0,
+            progress: 20,
             is_colo: 0,
             is_turnkey: 0,
             activities: [],
@@ -1309,11 +1365,16 @@ export default {
                 } else if (this.data.data.project_type == 'Turnkey') {
                     this.is_turnkey = 1;
                 }
+                var total_task = 0
                 this.data.task.forEach(item => {
-                    if (item.status != 'COMPLETED') {
-                        this.task_left++;
+                    if (item.active) {
+                        total_task++;
+                        if(!item.is_import && item.status != 'COMPLETED'){
+                            this.task_left++;
+                        }
                     }
                 });
+                this.progress = Math.round(100 - (100 * this.task_left) / total_task)
                 var dataa = this.data.task
                 this.is_colo = dataa.reverse()[0].active
                 // reverse back

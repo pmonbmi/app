@@ -137,8 +137,6 @@
                                             <th width="100">Project Created</th>
                                             <th width="100">SID</th>
                                             <th width="100">Project / Site Name</th>
-                                            <th width="100">Region</th>
-                                            <th width="100">Residence</th>
                                             <th width="800">Progress</th>
                                             <th width="100">Current Progress</th>
                                             <th width="200">Status</th>
@@ -158,13 +156,11 @@
                                                 </div>
                                             </th>
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
+                                            <td>{{ (item.data.ntp_spmk_assignment ? item.data.ntp_spmk_assignment : item.data.spk_ntp) }}</td>
                                             <td><a href="javascript:void(0)"
                                                     @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{
                                                         item.system_id }}</a></td>
-                                            <td>{{ item.data.site_name_final ? item.data.site_name_final : (item.data.project ? item.data.project : '-')
-                                            }}</td>
-                                            <td>{{ (item.data.region ? item.data.region : '-') }}</td>
-                                            <td>{{ item.data.residence ? item.data.residence : (item.data.district ? item.data.district : '-') }}</td>
+                                            <td>{{ item.data.site_name }}</td>
                                             <td>
                                                 <div class="row">
                                                     <div class="col-8">

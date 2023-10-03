@@ -529,11 +529,13 @@ class DashboardController extends Controller
                     // if date->start between date->end on item->data->ntp_spmk_assignment
                     $last_milestone = ProjectsTask::where([
                         'system_id' => $item->system_id,
+                        'active' => 1,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
                     if (!$last_milestone) {
                         $last_milestone = ProjectsTask::where([
                             'system_id' => $item->system_id,
+                            'active' => 1
                         ])
                         // if not null 
                         ->whereNotNull('actual_date')
@@ -566,11 +568,13 @@ class DashboardController extends Controller
                 } else if ($selected_tp == '') {
                     $last_milestone = ProjectsTask::where([
                         'system_id' => $item->system_id,
+                        'active' => 1,
                         'is_import' => 1
                     ])->orderBy('id', 'DESC')->first();
                     if (!$last_milestone) {
                         $last_milestone = ProjectsTask::where([
                             'system_id' => $item->system_id,
+                            'active' => 1
                         ])
                         // if not null 
                         ->whereNotNull('actual_date')

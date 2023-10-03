@@ -238,28 +238,20 @@ class ProjectsController extends Controller
                         ];
                         // break;
                     }
-                    $key = array_search("Survey Done", array_column($task, 'task'));
-                    $data->survey_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("MOS Done", array_column($task, 'task'));
-                    $data->mos_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Digging Pole Done", array_column($task, 'task'));
-                    $data->digging_pole_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Civil Work Done", array_column($task, 'task'));
-                    $data->civil_work_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Cable Work Done", array_column($task, 'task'));
-                    $data->cable_work_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("RFS Partial Done", array_column($task, 'task'));
-                    $data->rfs_partial_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("RFS Done", array_column($task, 'task'));
-                    $data->rfs_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("ATP OPR Done", array_column($task, 'task'));
-                    $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Email Invitation ATP", array_column($task, 'task'));
-                    $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("Pra ATP Done", array_column($task, 'task'));
-                    $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
-                    $key = array_search("ATP Done", array_column($task, 'task'));
-                    $data->atp_opr_done = @$task[$key]['actual_date'] ? $task[$key]['actual_date'] : '';
+                    foreach ($task as $item_task) {
+                        if($item_task['active']){
+                            if ($item_task['is_import']) {
+                                $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
+                                $data->$names = '<span class="text-success">Done</span>';
+                            } else {
+                                $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
+                                // $data[$names] = null;
+                                if (@$item_task['actual_date']) {
+                                    $data->$names = '<span class="text-success">'.$item_task['actual_date'].'</span>';
+                                }
+                            }
+                        }
+                    }
                 }
             }
             if ($id == 1) {
@@ -408,26 +400,27 @@ class ProjectsController extends Controller
                     // sort by updated_at desc
 
                     foreach ($task as $item_task) {
-                        if ($item_task['is_import']) {
-                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
-                            $data[$names] = 'Done';
-                            $data['week_actual_' . $names] = 'Done';
-                            $data['plan_' . $names] = 'Done';
-                            $data['week_plan_' . $names] = 'Done';
-                            $gap_analysis_sitac_cme = $item_task['task'];
-                        } else
-                        {   
-                            $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
-                            // $data[$names] = null;
-                            if (@$item_task['actual_date']) {
-                                $data[$names] = $item_task['actual_date'];
-                                $data['week_actual_' . $names] = 'W' . Date('W', strtotime($data[$names]));
+                        if($item_task['active']){
+                            if ($item_task['is_import']) {
+                                $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
+                                $data[$names] = '<span class="text-success">Done</span>';
+                                $data['week_actual_' . $names] =  '<span class="text-success">Done</span>';
+                                $data['plan_' . $names] =  '<span class="text-success">Done</span>';
+                                $data['week_plan_' . $names] =  '<span class="text-success">Done</span>';
                                 $gap_analysis_sitac_cme = $item_task['task'];
-                            }
-                            if (@$item_task['plan_date']) {
-                                $data['plan_' . $names] = $item_task['plan_date'];
-                                $data['week_plan_' . $names] = 'W' . Date('W', strtotime($data['plan_' . $names]));
-                                $gap_analysis_sitac_cme = $item_task['task'];
+                            } else {
+                                $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
+                                // $data[$names] = null;
+                                if (@$item_task['actual_date']) {
+                                    $data[$names] = '<span class="text-success">'.$item_task['actual_date'].'</span>';
+                                    $data['week_actual_' . $names] = '<span class="text-success">W' . Date('W', strtotime($item_task['actual_date'])) . '</span>';
+                                    $gap_analysis_sitac_cme = $item_task['task'];
+                                }
+                                if (@$item_task['plan_date']) {
+                                    $data['plan_' . $names] = '<span class="text-success">'.$item_task['plan_date'].'</span>';
+                                    $data['week_plan_' . $names] = '<span class="text-success">W' . Date('W', strtotime($data['plan_' . $names])) . '</span>';
+                                    $gap_analysis_sitac_cme = $item_task['task'];
+                                }
                             }
                         }
                     }
@@ -609,6 +602,8 @@ class ProjectsController extends Controller
     public function import_data(Request $request)
     {
         ini_set('display_errors', 1);
+        // max execute time
+        ini_set('max_execution_time', 0);
         $_id_project = $request->id_project;
         $file = $request->file('file');
         $contents = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -1202,7 +1197,6 @@ class ProjectsController extends Controller
                 $data['week_plan_t6'] = "W".Date('W', strtotime($data['plan_t6'])) . "-" . date('Y', strtotime($data['plan_t6']));
                 $data['month_plan_t6'] = date('M-y', strtotime($data['plan_t6']));
             }
-            
             $data['week_plan_revenue'] = "W".Date('W', strtotime($data['plan_revenue'])) . "-" . date('Y', strtotime($data['plan_revenue']));
             $data['month_plan_revenue'] = date('M-y', strtotime($data['plan_revenue']));
             
@@ -1440,6 +1434,25 @@ class ProjectsController extends Controller
                 'system_id' => $item->system_id,
                 'status' => 'INPROGRESS'
             ])->first();
+
+            $_task = ProjectsTask::where([
+                'system_id' => $item->system_id,
+                'active' => 1
+            ])->get();
+            $_partial = 0;
+            $_all = 0;
+            foreach($_task as $item2){
+                if ($item2->active) {
+                    $_all++;
+                    if(!$item2->is_import && $item->status != 'COMPLETED'){
+                        $_partial++;
+                    }
+                }
+            }
+            $_partial = @$_partial ? $_partial : 1;
+            $_all = @$_all ? $_all : 1;
+            // $item->progress = $_partial;
+            $item->progress = round(100 - ((100 * $_partial) / $_all));
             // decline
         }
         $total_data = ProjectsData::where(function ($query) {
