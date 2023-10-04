@@ -21,6 +21,9 @@ class DashboardController extends Controller
     // get form data where form_id
     public function index($id_user, $role)
     {
+        // error reporting
+        // ini_set('display_errors', 1);
+        // memmory limit
         // summary all projects
         $_summary_projects = ProjectsData::where('id_project', '!=', '3')->get();
         $summary_projects = [];
@@ -101,6 +104,24 @@ class DashboardController extends Controller
                             }
                         }
                     }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_colo = json_decode($item->subcon_colo);
+                    if ($item->subcon_colo != null) {
+                        foreach ($item->subcon_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'colocation';
+                                $summary_projects[] = $item;
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->where('category', 'colocation')
+                                    ->get()->toArray());
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
                 } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
@@ -124,6 +145,23 @@ class DashboardController extends Controller
                         foreach ($item->owner_sitac as $key => $value) {
                             if ($value == $id_user) {
                                 $item->category = 'sitac';
+                                $summary_projects[] = $item;
+                                $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
+                                    ->where('status', '!=', 'COMPLETED')
+                                    ->get()->toArray());
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_colo = json_decode($item->owner_colo);
+                    if ($item->owner_colo != null) {
+                        foreach ($item->owner_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'coloation';
                                 $summary_projects[] = $item;
                                 $all_todo = array_merge($all_todo, ProjectsTask::where('system_id', $item->system_id)
                                     ->where('status', '!=', 'COMPLETED')
@@ -247,6 +285,27 @@ class DashboardController extends Controller
                             }
                         }
                     }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_colo = json_decode($item->subcon_colo);
+                    if ($item->subcon_colo != null) {
+                        foreach ($item->subcon_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'colocation';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'colocation'
+                                ])->first();
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
                 } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
@@ -279,6 +338,27 @@ class DashboardController extends Controller
                                     'system_id' => $item->system_id,
                                     'status' => 'INPROGRESS',
                                     'category' => 'sitac'
+                                ])->first();
+                                if ($item->milestone != null) {
+                                    $item->milestone = $item->milestone->milestone;
+                                }
+                                $projects[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_colo = json_decode($item->owner_colo);
+                    if ($item->owner_colo != null) {
+                        foreach ($item->owner_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'colocation';
+                                $item->milestone = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'status' => 'INPROGRESS',
+                                    'category' => 'colocation'
                                 ])->first();
                                 if ($item->milestone != null) {
                                     $item->milestone = $item->milestone->milestone;
@@ -354,6 +434,18 @@ class DashboardController extends Controller
                             }
                         }
                     }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_colo = json_decode($item->subcon_colo);
+                    if ($item->subcon_colo != null) {
+                        foreach ($item->subcon_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
                 } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
@@ -370,6 +462,18 @@ class DashboardController extends Controller
                     $item->owner_sitac = json_decode($item->owner_sitac);
                     if ($item->owner_sitac != null) {
                         foreach ($item->owner_sitac as $key => $value) {
+                            if ($value == $id_user) {
+                                $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_colo = json_decode($item->owner_colo);
+                    if ($item->owner_colo != null) {
+                        foreach ($item->owner_colo as $key => $value) {
                             if ($value == $id_user) {
                                 $all_notifications = array_merge($all_notifications, ProjectsTaskNotifications::where('system_id', $item->system_id)->get()->toArray());
                                 $found = true;

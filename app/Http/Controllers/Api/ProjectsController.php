@@ -418,7 +418,7 @@ class ProjectsController extends Controller
                                 }
                                 if (@$item_task['plan_date']) {
                                     $data['plan_' . $names] = '<span class="text-success">'.$item_task['plan_date'].'</span>';
-                                    $data['week_plan_' . $names] = '<span class="text-success">W' . Date('W', strtotime($data['plan_' . $names])) . '</span>';
+                                    $data['week_plan_' . $names] = '<span class="text-success">W' . Date('W', strtotime($item_task['plan_date'])) . '</span>';
                                     $gap_analysis_sitac_cme = $item_task['task'];
                                 }
                             }
@@ -1320,6 +1320,23 @@ class ProjectsController extends Controller
                             }
                         }
                     }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->subcon_colo = json_decode($item->subcon_colo);
+                    if ($item->subcon_colo != null) {
+                        foreach ($item->subcon_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'colocation';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'colocation'
+                                ])->get();
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
                 } else if ($role == 'owner') {
                     $item->owner_cme = json_decode($item->owner_cme);
                     if ($item->owner_cme != null) {
@@ -1354,6 +1371,23 @@ class ProjectsController extends Controller
                                 $item->todo = ProjectsTask::where([
                                     'system_id' => $item->system_id,
                                     'category' => 'sitac'
+                                ])->get();
+                                $data[] = $item;
+                                $found = true;
+                            }
+                        }
+                    }
+                    if ($found == true) {
+                        continue;
+                    }
+                    $item->owner_colo = json_decode($item->owner_colo);
+                    if ($item->owner_colo != null) {
+                        foreach ($item->owner_colo as $key => $value) {
+                            if ($value == $id_user) {
+                                $item->category = 'colocation';
+                                $item->todo = ProjectsTask::where([
+                                    'system_id' => $item->system_id,
+                                    'category' => 'colocation'
                                 ])->get();
                                 $data[] = $item;
                                 $found = true;
@@ -1451,7 +1485,7 @@ class ProjectsController extends Controller
                     }
                 }
             }
-            $_partial = @$_partial ? $_partial : 1;
+            $_partial = @$_partial ? $_partial : 0;
             $_all = @$_all ? $_all : 1;
             // $item->progress = $_partial;
             $item->progress = round(((100 * $_partial) / $_all));

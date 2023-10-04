@@ -48,7 +48,7 @@ class TaskController extends Controller
                     }
                 }
             }
-            $_partial = @$_partial ? $_partial : 1;
+            $_partial = @$_partial ? $_partial : 0;
             $_all = @$_all ? $_all : 1;
             // $item->progress = $_partial;
             $item->progress = round(((100 * $_partial) / $_all));
