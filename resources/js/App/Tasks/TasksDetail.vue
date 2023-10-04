@@ -622,7 +622,7 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr v-for="(item, index) in data.task" :key="index">
-                                                            <td>{{ index1 + 1 }}.</td>
+                                                            <td>{{ index + 1 }}.</td>
                                                             <td>{{ item.milestone }}</td>
                                                             <td>{{ item.task }}</td>
                                                             <td>

@@ -1444,7 +1444,9 @@ class ProjectsController extends Controller
             foreach($_task as $item2){
                 if ($item2->active) {
                     $_all++;
-                    if(!$item2->is_import && $item->status != 'COMPLETED'){
+                    if($item2['is_import'] == 1){
+                        $_partial++;
+                    } else if($item2['is_import'] == 0 && $item2['status']=='COMPLETED'){
                         $_partial++;
                     }
                 }
@@ -1452,7 +1454,7 @@ class ProjectsController extends Controller
             $_partial = @$_partial ? $_partial : 1;
             $_all = @$_all ? $_all : 1;
             // $item->progress = $_partial;
-            $item->progress = round(100 - ((100 * $_partial) / $_all));
+            $item->progress = round(((100 * $_partial) / $_all));
             // decline
         }
         $total_data = ProjectsData::where(function ($query) {

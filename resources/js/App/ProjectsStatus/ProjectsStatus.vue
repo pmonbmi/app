@@ -156,7 +156,6 @@
                                                 </div>
                                             </th>
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
-                                            <td>{{ (item.data.ntp_spmk_assignment ? item.data.ntp_spmk_assignment : item.data.spk_ntp) }}</td>
                                             <td><a href="javascript:void(0)"
                                                     @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{
                                                         item.system_id }}</a></td>

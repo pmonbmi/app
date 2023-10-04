@@ -32,6 +32,26 @@ class TaskController extends Controller
                 'system_id' => $item->system_id,
                 'status' => 'INPROGRESS'
             ])->first();
+            $_task = ProjectsTask::where([
+                'system_id' => $item->system_id,
+                'active' => 1
+            ])->get();
+            $_partial = 0;
+            $_all = 0;
+            foreach($_task as $item2){
+                if ($item2->active) {
+                    $_all++;
+                    if($item2['is_import'] == 1){
+                        $_partial++;
+                    } else if($item2['is_import'] == 0 && $item2['status']=='COMPLETED'){
+                        $_partial++;
+                    }
+                }
+            }
+            $_partial = @$_partial ? $_partial : 1;
+            $_all = @$_all ? $_all : 1;
+            // $item->progress = $_partial;
+            $item->progress = round(((100 * $_partial) / $_all));
             // decline
         }
         $total_data = ProjectsData::where( 'id_project', $request->id );
