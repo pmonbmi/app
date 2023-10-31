@@ -28,12 +28,14 @@ class ProjectsController extends Controller
         // delete projects_data id 1
         // $data = DB::raw("DELETE FROM projects_data WHERE id_project = 1");
         // DB::statement($data);   
-        // // $data = DB::raw("TRUNCATE TABLE projects_task_names");
-        // // DB::statement($data);   
-        // // $data = DB::raw("TRUNCATE TABLE projects_data");
-        // // DB::statement($data);
-        // $data = DB::raw("DELETE FROM projects_tasks WHERE id_project = 1");
-        // DB::statement($data);
+        // $data = DB::raw("TRUNCATE TABLE projects_task_names");
+        // DB::statement($data);   
+        $data = DB::raw("TRUNCATE TABLE projects_data");
+        DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE projects_tasks");
+        DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE subcon_users");
+        DB::statement($data);
         // // sleep(2);
         // return true;
         // $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
