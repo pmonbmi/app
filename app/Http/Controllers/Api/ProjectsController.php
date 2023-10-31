@@ -30,10 +30,10 @@ class ProjectsController extends Controller
         // DB::statement($data);   
         // $data = DB::raw("TRUNCATE TABLE projects_task_names");
         // DB::statement($data);   
-        // $data = DB::raw("TRUNCATE TABLE projects_data");
-        // DB::statement($data);
-        // $data = DB::raw("TRUNCATE TABLE projects_tasks");
-        // DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE projects_data");
+        DB::statement($data);
+        $data = DB::raw("TRUNCATE TABLE projects_tasks");
+        DB::statement($data);
         // $data = DB::raw("TRUNCATE TABLE subcon_users");
         // DB::statement($data);
         // // sleep(2);
@@ -712,7 +712,9 @@ class ProjectsController extends Controller
                 }
                 $data['ntp_spmk_assignment'] = $date;
                 foreach ($project_task_name as $item2) {
-                    $check_milestone_csv = @$data[$item2->name] ? $data[$item2->name] : '';
+                    // actual . $item2->name
+
+                    $check_milestone_csv = @$data['actual_'.$item2->name] ? $data['actual_'.$item2->name] : '';
                     // dd($check_milestone_csv);
                     if ($check_milestone_csv != '') {
                         ProjectsTask::where([
