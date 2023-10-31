@@ -30,10 +30,10 @@ class ProjectsController extends Controller
         // DB::statement($data);   
         // $data = DB::raw("TRUNCATE TABLE projects_task_names");
         // DB::statement($data);   
-        $data = DB::raw("TRUNCATE TABLE projects_data");
-        DB::statement($data);
-        $data = DB::raw("TRUNCATE TABLE projects_tasks");
-        DB::statement($data);
+        // $data = DB::raw("TRUNCATE TABLE projects_data");
+        // DB::statement($data);
+        // $data = DB::raw("TRUNCATE TABLE projects_tasks");
+        // DB::statement($data);
         // $data = DB::raw("TRUNCATE TABLE subcon_users");
         // DB::statement($data);
         // // sleep(2);
@@ -1458,7 +1458,7 @@ class ProjectsController extends Controller
             ->orWhere('id_project', '=', 1);
         });
         if ($search) {
-            $data->where('system_id', 'like', '%' . $search . '%');
+            $data->where('site_name', 'like', '%' . $search . '%');
         }
         // $data->orwhere('id_project', 1);
         $data->limit($limit);
