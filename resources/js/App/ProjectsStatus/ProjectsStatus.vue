@@ -91,7 +91,7 @@
                                 <div class="col-xxl-2 col-sm-2">
                                     <div class="search-box">
                                         <input type="text" class="form-control search form-control-sm"
-                                            placeholder="Search for project (SID)"
+                                            placeholder="Search for project (Site Name)"
                                             @keyup.enter="search($event)" />
                                         <i class="ri-search-line search-icon"></i>
                                     </div>

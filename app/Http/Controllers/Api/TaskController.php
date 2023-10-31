@@ -20,7 +20,7 @@ class TaskController extends Controller
         $search = $request->search;
         $data = ProjectsData::where( 'id_project', $request->id );
         if ($search) {
-            $data->where('system_id', 'like', '%' . $search . '%');
+            $data->where('site_name', 'like', '%' . $search . '%');
         }
         $data->limit($limit);
         $data->offset($offset);
