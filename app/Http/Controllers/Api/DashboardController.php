@@ -601,7 +601,13 @@ class DashboardController extends Controller
         // } else {
         //     session()->put('project_tower', $project_tower, 1);
         // }
-        $project_tower = ProjectsData::where(['id_project' => '1'])->get();
+        // cache this data
+        if (session()->has('project_tower')) {
+            $project_tower = session()->get('project_tower');
+        } else {
+            $project_tower = ProjectsData::where(['id_project' => '1'])->get();
+            session()->put('project_tower', $project_tower, 10);
+        }
 
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
@@ -712,9 +718,16 @@ class DashboardController extends Controller
                 }
             }
         }
+        // error reporting
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
-        $project_fiber = ProjectsData::where(['id_project' => '2'])->get();
+        if (session()->has('project_fiber')) {
+            $project_fiber = session()->get('project_fiber');
+        } else {
+            $project_fiber = ProjectsData::where(['id_project' => '2'])->get();
+            session()->put('project_fiber', $project_fiber, 10);
+        }
+
         $all_fiber = number_format(count($project_fiber), 0, ',', '.');
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
@@ -758,6 +771,7 @@ class DashboardController extends Controller
                 }
             }
         }
+
 
         // if($selected_tp){
         //     return response()->json([
@@ -812,6 +826,7 @@ class DashboardController extends Controller
                 'val' => $_item['val']
             ];
         }
+
         // split date and value different array
         $date = [];
         $value = [];
@@ -854,7 +869,7 @@ class DashboardController extends Controller
             $date_fiber[] = Date('M Y', strtotime($item['date']));
             $value_fiber[] = $item['val'];
         }
-        return response()->json([
+        $out = [
             'status' => true,
             'data' => [
                 'pta' => ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count(),
@@ -890,6 +905,8 @@ class DashboardController extends Controller
                 'tp' => $tp,
                 'gap_analysis' => $gap_analysis
             ]
-        ]);
+        ];
+
+        echo json_encode($out);
     }
 }

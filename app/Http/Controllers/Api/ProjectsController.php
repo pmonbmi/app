@@ -633,9 +633,19 @@ class ProjectsController extends Controller
         foreach ($body as $item) {
 
             if (count($header) != count($item)) {
-                $unprocessed += 1;
-                continue;
+                // if > header
+                if(count($item) > count($header)){
+                    $item = array_slice($item, 0, count($header));
+                }
+
+                // if < header
+                if(count($item) < count($header)){
+                    $item = array_pad($item, count($header), '');
+                }
             }
+                
+            // force length $item to length $header
+            // dd(cou   nt($item));
             $data = array_combine($header, $item);
             // check $data['so_id'] is exist or not
             // $check = ProjectsData::where([
@@ -649,8 +659,19 @@ class ProjectsController extends Controller
             // }
 
             if ($_id_project == 1) {
+                // check if is date ntp_spmk
+                $chck = date('Y-m-d', strtotime($data['ntp_spmk_assignment']));
+                if ($chck == '1970-01-01') {
+                    $unprocessed += 1;
+                    continue;
+                }
                 $system_id = "TOW-" . date('Ymd-His') . "-" . rand(1000, 9999);
             } else if ($_id_project == 2) {
+                $chck = date('Y-m-d', strtotime($data['spk_ntp']));
+                if ($chck == '1970-01-01') {
+                    $unprocessed += 1;
+                    continue;
+                }
                 $system_id = "FIB-" . date('Ymd-His') . "-" . rand(1000, 9999);
             }
             $project_task_name = ProjectsTaskName::where('id_project', $_id_project)->get();

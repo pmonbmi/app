@@ -245,18 +245,6 @@
                                                 <div class="card-body">
                                                     <div class="d-flex justify-content-between">
                                                         <div>
-                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_inactive'] | toCurrency}}</h2>
-                                                            <p class="fw-medium text-muted mb-0">Site Status (Inactive)</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-auto">
-                                            <div class="card card-animate">
-                                                <div class="card-body">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>
                                                             <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_po_available'] | toCurrency}}</h2>
                                                             <p class="fw-medium text-muted mb-0">Status PO (Available)</p>
                                                         </div>
@@ -298,18 +286,6 @@
                                                         <div>
                                                             <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_active_fo'] | toCurrency}}</h2>
                                                             <p class="fw-medium text-muted mb-0">Site Status (Active)</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-auto">
-                                            <div class="card card-animate">
-                                                <div class="card-body">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>
-                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_inactive_fo'] | toCurrency}}</h2>
-                                                            <p class="fw-medium text-muted mb-0">Site Status (Inactive)</p>
                                                         </div>
                                                     </div>
                                                 </div>
