@@ -1232,6 +1232,16 @@ class ProjectsController extends Controller
         $project_data->data = json_encode($data);
         $project_data->save();
 
+        // reset session
+        if(session('pt')){
+            session()->forget('pt');
+            session()->forget('pf');
+            session()->forget('pta');
+            session()->forget('pfa');
+            session()->forget('ptf');
+            session()->forget('pff');
+        }
+
         return response()->json(['success' => true]);
     }
     public function delete(Request $request)
@@ -1479,7 +1489,7 @@ class ProjectsController extends Controller
             ->orWhere('id_project', '=', 1);
         });
         if ($search) {
-            $data->where('site_name', 'like', '%' . $search . '%');
+            $data->where('data', 'like', '%'.$search.'%');
         }
         // $data->orwhere('id_project', 1);
         $data->limit($limit);

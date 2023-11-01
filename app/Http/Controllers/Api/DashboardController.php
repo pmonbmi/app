@@ -863,27 +863,69 @@ class DashboardController extends Controller
             $date_fiber[] = Date('M Y', strtotime($item['date']));
             $value_fiber[] = $item['val'];
         }
+        $pta = 0;
+        if(session()->has('pta')){
+            $pta = session()->get('pta');
+        }else{
+            $pta = ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count();
+            session()->put('pta', $pta, 1);
+        }
+        $pfa = 0;
+        if(session()->has('pfa')){
+            $pfa = session()->get('pfa');
+        }else{
+            $pfa = ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count();
+            session()->put('pfa', $pfa, 1);
+        }
+        $pt = 0;
+        if(session()->has('pt')){
+            $pt = session()->get('pt');
+        }else{
+            $pt = ProjectsData::where(['id_project' => '1'])->count();
+            session()->put('pt', $pt, 1);
+        }
+        $pf = 0;
+        if(session()->has('pf')){
+            $pf = session()->get('pf');
+        }else{
+            $pf = ProjectsData::where(['id_project' => '2'])->count();
+            session()->put('pf', $pf, 1);
+        }
+        $ptf = 0;
+        if(session()->has('ptf')){
+            $ptf = session()->get('ptf');
+        }else{
+            $ptf = ProjectsData::where(
+                function ($query) {
+                    $query->where('id_project', '1')
+                        ->where('data->progress', '100%');
+                }
+
+            )->count();
+            session()->put('ptf', $ptf, 1);
+        }
+        $pff = 0;
+        if(session()->has('pff')){
+            $pff = session()->get('pff');
+        }else{
+            $pff = ProjectsData::where(
+                function ($query) {
+                    $query->where('id_project', '2')
+                        ->where('data->latest_milestone', '17. CLOSED');
+                }
+
+            )->count();
+            session()->put('pff', $pff, 1);
+        }
         $out = [
             'status' => true,
             'data' => [
-                'pta' => ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count(),
-                'pfa' => ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count(),
-                'pt' => ProjectsData::where(['id_project' => '1'])->count(),
-                'pf' => ProjectsData::where(['id_project' => '2'])->count(),
-                'ptf' => ProjectsData::where(
-                    function ($query) {
-                        $query->where('id_project', '1')
-                            ->where('data->progress', '100%');
-                    }
-
-                )->count(),
-                'pff' => ProjectsData::where(
-                    function ($query) {
-                        $query->where('id_project', '2')
-                            ->where('data->latest_milestone', '17. CLOSED');
-                    }
-
-                )->count(),
+                'pta' => $pta,
+                'pfa' => $pfa,
+                'pt' => $pt,
+                'pf' => $pf,
+                'ptf' => $ptf,
+                'pff' => $pff,
                 'po_tower' => "$po_tower/$all_tower",
                 'po_fiber' => "$po_fiber/$all_fiber",
                 'chart_tower' => [
