@@ -30,10 +30,10 @@ class ProjectsController extends Controller
         // DB::statement($data);   
         // $data = DB::raw("TRUNCATE TABLE projects_task_names");
         // DB::statement($data);   
-        $data = DB::raw("TRUNCATE TABLE projects_data");
-        DB::statement($data);
-        $data = DB::raw("TRUNCATE TABLE projects_tasks");
-        DB::statement($data);
+        // $data = DB::raw("TRUNCATE TABLE projects_data");
+        // DB::statement($data);
+        // $data = DB::raw("TRUNCATE TABLE projects_tasks");
+        // DB::statement($data);
         // $data = DB::raw("TRUNCATE TABLE subcon_users");
         // DB::statement($data);
         // // sleep(2);
