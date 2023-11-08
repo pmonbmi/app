@@ -654,7 +654,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<a href="/template-tower.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
+						<a href="/template-tower-new.csv" class="btn btn-light btn-sm btn-float-left">Download Template</a>
 						<file-upload class="btn btn-sm btn-primary" ref="upload" v-model="files"
 							post-action="/api/projects/import" :multiple="true" :drop="true" :extensions="['csv']"
 							:data="{ _token: csrf_token, id_project: id_project }" @input-file="inputFile"
