@@ -273,7 +273,19 @@
                                                     <div class="d-flex justify-content-between">
                                                         <div>
                                                             <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['FO'] | toCurrency}}</h2>
-                                                            <p class="fw-medium text-muted mb-0">FO (Scope)</p>
+                                                            <p class="fw-medium text-muted mb-0">Pengadaan Material FO (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['FO1'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Jasa & Instalasi (Scope)</p>
                                                         </div>
                                                     </div>
                                                 </div>

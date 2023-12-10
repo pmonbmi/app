@@ -621,6 +621,7 @@ class DashboardController extends Controller
             'COLO' => 0,
             'TURNKEY' => 0,
             'FO' => 0,
+            'FO1' => 0,
             'status_site_active' => 0,
             'status_site_inactive' => 0,
             'status_site_active_fo' => 0,
@@ -732,8 +733,11 @@ class DashboardController extends Controller
             }
             if ($year_date == Date('Y', strtotime($item->data->spk_ntp))) {
                 if ($selected_tp == $item->data->tp) {
-                    if (@$item->data->scope == 'FO') {
+                    if (@$item->data->scope == 'Pengadaan Material FO') {
                         $all_data['FO']++;
+                    }
+                    if (@$item->data->scope == 'Jasa & Instalasi') {
+                        $all_data['FO1']++;
                     }
 
                     if (@$item->data->status_site == 'Active') {
@@ -748,8 +752,11 @@ class DashboardController extends Controller
                         $all_data['status_po_not_available_fo']++;
                     }
                 } else if ($selected_tp == '') {
-                    if (@$item->data->scope == 'FO') {
+                    if (@$item->data->scope == 'Pengadaan Material FO') {
                         $all_data['FO']++;
+                    }
+                    if (@$item->data->scope == 'Jasa & Instalasi') {
+                        $all_data['FO1']++;
                     }
 
                     if (@$item->data->status_site == 'Active') {

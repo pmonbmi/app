@@ -46,27 +46,19 @@ class StorageController extends Controller
         $projects = [];
         // get all projects
         foreach (glob($path . '/*', GLOB_ONLYDIR) as $dir) {
-            $_project = ProjectsData::where('system_id', basename($dir))->first();
-            if($_project){
-                $data = json_decode($_project->data);
-                $projects[] = [
-                    'system_id' => basename($dir),
-                    'name' => $data->site_name ? $data->site_name : '',
-                ];
-            }
+            $projects[] = basename($dir);
         }
 
         // get sub dir
         foreach ($projects as $key => $project) {
             $projects[$key] = [
-                'name' => $project['name'],
+                'name' => $project,
                 'sub' => []
             ];
-            foreach (glob($path . '/' . $project['system_id'] . '/*', GLOB_ONLYDIR) as $dir) {
+            foreach (glob($path . '/' . $project . '/*', GLOB_ONLYDIR) as $dir) {
                 $projects[$key]['sub'][] = basename($dir);
             }
         }
-
         return response()->json([
             'status' => 'success',
             'data' => $projects
