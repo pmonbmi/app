@@ -156,9 +156,8 @@
                                                 </div>
                                             </th>
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
-                                            <td><a href="javascript:void(0)"
-                                                    @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{
-                                                        item.system_id }}</a></td>
+                                            <td v-if="role != 'finance'"><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
+                                            <td v-if="role == 'finance'"><a href="javascript:void(0)" @click=" preview(item) ">{{ item.system_id }}</a></td>
                                             <td>{{ item.data.site_name }}</td>
                                             <td>
                                                 <div class="row">
@@ -257,6 +256,7 @@ export default {
     data() {
         return {
             msg: "Welcome to Your Vue.js App",
+			role: JSON.parse(localStorage.getItem('auth'))['role'],
             data: [],
             dataBackup: [],
             pending: 0,

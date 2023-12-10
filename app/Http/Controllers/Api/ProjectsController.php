@@ -159,6 +159,12 @@ class ProjectsController extends Controller
                             $item->data = explode('/', $item->data);
                             $item->data = end($item->data);
                             $query->where('data', 'like', '%' . "$item->data" . '%');
+                        }else if ($item->field == 'ntp_year') {
+                            if($request->id == 1){
+                                $query->where('data->ntp_spmk_assignment', 'like', '%' . "$item->data" . '%');
+                            }else{
+                                $query->where('data->spk_ntp', 'like', '%' . "$item->data" . '%');
+                            }
                         }else{
                             $q = '"'. $item->field . '":"'. $item->data . '"';
                             $query->where('data', 'like', '%' . $q . '%');
@@ -1227,6 +1233,24 @@ class ProjectsController extends Controller
             
     
         }
+        if($id_project == 3){
+            // if username not unique then return error
+            // where and where
+            $check_username = SubconUser::where('username', $data['username'])->where('project_id', '!=', $project_data->id)->first();
+            if($check_username){
+                return response()->json([
+                    'message' => 'Username already exist'
+                ], 400);
+            }
+            // update subcon_users table
+            $subcon_user = SubconUser::where('project_id', $project_data->id)->first();
+            $subcon_user->username = $data['username'];
+            $subcon_user->password = $data['password'];
+
+
+            // save 
+            $subcon_user->save();
+        }
         
         $this->log_row($id_project, $system_id, $data, $project_data->data);
         $project_data->data = json_encode($data);
@@ -1779,7 +1803,15 @@ class ProjectsController extends Controller
         ini_set('memory_limit', '1024M');
         $id = $request->id;
         $filter = $request->filter['name'];
-
+        if($filter == 'ntp_year'){
+            // return all date 2000 - now
+            $return = [];
+            for($i = 2000; $i <= Date('Y'); $i++){
+                $return[] = $i;
+            }
+            return response()->json($return);
+            
+        }
         $data = ProjectsData::where('id_project', $id)->get();
         $return = [];
         foreach($data as $item){

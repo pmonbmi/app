@@ -175,6 +175,7 @@ class DashboardController extends Controller
             }
         }
 
+
         // all_notifications limit 3 array last
         $all_notifications = array_slice($all_notifications, -3);
         // order by created_at
@@ -731,7 +732,7 @@ class DashboardController extends Controller
             }
             if ($year_date == Date('Y', strtotime($item->data->spk_ntp))) {
                 if ($selected_tp == $item->data->tp) {
-                    if (@$item->data->category == 'FO') {
+                    if (@$item->data->scope == 'FO') {
                         $all_data['FO']++;
                     }
 
@@ -747,7 +748,7 @@ class DashboardController extends Controller
                         $all_data['status_po_not_available_fo']++;
                     }
                 } else if ($selected_tp == '') {
-                    if (@$item->data->category == 'FO') {
+                    if (@$item->data->scope == 'FO') {
                         $all_data['FO']++;
                     }
 
