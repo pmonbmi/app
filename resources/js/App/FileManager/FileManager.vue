@@ -9,7 +9,7 @@
                                     <h5 class="mb-0 fw-bold">File Manager</h5>
                                 </div>
                                 <div class="search-box">
-                                    <input type="text" class="form-control bg-light border-light" @change="search($event)" placeholder="Search by SID...">
+                                    <input type="text" class="form-control bg-light border-light" @change="search($event)" placeholder="Search by System ID/Site Name">
                                     <i class="ri-search-2-line search-icon"></i>
                                 </div>
                                 <div class="mt-3 mx-n4 px-4 file-menu-sidebar-scroll" data-simplebar style="max-height: 100%; overflow: auto;">
@@ -27,7 +27,7 @@
                                                         <div class="collapse" :id="'Tower'+index">
                                                             <ul class="sub-menu list-unstyled">
                                                                 <li v-for="(item2, index2) in item.sub" :key="index2">
-                                                                    <a href="#!" @click="getTask(1,item.name,item2)">{{item2}}</a>
+                                                                    <a href="#!" @click="getTask(1,item.system_id,item2)">{{item2}}</a>
                                                                 </li>
                                                             </ul>
                                                         </div>

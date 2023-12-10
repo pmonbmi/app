@@ -622,6 +622,8 @@ class DashboardController extends Controller
             'TURNKEY' => 0,
             'FO' => 0,
             'FO1' => 0,
+            'FO2' => 0,
+            'FO3' => 0,
             'status_site_active' => 0,
             'status_site_inactive' => 0,
             'status_site_active_fo' => 0,
@@ -739,6 +741,12 @@ class DashboardController extends Controller
                     if (@$item->data->scope == 'Jasa & Instalasi') {
                         $all_data['FO1']++;
                     }
+                    if (@$item->data->scope == 'Intersite') {
+                        $all_data['FO2']++;
+                    }
+                    if (@$item->data->scope == 'XL') {
+                        $all_data['FO3']++;
+                    }
 
                     if (@$item->data->status_site == 'Active') {
                         $all_data['status_site_active_fo']++;
@@ -757,6 +765,12 @@ class DashboardController extends Controller
                     }
                     if (@$item->data->scope == 'Jasa & Instalasi') {
                         $all_data['FO1']++;
+                    }
+                    if (@$item->data->scope == 'Intersite') {
+                        $all_data['FO2']++;
+                    }
+                    if (@$item->data->scope == 'XL') {
+                        $all_data['FO3']++;
                     }
 
                     if (@$item->data->status_site == 'Active') {

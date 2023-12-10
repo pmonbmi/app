@@ -296,6 +296,30 @@
                                                 <div class="card-body">
                                                     <div class="d-flex justify-content-between">
                                                         <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['FO2'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">Intersite (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['FO3'] | toCurrency}}</h2>
+                                                            <p class="fw-medium text-muted mb-0">XL (Scope)</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="card card-animate">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
                                                             <h2 class="mt-4 ff-secondary fw-semibold">{{info_tp['status_site_active_fo'] | toCurrency}}</h2>
                                                             <p class="fw-medium text-muted mb-0">Site Status (Active)</p>
                                                         </div>
