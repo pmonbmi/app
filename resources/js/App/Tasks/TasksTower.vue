@@ -91,31 +91,11 @@
                                     <div class="col-xxl-2 col-sm-2">
                                         <div class="search-box">
                                             <input type="text" class="form-control search form-control-sm"
-                                                placeholder="Search for project"
+                                                placeholder="Search for project (Press Enter)"
                                                 @keyup.enter="search($event)" />
                                             <i class="ri-search-line search-icon"></i>
                                         </div>
                                     </div>
-                                    <!--end col-->
-
-
-                                    <div class="col-xxl-2 col-sm-2">
-                                        <div class="input-light">
-                                            <select class="form-control form-control-sm">
-                                                <option value="" selected>Select Status</option>
-                                                <option value="PENDING">In Progress</option>
-                                                <option value="COMPLETED">Completed</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <!--end col-->
-                                    <div class="col-xxl-1 col-sm-1">
-                                        <button type="button" class="btn btn-primary btn-sm w-100" onclick="SearchData();">
-                                            <i class="ri-equalizer-fill me-1 align-bottom"></i>
-                                            Filters
-                                        </button>
-                                    </div>
-                                    <!--end col-->
                                 </div>
                                 <!--end row-->
                         </div>
@@ -130,6 +110,7 @@
                                             <th width="100">SID</th>
                                             <th width="100">Site ID</th>
                                             <th width="100">Site Name</th>
+                                            <th width="100">Scope</th>
                                             <th width="800">Progress</th>
                                             <th width="100">Current Progress</th>
                                             <th width="200">Status</th>
@@ -142,6 +123,7 @@
                                             <td><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
                                             <td>{{ (item.data.site_id ? item.data.site_id : '-') }}</td>
                                             <td class="text-truncate" style="max-width: 450px;">{{ (item.data.site_name ? item.data.site_name : '-') }}</td>
+                                            <td>{{ (item.data.scope ? item.data.scope : '-') }}</td>
                                             <td>
                                                 <div class="row">
                                                     <div class="col-8">
@@ -224,10 +206,12 @@ export default {
         return {
             msg: "Welcome to Your Vue.js App",
             data: '',
+            dataBackup: '',
             pending: 0,
             completed: 0,
             limit: 100,
             offset: 0,
+            selectFilter: '',
             _search: '',
             all_page: 0,
         };
