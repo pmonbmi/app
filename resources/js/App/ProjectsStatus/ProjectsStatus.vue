@@ -134,7 +134,7 @@
                                                         value="option" @click="checkAll">
                                                 </div>
                                             </th>
-                                            <th width="100">NTP/SPMK</th>
+                                            <th width="100">Project Created</th>
                                             <th width="100">SID</th>
                                             <th width="100">Site ID</th>
                                             <th width="100">Project / Site Name</th>
@@ -156,7 +156,7 @@
                                                         :value="'option' + item.id" :data-sid="item.data.system_id">
                                                 </div>
                                             </th>
-                                            <td>{{ (item.data.spk_ntp_assignment ? item.data.spk_ntp_assignment : item.data.spk_ntp) }}</td>
+                                            <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
                                             <td v-if="role != 'finance'"><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
                                             <td v-if="role == 'finance'"><a href="javascript:void(0)" @click=" preview(item) ">{{ item.system_id }}</a></td>
                                             <td>{{ (item.data.site_id ? item.data.site_id : '-') }}</td>
