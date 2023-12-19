@@ -206,6 +206,11 @@ class TaskController extends Controller
         }else{
             $data->status = 'PENDING';
         }
+        if($data->id_project == 1){
+            $data->data = json_decode($data->data);
+            $data->data->gap_analysis_sitac_cme = $task->task;
+            $data->data = json_encode($data->data);
+        }
         $data->save();
     }
     
