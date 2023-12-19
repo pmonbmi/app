@@ -34,11 +34,11 @@ Route::group(['prefix' => 'mobile'], function () {
     Route::delete('/attachment/{type}/{system_id}/{milestone}/{file}', [DashboardController::class, 'attachment_delete']);
 });
 
-Route::group(['prefix' => 'utilities'], function () {
-    Route::get('/reset-data', [UtilitiesController::class, 'reset_data']);
-    Route::get('/default-column', [UtilitiesController::class, 'default_column']);
-    Route::get('/default-task', [UtilitiesController::class, 'default_task']);
-});
+// Route::group(['prefix' => 'utilities'], function () {
+//     Route::get('/reset-data', [UtilitiesController::class, 'reset_data']);
+//     Route::get('/default-column', [UtilitiesController::class, 'default_column']);
+//     Route::get('/default-task', [UtilitiesController::class, 'default_task']);
+// });
 
 
 Route::group(['prefix' => 'storage'], function () {
