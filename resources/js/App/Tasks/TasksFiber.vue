@@ -91,7 +91,7 @@
                                     <div class="col-xxl-2 col-sm-2">
                                         <div class="search-box">
                                             <input type="text" class="form-control search form-control-sm"
-                                                placeholder="Search for project (Site Name)"
+                                                placeholder="Search for project"
                                                 @keyup.enter="search($event)" />
                                             <i class="ri-search-line search-icon"></i>
                                         </div>
@@ -126,8 +126,9 @@
                                     <thead class="table-light text-muted">
                                         <tr>
                                             <th width="1">No.</th>
-                                            <th width="100">Project Created</th>
+                                            <th width="100">SPK/NTP</th>
                                             <th width="100">SID</th>
+                                            <th width="100">Site ID</th>
                                             <th width="100">Site Name</th>
                                             <th width="800">Progress</th>
                                             <th width="100">Current Progress</th>
@@ -137,9 +138,10 @@
                                     <tbody class="list form-check-all">
                                         <tr v-for="(item, index) in data.data" :key="index">
                                             <td>{{ index + 1 + offset }}.</td>
-                                            <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
+                                            <td>{{ item.data.spk_ntp }}</td>
                                             <td><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
-                                            <td class="text-truncate" >{{ item.data.site_name }}</td>
+                                            <td class="text-truncate" >{{ item.data.site_id }}</td>
+                                            <td class="text-truncate" style="max-width: 450px;">{{ (item.data.site_name ? item.data.site_name : '-') }}</td>
                                             <td>
                                                 <div class="row">
                                                     <div class="col-8">
