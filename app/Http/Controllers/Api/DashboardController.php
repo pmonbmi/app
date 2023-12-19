@@ -641,22 +641,22 @@ class DashboardController extends Controller
             if ($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))) {
                 if ($selected_tp == $item->data->tp) {
                     // if date->start between date->end on item->data->ntp_spmk_assignment
-                    $last_milestone = ProjectsTask::where([
-                        'system_id' => $item->system_id,
-                        'active' => 1,
-                        'is_import' => 1
-                    ])->orderBy('id', 'DESC')->first();
-                    if (!$last_milestone) {
-                        $last_milestone = ProjectsTask::where([
-                            'system_id' => $item->system_id,
-                            'active' => 1
-                        ])
-                        // if not null 
-                        ->whereNotNull('actual_date')
-                        ->orderBy('id', 'DESC')->first();
-                    }
-                    if ($last_milestone) {
-                        $gap_analysis[] = $last_milestone->milestone;
+                    // $last_milestone = ProjectsTask::where([
+                    //     'system_id' => $item->system_id,
+                    //     'active' => 1,
+                    //     'is_import' => 1
+                    // ])->orderBy('id', 'DESC')->first();
+                    // if (!$last_milestone) {
+                    //     $last_milestone = ProjectsTask::where([
+                    //         'system_id' => $item->system_id,
+                    //         'active' => 1
+                    //     ])
+                    //     // if not null 
+                    //     ->whereNotNull('actual_date')
+                    //     ->orderBy('id', 'DESC')->first();
+                    // }
+                    if ($item->data->gap_analysis_sitac_cme) {
+                        $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
                     if (@$item->data->project_type == 'SITAC') {
                         $all_data['SITAC']++;
@@ -680,22 +680,22 @@ class DashboardController extends Controller
                         $all_data['status_po_not_available']++;
                     }
                 } else if ($selected_tp == '') {
-                    $last_milestone = ProjectsTask::where([
-                        'system_id' => $item->system_id,
-                        'active' => 1,
-                        'is_import' => 1
-                    ])->orderBy('id', 'DESC')->first();
-                    if (!$last_milestone) {
-                        $last_milestone = ProjectsTask::where([
-                            'system_id' => $item->system_id,
-                            'active' => 1
-                        ])
-                        // if not null 
-                        ->whereNotNull('actual_date')
-                        ->orderBy('id', 'DESC')->first();
-                    }
-                    if ($last_milestone) {
-                        $gap_analysis[] = $last_milestone->milestone;
+                    // $last_milestone = ProjectsTask::where([
+                    //     'system_id' => $item->system_id,
+                    //     'active' => 1,
+                    //     'is_import' => 1
+                    // ])->orderBy('id', 'DESC')->first();
+                    // if (!$last_milestone) {
+                    //     $last_milestone = ProjectsTask::where([
+                    //         'system_id' => $item->system_id,
+                    //         'active' => 1
+                    //     ])
+                    //     // if not null 
+                    //     ->whereNotNull('actual_date')
+                    //     ->orderBy('id', 'DESC')->first();
+                    // }
+                    if ($item->data->gap_analysis_sitac_cme) {
+                        $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
 
                     if (@$item->data->project_type == 'SITAC') {
