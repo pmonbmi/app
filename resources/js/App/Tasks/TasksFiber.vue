@@ -211,7 +211,7 @@ export default {
             data: '',
             pending: 0,
             completed: 0,
-            limit: 100,
+            limit: 50,
             offset: 0,
             _search: '',
             all_page: 0,

@@ -209,7 +209,7 @@ export default {
             dataBackup: '',
             pending: 0,
             completed: 0,
-            limit: 100,
+            limit: 50,
             offset: 0,
             selectFilter: '',
             _search: '',

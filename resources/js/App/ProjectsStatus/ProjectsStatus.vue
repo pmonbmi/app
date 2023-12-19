@@ -269,7 +269,7 @@ export default {
             completed: 0,
             selectFilter: '',
             _search: '',
-            limit:100,
+            limit:50,
             pending: 0,
             all: 0,
             completed: 0,
