@@ -887,59 +887,59 @@ class DashboardController extends Controller
             $value_fiber[] = $item['val'];
         }
         $pta = 0;
-        if(session()->has('pta')){
-            $pta = session()->get('pta');
-        }else{
-            $pta = ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count();
-            session()->put('pta', $pta, 1);
-        }
+        $pta = ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count();
+        // if(session()->has('pta')){
+        //     $pta = session()->get('pta');
+        // }else{
+        //     session()->put('pta', $pta, 1);
+        // }
         $pfa = 0;
-        if(session()->has('pfa')){
-            $pfa = session()->get('pfa');
-        }else{
-            $pfa = ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count();
-            session()->put('pfa', $pfa, 1);
-        }
+        $pfa = ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count();
+        // if(session()->has('pfa')){
+        //     $pfa = session()->get('pfa');
+        // }else{
+        //     session()->put('pfa', $pfa, 1);
+        // }
         $pt = 0;
-        if(session()->has('pt')){
-            $pt = session()->get('pt');
-        }else{
-            $pt = ProjectsData::where(['id_project' => '1'])->count();
-            session()->put('pt', $pt, 1);
-        }
+        $pt = ProjectsData::where(['id_project' => '1'])->count();
+        // if(session()->has('pt')){
+        //     $pt = session()->get('pt');
+        // }else{
+        //     session()->put('pt', $pt, 1);
+        // }
         $pf = 0;
-        if(session()->has('pf')){
-            $pf = session()->get('pf');
-        }else{
-            $pf = ProjectsData::where(['id_project' => '2'])->count();
-            session()->put('pf', $pf, 1);
-        }
+        $pf = ProjectsData::where(['id_project' => '2'])->count();
+        // if(session()->has('pf')){
+        //     $pf = session()->get('pf');
+        // }else{
+        //     session()->put('pf', $pf, 1);
+        // }
         $ptf = 0;
-        if(session()->has('ptf')){
-            $ptf = session()->get('ptf');
-        }else{
-            $ptf = ProjectsData::where(
-                function ($query) {
-                    $query->where('id_project', '1')
-                        ->where('data->progress', '100%');
-                }
+        $ptf = ProjectsData::where(
+            function ($query) {
+                $query->where('id_project', '1')
+                    ->where('data->progress', '100%');
+            }
 
-            )->count();
-            session()->put('ptf', $ptf, 1);
-        }
+        )->count();
+        // if(session()->has('ptf')){
+        //     $ptf = session()->get('ptf');
+        // }else{
+        //     session()->put('ptf', $ptf, 1);
+        // }
         $pff = 0;
-        if(session()->has('pff')){
-            $pff = session()->get('pff');
-        }else{
-            $pff = ProjectsData::where(
-                function ($query) {
-                    $query->where('id_project', '2')
-                        ->where('data->latest_milestone', '17. CLOSED');
-                }
+        $pff = ProjectsData::where(
+            function ($query) {
+                $query->where('id_project', '2')
+                    ->where('data->latest_milestone', '17. CLOSED');
+            }
 
-            )->count();
-            session()->put('pff', $pff, 1);
-        }
+        )->count();
+        // if(session()->has('pff')){
+        //     $pff = session()->get('pff');
+        // }else{
+        //     session()->put('pff', $pff, 1);
+        // }
         $out = [
             'status' => true,
             'data' => [
