@@ -22,92 +22,6 @@ class ProjectsController extends Controller
     // get form data where form_id
     public function index(Request $request)
     {
-        // alter table text -> longtext
-        // $data = DB::raw("ALTER TABLE projects_columns_templates MODIFY COLUMN data longtext");
-        // DB::statement($data);
-        // delete projects_data id 1
-        // $data = DB::raw("DELETE FROM projects_data WHERE id_project = 1");
-        // DB::statement($data);   
-        // $data = DB::raw("TRUNCATE TABLE projects_task_names");
-        // DB::statement($data);   
-        // $data = DB::raw("TRUNCATE TABLE projects_data");
-        // DB::statement($data);
-        // $data = DB::raw("TRUNCATE TABLE projects_tasks");
-        // DB::statement($data);
-        // $data = DB::raw("TRUNCATE TABLE subcon_users");
-        // DB::statement($data);
-        // // sleep(2);
-        // return true;
-        // $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
-        // DB::statement($data);
-        // add new column
-        // $data = DB::raw("ALTER TABLE projects_data ADD COLUMN subcon_colo text AFTER owner_cme");
-        // DB::statement($data);
-        // $data = DB::raw("ALTER TABLE projects_data ADD COLUMN owner_colo text AFTER subcon_colo");
-        // DB::statement($data);
-
-        // truncate projects_data
-        // $data = DB::raw("TRUNCATE TABLE projects_data");
-        // DB::statement($data);
-        // $data = DB::raw("TRUNCATE TABLE projects_task");
-        // DB::statement($data);
-        // $data = DB::raw("ALTER TABLE projects_task_names ADD COLUMN name varchar(255) AFTER todo");
-        // DB::statement($data);
-        // // insert raw data to projects_task_names
-        // $data = DB::raw("INSERT INTO `projects_task_names` (`id`, `created_at`, `updated_at`, `todo`, `name`, `id_project`, `milestone`, `responsibility`, `category`, `default_active`) VALUES
-        // (1, '2023-08-13 20:36:10', '2023-08-13 23:11:40', 'Survey', '02_survey__date_', 2, 'Survey', NULL, NULL, NULL),
-        // (2, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'MOS', '06__mos__date_', 2, 'MOS', NULL, NULL, NULL),
-        // (3, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Digging Pole', '07__diging__date_', 2, 'Digging Pole', NULL, NULL, NULL),
-        // (4, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Civil Work', '08__civil_work__date_', 2, 'Civil Work', NULL, NULL, NULL),
-        // (5, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Cable Work', '09__cable_work__date_', 2, 'Cable Work', NULL, NULL, NULL),
-        // (6, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'RFS Partial', 'actual_rfs__date_', 2, 'RFS Partial', NULL, NULL, NULL),
-        // (7, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'RFS', '12__dokumen_rfs__date_', 2, 'RFS', NULL, NULL, NULL),
-        // (8, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'ATP Operator', '13__atp_operator_approval__date_', 2, 'ATP Operator', NULL, NULL, NULL),
-        // (9, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Invitation ATP Fisik', 'invitation_atp_mitra', 2, 'Invitation ATP Fisik', NULL, NULL, NULL),
-        // (10, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'Pra ATP', 'atp_mitra_aktual', 2, 'Pra ATP', NULL, NULL, NULL),
-        // (11, '2023-08-13 20:40:05', '2023-08-13 23:11:40', 'ATP Mitra', '14__atp_mitra_approval__date_', 2, 'ATP Mitra', NULL, NULL, NULL),
-        // (13, '2023-08-14 12:20:43', NULL, 'Hunting /  Survey', 'plan_hunting____survey', 1, 'Hunting /  Survey', NULL, 'sitac', NULL),
-        // (14, '2023-08-14 12:20:43', NULL, 'Validation', 'plan_validation', 1, 'Validation', NULL, 'sitac', NULL),
-        // (15, '2023-08-14 12:20:43', NULL, 'BAN', 'plan_ban', 1, 'BAN', NULL, 'sitac', NULL),
-        // (16, '2023-08-14 12:20:43', NULL, 'BAK', 'plan_bak', 1, 'BAK', NULL, 'sitac', NULL),
-        // (17, '2023-08-14 12:20:43', NULL, 'PKS', 'plan_pks', 1, 'PKS', NULL, 'sitac', NULL),
-        // (18, '2023-08-14 12:20:43', NULL, 'IW', 'plan_iw', 1, 'IW', NULL, 'sitac', NULL),
-        // (19, '2023-08-14 12:20:43', NULL, 'Rekom', 'plan_rekom', 1, 'Rekom', NULL, 'sitac', NULL),
-        // (20, '2023-08-14 12:20:43', NULL, 'Soil Test', 'plan_soil_test', 1, 'Soil Test', NULL, 'sitac', NULL),
-        // (21, '2023-08-14 12:20:43', NULL, 'Soil Test', 'plan_soil_test', 1, 'Soil Test', NULL, 'sitac', NULL),
-        // (22, '2023-08-14 12:20:43', NULL, 'RFC', 'plan_rfc', 1, 'RFC', NULL, 'sitac', NULL),
-        // (23, '2023-08-14 12:20:43', NULL, 'Legal / Binder', 'plan_doc_legal_binder', 1, 'Legal / Binder', NULL, 'sitac', NULL),
-        // (24, '2023-08-14 12:20:43', NULL, 'IMB', 'plan_imb', 1, 'IMB', NULL, 'sitac', NULL),
-        // (39, '2023-08-14 12:27:47', NULL, 'Bouwplank', 'plan_bouwplank', 1, 'Bouwplank', NULL, 'cme', NULL),
-        // (40, '2023-08-14 12:27:47', NULL, 'Excavation', 'plan_excavation', 1, 'Excavation', NULL, 'cme', NULL),
-        // (41, '2023-08-14 12:27:47', NULL, 'Rebaring', 'plan_rebaring', 1, 'Rebaring', NULL, 'cme', NULL),
-        // (42, '2023-08-14 12:27:47', NULL, 'Pouring', 'plan_pouring', 1, 'Pouring', NULL, 'cme', NULL),
-        // (43, '2023-08-14 12:27:47', NULL, 'Pondasi RBS', 'plan_pondasi_rbs', 1, 'Pondasi RBS', NULL, 'cme', NULL),
-        // (45, '2023-08-14 12:27:47', NULL, 'Erection', 'plan_erection', 1, 'Erection', NULL, 'cme', NULL),
-        // (46, '2023-08-14 12:27:47', NULL, 'ME / Grounding', 'plan_me_grounding', 1, 'ME / Grounding', NULL, 'cme', NULL),
-        // (47, '2023-08-14 12:27:47', NULL, 'PLN Connection', 'plan_pln_connection', 1, 'PLN Connection', NULL, 'cme', NULL),
-        // (48, '2023-08-14 12:27:47', NULL, 'RFI', 'plan_rfi', 1, 'RFI', NULL, 'cme', NULL),
-        // (49, '2023-08-14 12:27:47', NULL, 'Pra ATP', 'plan_pra_atp_tii__date_', 1, 'Pra ATP', NULL, 'cme', NULL),
-        // (50, '2023-08-14 12:27:47', NULL, 'ATP', 'plan_atp', 1, 'ATP', NULL, 'cme', NULL),
-        // (51, '2023-08-14 12:27:47', NULL, 'Closing ATP', 'plan_closing_atp', 1, 'Closing ATP', NULL, 'cme', NULL),
-        // (53, '2023-08-14 12:27:47', NULL, 'Binder', 'plan_doc_legal_binder', 1, 'Binder', NULL, 'cme', NULL),
-        // (54, '2023-08-14 12:29:32', '2023-08-14 13:53:27', 'Bouwplank', 'plan_bouwplank', 1, 'Bouwplank', NULL, 'colocation', NULL),
-        // (55, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'Pondasi RBS', 'plan_pondasi_rbs', 1, 'Pondasi RBS', NULL, 'colocation', NULL),
-        // (56, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'ME / Grounding', 'plan_me_grounding', 1, 'ME / Grounding', NULL, 'colocation', NULL),
-        // (57, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'RFI', 'plan_rfi', 1, 'RFI', NULL, 'colocation', NULL),
-        // (58, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'ATP', 'plan_atp', 1, 'ATP', NULL, 'colocation', NULL),
-        // (59, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'Closing ATP', 'plan_closing_atp', 1, 'Closing ATP', NULL, 'colocation', NULL),
-        // (60, '2023-08-14 12:27:47', '2023-08-14 13:53:27', 'Binder', 'plan_doc_legal_binder', 1, 'Binder', NULL, 'colocation', NULL)");
-        // DB::statement($data);
-
-        // return response()->json([
-        //     'status' => true,
-        //     'message' => 'success',
-        //     'data' => ProjectsTaskName::all()
-        // ]);
-        // get proejcts_task_names
-        // return response()->json($data);
-        // die;
         $id = $request->id;
         $rows = $request->rows;
         $page = $request->page;
@@ -404,7 +318,7 @@ class ProjectsController extends Controller
                     }
                     // sitac
                     $data = (array) $data;
-                    $gap_analysis_sitac_cme = '';
+                    // $gap_analysis_sitac_cme = '';
                     // sort by updated_at desc
 
                     foreach ($task as $item_task) {
@@ -415,24 +329,24 @@ class ProjectsController extends Controller
                                 $data['week_actual_' . $names] =  '<span class="text-success">Done</span>';
                                 $data['plan_' . $names] =  '<span class="text-success">Done</span>';
                                 $data['week_plan_' . $names] =  '<span class="text-success">Done</span>';
-                                $gap_analysis_sitac_cme = $item_task['task'];
+                                // $gap_analysis_sitac_cme = $item_task['task'];
                             } else {
                                 $names = str_replace('-', '_', strtolower(str_replace(' ', '_', $item_task['name'])));
                                 // $data[$names] = null;
                                 if (@$item_task['actual_date']) {
                                     $data[$names] = '<span class="text-success">'.$item_task['actual_date'].'</span>';
                                     $data['week_actual_' . $names] = '<span class="text-success">W' . Date('W', strtotime($item_task['actual_date'])) . '</span>';
-                                    $gap_analysis_sitac_cme = $item_task['task'];
+                                    // $gap_analysis_sitac_cme = $item_task['task'];
                                 }
                                 if (@$item_task['plan_date']) {
                                     $data['plan_' . $names] = '<span class="text-success">'.$item_task['plan_date'].'</span>';
                                     $data['week_plan_' . $names] = '<span class="text-success">W' . Date('W', strtotime($item_task['plan_date'])) . '</span>';
-                                    $gap_analysis_sitac_cme = $item_task['task'];
+                                    // $gap_analysis_sitac_cme = $item_task['task'];
                                 }
                             }
                         }
                     }
-                    $data['gap_analysis_sitac_cme'] = $gap_analysis_sitac_cme;
+                    // $data['gap_analysis_sitac_cme'] = $gap_analysis_sitac_cme;
                     $data = (object) $data;
                 }
             }
@@ -738,6 +652,7 @@ class ProjectsController extends Controller
                     $date = null;
                 }
                 $data['ntp_spmk_assignment'] = $date;
+                $gap_analysis_sitac_cme = '';
                 foreach ($project_task_name as $item2) {
                     // actual . $item2->name
 
@@ -750,8 +665,14 @@ class ProjectsController extends Controller
                         ])->update([
                             'is_import' => 1,
                         ]);
+                        $gap_analysis_sitac_cme = $item2->todo;
                     }
                 }
+                // make sure lat & long using . not ,
+                $data['lat'] = str_replace(',', '.', $data['lat']);
+                $data['long'] = str_replace(',', '.', $data['long']);
+                // gap analysis 
+                $data['gap_analysis_sitac_cme'] = $gap_analysis_sitac_cme;
             }
             if ($_id_project == 2) {
                 // get first index

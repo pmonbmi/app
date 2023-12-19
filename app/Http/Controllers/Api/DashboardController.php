@@ -875,7 +875,8 @@ class DashboardController extends Controller
                 'val' => $_item['val']
             ];
         }
-
+        // reset all session
+        // session()->destroy();
 
         // split date and value different array
         $date_fiber = [];

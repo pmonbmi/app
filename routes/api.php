@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\StorageController;
+use App\Http\Controllers\Api\UtilitiesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,13 @@ Route::group(['prefix' => 'mobile'], function () {
     Route::post('/attachment/{type}/{system_id}/{milestone}', [DashboardController::class, 'up_attachment']);
     Route::delete('/attachment/{type}/{system_id}/{milestone}/{file}', [DashboardController::class, 'attachment_delete']);
 });
+
+Route::group(['prefix' => 'utilities'], function () {
+    Route::get('/reset-data', [UtilitiesController::class, 'reset_data']);
+    Route::get('/default-column', [UtilitiesController::class, 'default_column']);
+    Route::get('/default-task', [UtilitiesController::class, 'default_task']);
+});
+
 
 Route::group(['prefix' => 'storage'], function () {
     Route::get('/info', [StorageController::class, 'info']);
