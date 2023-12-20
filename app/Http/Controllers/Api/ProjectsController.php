@@ -665,6 +665,7 @@ class ProjectsController extends Controller
                         if($actual_date != 'done'){
                             $data['actual_'.$item2->name] = date('Y-m-d', strtotime($data['actual_'.$item2->name]));
                             $update['actual_date'] = $data['actual_'.$item2->name];
+                            $update['status'] = 'COMPLETED';
                         }
                         if($plan_date != 'done'){
                             $data['plan_'.$item2->name] = date('Y-m-d', strtotime($data['plan_'.$item2->name]));
