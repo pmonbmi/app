@@ -694,7 +694,7 @@ class DashboardController extends Controller
                     //     ->whereNotNull('actual_date')
                     //     ->orderBy('id', 'DESC')->first();
                     // }
-                    if ($item->data->gap_analysis_sitac_cme) {
+                    if (@$item->data->gap_analysis_sitac_cme) {
                         $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
 

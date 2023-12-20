@@ -659,12 +659,24 @@ class ProjectsController extends Controller
                     $check_milestone_csv = @$data['actual_'.$item2->name] ? $data['actual_'.$item2->name] : '';
                     // dd($check_milestone_csv);
                     if ($check_milestone_csv != '') {
+                        $update = [];
+                        $actual_date = strtolower($data['actual_'.$item2->name]);
+                        $plan_date = strtolower($data['plan_'.$item2->name]);
+                        if($actual_date != 'done'){
+                            $data['actual_'.$item2->name] = date('Y-m-d', strtotime($data['actual_'.$item2->name]));
+                            $update['actual_date'] = $data['actual_'.$item2->name];
+                        }
+                        if($plan_date != 'done'){
+                            $data['plan_'.$item2->name] = date('Y-m-d', strtotime($data['plan_'.$item2->name]));
+                            $update['plan_date'] = $data['plan_'.$item2->name];
+                        }
+                        if($actual_date == 'done'){
+                            $update['is_import'] = 1;
+                        }
                         ProjectsTask::where([
                             'task' => $item2->todo,
                             'system_id' => $system_id
-                        ])->update([
-                            'is_import' => 1,
-                        ]);
+                        ])->update($update);
                         $gap_analysis_sitac_cme = $item2->todo;
                     }
                 }
