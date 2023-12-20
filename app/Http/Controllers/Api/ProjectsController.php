@@ -586,6 +586,9 @@ class ProjectsController extends Controller
                     continue;
                 }
                 $system_id = "TOW-" . date('Ymd-His') . "-" . rand(1000, 9999);
+                if($data['project_type'] == 'Turn Key'){
+                    $data['project_type'] = 'Turnkey';
+                }
             } else if ($_id_project == 2) {
                 $chck = date('Y-m-d', strtotime($data['spk_ntp']));
                 if ($chck == '1970-01-01') {
