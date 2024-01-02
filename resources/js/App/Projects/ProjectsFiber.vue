@@ -280,65 +280,65 @@
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[0]" placeholder="Select column" label="label" track-by="label"
-									:options="column_options" :multiple="false" :taggable="true"
+									:options="column_options" :multiple="false" :taggable="false"
 									@input="onInputSingle(0, $event)"
 									></multiselect>
 							</div>
 							<div class="col-sm-8">
 								<multiselect v-model="value_data[0]" placeholder="Please select value"
-									:options="column_data_0" :multiple="true" :taggable="true"></multiselect>
+									:options="column_data_0" :multiple="true" :taggable="false"></multiselect>
 							</div>
 						</div>
 						<div class="row mt-3 d-none filter-1">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[1]" placeholder="Select column" label="label" track-by="label"
-									:options="column_options" :multiple="false" :taggable="true"
+									:options="column_options" :multiple="false" :taggable="false"
 									@input="onInputSingle(1, $event)"
 									></multiselect>
 							</div>
 							<div class="col-sm-8">
 								<multiselect v-model="value_data[1]" placeholder="Please select value"
-									:options="column_data_1" :multiple="true" :taggable="true"></multiselect>
+									:options="column_data_1" :multiple="true" :taggable="false"></multiselect>
 							</div>
 						</div>
 						<div class="row mt-3 d-none filter-2">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[2]" placeholder="Select column" label="label" track-by="label"
-									:options="column_options" :multiple="false" :taggable="true"
+									:options="column_options" :multiple="false" :taggable="false"
 									@input="onInputSingle(2, $event)"
 									></multiselect>
 							</div>
 							<div class="col-sm-8">
 								<multiselect v-model="value_data[2]" placeholder="Please select value"
-									:options="column_data_2" :multiple="true" :taggable="true"></multiselect>
+									:options="column_data_2" :multiple="true" :taggable="false"></multiselect>
 							</div>
 						</div>
 						<div class="row mt-3 d-none filter-3">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[3]" placeholder="Select column" label="label" track-by="label"
-									:options="column_options" :multiple="false" :taggable="true"
+									:options="column_options" :multiple="false" :taggable="false"
 									@input="onInputSingle(3, $event)"
 									></multiselect>
 							</div>
 							<div class="col-sm-8">
 								<multiselect v-model="value_data[3]" placeholder="Please select value"
-									:options="column_data_3" :multiple="true" :taggable="true"></multiselect>
+									:options="column_data_3" :multiple="true" :taggable="false"></multiselect>
 							</div>
 						</div>
 						<div class="row mt-3 d-none filter-4">
 							<div class="col-sm-4">
 								<!-- single select -->
 								<multiselect v-model="column_value[4]" placeholder="Select column" label="label" track-by="label"
-									:options="column_options" :multiple="false" :taggable="true"
+									:options="column_options" :multiple="false" :taggable="false"
 									@input="onInputSingle(4, $event)"
 									></multiselect>
 							</div>
 							<div class="col-sm-8">
 								<multiselect v-model="value_data[4]" placeholder="Please select value"
-									:options="column_data_4" :multiple="true" :taggable="true"></multiselect>
+									:options="column_data_4" :multiple="true" :taggable="false"></multiselect>
 							</div>
 						</div>
 						<button v-if="curr_filt!=4" class="btn btn-sm btn-light mt-3" @click="addFilter"><i class="ri-add-line align-middle"></i> Add Filter Column</button>

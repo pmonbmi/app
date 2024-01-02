@@ -620,10 +620,21 @@ class DashboardController extends Controller
             'CME' => 0,
             'COLO' => 0,
             'TURNKEY' => 0,
+            'SCOPE1' => 0,
+            'SCOPE2' => 0,
+            'SCOPE3' => 0,
+            'SCOPE4' => 0,
+            'PM1' => 0,
+            'PM2' => 0,
+            'PM3' => 0,
+            'PM4' => 0,
             'FO' => 0,
             'FO1' => 0,
             'FO2' => 0,
             'FO3' => 0,
+            'FPM1' => 0,
+            'FPM2' => 0,
+            'FPM3' => 0,
             'status_site_active' => 0,
             'status_site_inactive' => 0,
             'status_site_active_fo' => 0,
@@ -657,6 +668,30 @@ class DashboardController extends Controller
                     // }
                     if ($item->data->gap_analysis_sitac_cme) {
                         $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
+                    }
+                    if (@$item->data->scope == 'SAR') {
+                        $all_data['SCOPE1']++;
+                    }
+                    if (@$item->data->scope == 'SITAC') {
+                        $all_data['SCOPE2']++;
+                    }
+                    if (@$item->data->scope == 'COLO') {
+                        $all_data['SCOPE3']++;
+                    }
+                    if (@$item->data->scope == 'Add Colo') {
+                        $all_data['SCOPE4']++;
+                    }
+                    if (@$item->data->pm == 'Yudith') {
+                        $all_data['PM1']++;
+                    }
+                    if (@$item->data->pm == 'Retno') {
+                        $all_data['PM2']++;
+                    }
+                    if (@$item->data->pm == 'Rahardiansyah') {
+                        $all_data['PM3']++;
+                    }
+                    if (@$item->data->pm == 'Azwar') {
+                        $all_data['PM4']++;
                     }
                     if (@$item->data->project_type == 'SITAC') {
                         $all_data['SITAC']++;
@@ -698,13 +733,37 @@ class DashboardController extends Controller
                         $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
 
+                    if (@$item->data->scope == 'SAR') {
+                        $all_data['SCOPE1']++;
+                    }
+                    if (@$item->data->scope == 'SITAC') {
+                        $all_data['SCOPE2']++;
+                    }
+                    if (@$item->data->scope == 'COLO') {
+                        $all_data['SCOPE3']++;
+                    }
+                    if (@$item->data->scope == 'Add Colo') {
+                        $all_data['SCOPE4']++;
+                    }
+                    if (@$item->data->pm == 'Yudith') {
+                        $all_data['PM1']++;
+                    }
+                    if (@$item->data->pm == 'Retno') {
+                        $all_data['PM2']++;
+                    }
+                    if (@$item->data->pm == 'Rahardiansyah') {
+                        $all_data['PM3']++;
+                    }
+                    if (@$item->data->pm == 'Azwar') {
+                        $all_data['PM4']++;
+                    }
                     if (@$item->data->project_type == 'SITAC') {
                         $all_data['SITAC']++;
                     } else if (@$item->data->project_type == 'CME') {
                         $all_data['CME']++;
                     } else if (@$item->data->project_type == 'COLO') {
                         $all_data['COLO']++;
-                    } else if (@$item->data->project_type == 'Turn Key') {
+                    } else if (@$item->data->project_type == 'Turnkey') {
                         $all_data['TURNKEY']++;
                     }
 
@@ -747,6 +806,15 @@ class DashboardController extends Controller
                     if (@$item->data->scope == 'XL') {
                         $all_data['FO3']++;
                     }
+                    if (@$item->data->pm == 'Adien') {
+                        $all_data['FPM1']++;
+                    }
+                    if (@$item->data->pm == 'Dedi S') {
+                        $all_data['FPM2']++;
+                    }
+                    if (@$item->data->pm == 'Fajar K') {
+                        $all_data['FPM3']++;
+                    }
 
                     if (@$item->data->status_site == 'Active') {
                         $all_data['status_site_active_fo']++;
@@ -771,6 +839,15 @@ class DashboardController extends Controller
                     }
                     if (@$item->data->scope == 'XL') {
                         $all_data['FO3']++;
+                    }
+                    if (@$item->data->pm == 'Adien') {
+                        $all_data['FPM1']++;
+                    }
+                    if (@$item->data->pm == 'Dedi S') {
+                        $all_data['FPM2']++;
+                    }
+                    if (@$item->data->pm == 'Fajar K') {
+                        $all_data['FPM3']++;
                     }
 
                     if (@$item->data->status_site == 'Active') {

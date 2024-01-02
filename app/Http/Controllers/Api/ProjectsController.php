@@ -1170,6 +1170,17 @@ class ProjectsController extends Controller
             
     
         }
+        if($id_project == 2){
+            $data['amount_po'] = str_replace('.', '', @$data['amount_po']);
+            if (@$data['amount_po'] && @strpos($data['persentase'], '%')) {
+                $invoice = (int) $data['amount_po'] * str_replace('%', '', $data['persentase']) / 100;
+                $outstanding = (int) $data['amount_po'] - (int) $invoice;
+                $data['invoice'] = number_format($invoice, 0, ',', '.');
+                $data['outstanding'] = number_format($outstanding, 0, ',', '.');
+            }
+            $data['amount_po'] = number_format($data['amount_po'], 0, ',', '.');
+    
+        }
         if($id_project == 3){
             // if username not unique then return error
             // where and where
