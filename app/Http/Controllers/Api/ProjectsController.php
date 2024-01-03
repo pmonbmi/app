@@ -1077,6 +1077,12 @@ class ProjectsController extends Controller
             $amount_top_4 = 0;
             $amount_top_5 = 0;
             $amount_top_6 = 0;
+            $invoice_amount__term_i_ = 0;
+            $invoice_amount__term_ii_ = 0;
+            $invoice_amount__term_iii_ = 0;
+            $invoice_amount__term_iv_ = 0;
+            $invoice_amount__term_v_ = 0;
+            $invoice_amount__term_vi_ = 0;
             if (@$data['po_in_'] && @strpos($data['top_1'], '%')) {
                 $data['amount_top_1'] = (int) $data['po_in_'] * str_replace('%', '', $data['top_1']) / 100;
                 $amount_top_1 = $data['amount_top_1'];
@@ -1107,27 +1113,46 @@ class ProjectsController extends Controller
                 $amount_top_6 = $data['amount_top_6'];
                 $data['amount_top_6'] = number_format($data['amount_top_6'], 0, ',', '.');
             }
-            $data['invoice_amount__term_i_'] = $data['amount_top_1'];
-            $data['terms_i'] = $data['top_1'];
-    
-            $data['invoice_amount__term_ii_'] = $data['amount_top_2'];
-            $data['terms_ii'] = $data['top_2'];
-    
-            $data['invoice_amount__term_iii_'] = $data['amount_top_3'];
-            $data['terms_iii'] = $data['top_3'];
-    
-            $data['invoice_amount__term_iv_'] = $data['amount_top_4'];
-            $data['terms_iv'] = $data['top_4'];
-    
-            $data['invoice_amount__term_v_'] = $data['amount_top_5'];
-            $data['terms_v'] = $data['top_5'];
-    
-            $data['invoice_amount__term_vi_'] = $data['amount_top_6'];
-            $data['terms_vi'] = $data['top_6'];
-    
-            $data['progress'] = ((int) $data['top_1'] + (int) $data['top_2'] + (int) $data['top_3'] + (int) $data['top_4'] + (int) $data['top_5'] + (int) $data['top_6']). '%';
             
-            $data['invoiced_total'] = $amount_top_1 + $amount_top_2 + $amount_top_3 + $amount_top_4 + $amount_top_5 + $amount_top_6;
+            if (@$data['po_in_'] && @strpos($data['terms_i'], '%')) {
+                $data['invoice_amount__term_i_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_i']) / 100;
+                $invoice_amount__term_i_ = $data['invoice_amount__term_i_'];
+                $data['invoice_amount__term_i_'] = number_format($data['invoice_amount__term_i_'], 0, ',', '.');
+            }
+
+            if (@$data['po_in_'] && @strpos($data['terms_ii'], '%')) {
+                $data['invoice_amount__term_ii_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_ii']) / 100;
+                $invoice_amount__term_ii_ = $data['invoice_amount__term_ii_'];
+                $data['invoice_amount__term_ii_'] = number_format($data['invoice_amount__term_ii_'], 0, ',', '.');
+            }
+
+            if (@$data['po_in_'] && @strpos($data['terms_iii'], '%')) {
+                $data['invoice_amount__term_iii_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_iii']) / 100;
+                $invoice_amount__term_iii_ = $data['invoice_amount__term_iii_'];
+                $data['invoice_amount__term_iii_'] = number_format($data['invoice_amount__term_iii_'], 0, ',', '.');
+            }
+
+            if (@$data['po_in_'] && @strpos($data['terms_iv'], '%')) {
+                $data['invoice_amount__term_iv_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_iv']) / 100;
+                $invoice_amount__term_iv_ = $data['invoice_amount__term_iv_'];
+                $data['invoice_amount__term_iv_'] = number_format($data['invoice_amount__term_iv_'], 0, ',', '.');
+            }
+
+            if (@$data['po_in_'] && @strpos($data['terms_v'], '%')) {
+                $data['invoice_amount__term_v_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_v']) / 100;
+                $invoice_amount__term_v_ = $data['invoice_amount__term_v_'];
+                $data['invoice_amount__term_v_'] = number_format($data['invoice_amount__term_v_'], 0, ',', '.');
+            }
+
+            if (@$data['po_in_'] && @strpos($data['terms_vi'], '%')) {
+                $data['invoice_amount__term_vi_'] = (int) $data['po_in_'] * str_replace('%', '', $data['terms_vi']) / 100;
+                $invoice_amount__term_vi_ = $data['invoice_amount__term_vi_'];
+                $data['invoice_amount__term_vi_'] = number_format($data['invoice_amount__term_vi_'], 0, ',', '.');
+            }
+    
+            $data['progress'] = ((int) $data['terms_i'] + (int) $data['terms_ii'] + (int) $data['terms_iii'] + (int) $data['terms_iv'] + (int) $data['terms_v'] + (int) $data['terms_vi']) . '%';
+            
+            $data['invoiced_total'] = (int) $invoice_amount__term_i_ + (int) $invoice_amount__term_ii_ + (int) $invoice_amount__term_iii_ + (int) $invoice_amount__term_iv_ + (int) $invoice_amount__term_v_ + (int) $invoice_amount__term_vi_;
             
             $data['outstanding'] = (int) $data['po_in_'] - (int) $data['invoiced_total'];
             $data['outstanding'] = number_format($data['outstanding'], 0, ',', '.');
