@@ -47,12 +47,8 @@
 											class="ri-download-line align-bottom"></i> Download <i
 											class=" ri-arrow-down-s-line align-bottom"></i></button>
 									<div class="dropdown-menu dropdown-menu-end">
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportExcel"><i
-												class=" ri-file-excel-2-fill align-bottom"></i> Excel</a>
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportPDF"><i
-												class=" ri-file-pdf-fill align-bottom"></i> PDF</a>
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportCsv"><i
-												class=" ri-file-3-fill align-bottom"></i> CSV</a>
+										<a class="dropdown-item" href="javascript:void(0)"><download-excel :data="dataTable" :name="'project-tower-' + Date.now()"><i
+												class=" ri-file-excel-2-fill align-bottom"></i> Excel</download-excel></a>
 									</div>
 									<button class="btn btn-sm btn-light" data-bs-toggle="dropdown">More <i
 											class=" ri-arrow-down-s-line align-bottom"></i></button>
@@ -675,12 +671,14 @@ import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
 import Multiselect from 'vue-multiselect'
+import JsonExcel from "vue-json-excel";
 // import style multiselect
 import 'vue-multiselect/dist/vue-multiselect.min.css'
 export default {
 	name: "ProjectsTower",
 	data() {
 		return {
+			dataTable: [],
 			curr_filt : 0,
 			id_project: '1',
 			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
@@ -715,7 +713,8 @@ export default {
 	},
 	components: {
 		'file-upload': VueUploadComponent,
-		Multiselect
+		Multiselect,
+		"downloadExcel": JsonExcel,
 	},
 	methods: {
 		inputFile: function (newFile, oldFile) {
@@ -931,6 +930,32 @@ export default {
 					rowList: [10, 50, 100, 500, 1000],
 					pager: pager_selector,
 					viewrecords: true,
+					// save data to variable
+					loadComplete: function (data) {
+						var _col = []
+						_this.project.forEach(element => {
+							_col.push([
+								element.name,
+								element.label
+							])
+						});
+						var _arr = []
+						data.rows.forEach(item => {
+							var _new_arr = []
+							_col.forEach(col => {
+								_new_arr[col[1]] = item[col[0]]
+							});
+
+							delete _new_arr['Owner CME']
+							delete _new_arr['Subcon CME']
+							delete _new_arr['Owner SITAC']
+							delete _new_arr['Subcon SITAC']
+							delete _new_arr['Owner COLO']
+							delete _new_arr['Subcon COLO']
+							_arr.push(_new_arr)
+						});
+						_this.dataTable = _arr
+					},
 					altRows: true,
 					onSelectRow: function (id, status, e) {
 						if (id && id !== selRow) {
@@ -1046,8 +1071,7 @@ export default {
 			$("#grid-table").jqGrid('exportToCsv', options);
 		},
 		exportExcel() {
-			var options = { includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".xlsx", mimetype: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", maxlength: 40, onBeforeExport: null, replaceStr: null, customizeData: null, loadIndicator: true, visibleTreeNodes: false, treeindent: ' ' }
-			$("#grid-table").jqGrid('exportToExcel', options);
+			console.log(this.dataTable)
 		},
 		exportPDF() {
 			var options = { title: null, orientation: 'landscape', pageSize: 'A0', description: null, onBeforeExport: null, download: 'download', includeLabels: true, includeGroupHeader: true, includeFooter: true, includeHeader: true, fileName: "project-tower-" + new Date().toISOString().slice(0, 10) + ".pdf", mimetype: "application/pdf", loadIndicator: true, visibleTreeNodes: false, treeindent: "-" }

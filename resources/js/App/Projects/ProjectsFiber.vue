@@ -47,12 +47,8 @@
 											class="ri-download-line align-bottom"></i> Download <i
 											class=" ri-arrow-down-s-line align-bottom"></i></button>
 									<div class="dropdown-menu dropdown-menu-end">
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportExcel"><i
-												class=" ri-file-excel-2-fill align-bottom"></i> Excel</a>
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportPDF"><i
-												class=" ri-file-pdf-fill align-bottom"></i> PDF</a>
-										<a class="dropdown-item" href="javascript:void(0)" @click="exportCsv"><i
-												class=" ri-file-3-fill align-bottom"></i> CSV</a>
+										<a class="dropdown-item" href="javascript:void(0)"><download-excel :data="dataTable" :name="'project-fiber-' + Date.now()"><i
+												class=" ri-file-excel-2-fill align-bottom"></i> Excel</download-excel></a>
 									</div>
 									<button class="btn btn-sm btn-light" data-bs-toggle="dropdown">More <i
 											class=" ri-arrow-down-s-line align-bottom"></i></button>
@@ -422,6 +418,7 @@ import VueUploadComponent from 'vue-upload-component'
 import Projects from '../../Api/Projects/Projects';
 import Subcon from '../../Api/Subcon/Subcon';
 import Multiselect from 'vue-multiselect'
+import JsonExcel from "vue-json-excel";
 // import style multiselect
 import 'vue-multiselect/dist/vue-multiselect.min.css'
 export default {
@@ -430,6 +427,7 @@ export default {
 		return {
 			curr_filt : 0,
 			id_project: '2',
+			dataTable: [],
 			csrf_token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
 			msg: "Welcome to Your Vue.js App",
 			project: null,
@@ -462,7 +460,8 @@ export default {
 	},
 	components: {
 		'file-upload': VueUploadComponent,
-		Multiselect
+		Multiselect,
+		"downloadExcel": JsonExcel,
 	},
 	methods: {
 		inputFile: function (newFile, oldFile) {
@@ -578,6 +577,26 @@ export default {
 					rowList: [10, 50, 100, 500, 1000],
 					pager: pager_selector,
 					viewrecords: true,
+					loadComplete: function (data) {
+						var _col = []
+						_this.project.forEach(element => {
+							_col.push([
+								element.name,
+								element.label
+							])
+						});
+						var _arr = []
+						data.rows.forEach(item => {
+							var _new_arr = []
+							_col.forEach(col => {
+								_new_arr[col[1]] = item[col[0]]
+							});
+							delete _new_arr['Subcon']
+
+							_arr.push(_new_arr)
+						});
+						_this.dataTable = _arr
+					},
 					altRows: true,
 					onSelectRow: function (id, status, e) {
 						if (id && id !== selRow) {
