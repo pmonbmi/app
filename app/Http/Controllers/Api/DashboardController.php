@@ -608,7 +608,7 @@ class DashboardController extends Controller
         //     return response()->json(session()->get('dashboard'));
         // }
 
-        $project_tower = ProjectsData::where(['id_project' => '1'])->get();
+        $project_tower = ProjectsData::where(['id_project' => '1'])->where('deleted', '!=', false)->get();
 
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
@@ -784,7 +784,7 @@ class DashboardController extends Controller
         // error reporting
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
-        $project_fiber = ProjectsData::where(['id_project' => '2'])->get();
+        $project_fiber = ProjectsData::where(['id_project' => '2'])->where('deleted', '!=', false)->get();
         $all_fiber = number_format(count($project_fiber), 0, ',', '.');
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
