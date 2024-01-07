@@ -608,7 +608,7 @@ class DashboardController extends Controller
         //     return response()->json(session()->get('dashboard'));
         // }
 
-        $project_tower = ProjectsData::where(['id_project' => '1'])->where('deleted', '!=', false)->get();
+        $project_tower = ProjectsData::where(['id_project' => '1'])->where('deleted', false)->get();
 
         $all_tower = number_format(count($project_tower), 0, ',', '.');
         $po_tower = 0;
@@ -784,7 +784,7 @@ class DashboardController extends Controller
         // error reporting
         $gap_analysis = array_count_values($gap_analysis);
         $po_tower = number_format($po_tower, 0, ',', '.');
-        $project_fiber = ProjectsData::where(['id_project' => '2'])->where('deleted', '!=', false)->get();
+        $project_fiber = ProjectsData::where(['id_project' => '2'])->where('deleted', false)->get();
         $all_fiber = number_format(count($project_fiber), 0, ',', '.');
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
@@ -964,28 +964,28 @@ class DashboardController extends Controller
             $value_fiber[] = $item['val'];
         }
         $pta = 0;
-        $pta = ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->count();
+        $pta = ProjectsData::where(['status' => 'PENDING', 'id_project' => '1'])->where('deleted', false)->count();
         // if(session()->has('pta')){
         //     $pta = session()->get('pta');
         // }else{
         //     session()->put('pta', $pta, 1);
         // }
         $pfa = 0;
-        $pfa = ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->count();
+        $pfa = ProjectsData::where(['status' => 'PENDING', 'id_project' => '2'])->where('deleted', false)->count();
         // if(session()->has('pfa')){
         //     $pfa = session()->get('pfa');
         // }else{
         //     session()->put('pfa', $pfa, 1);
         // }
         $pt = 0;
-        $pt = ProjectsData::where(['id_project' => '1'])->count();
+        $pt = ProjectsData::where(['id_project' => '1'])->where('deleted', false)->count();
         // if(session()->has('pt')){
         //     $pt = session()->get('pt');
         // }else{
         //     session()->put('pt', $pt, 1);
         // }
         $pf = 0;
-        $pf = ProjectsData::where(['id_project' => '2'])->count();
+        $pf = ProjectsData::where(['id_project' => '2'])->where('deleted', false)->count();
         // if(session()->has('pf')){
         //     $pf = session()->get('pf');
         // }else{
@@ -998,7 +998,7 @@ class DashboardController extends Controller
                     ->where('data->progress', '100%');
             }
 
-        )->count();
+        )->where('deleted', false)->count();
         // if(session()->has('ptf')){
         //     $ptf = session()->get('ptf');
         // }else{
@@ -1011,7 +1011,7 @@ class DashboardController extends Controller
                     ->where('data->latest_milestone', '17. CLOSED');
             }
 
-        )->count();
+        )->where('deleted', false)->count();
         // if(session()->has('pff')){
         //     $pff = session()->get('pff');
         // }else{
