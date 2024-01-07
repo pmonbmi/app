@@ -406,6 +406,7 @@ class ProjectsController extends Controller
                 }
             }
         })
+        ->where('deleted', false)
         ->count();
         return response()->json([
             "records" => $all,
