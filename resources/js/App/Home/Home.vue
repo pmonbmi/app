@@ -155,15 +155,24 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <VueDatePicker v-model="date" class="mb-3" @input="getData()" format="YYYY" min-date="1980"
-                                type="year" max-date="2024">
-                                <template #activator="{ date }">
-                                    <button class="btn btn-primary" ref="activator" style="background-color: #577bc4;">
-                                        <i class=" bx bx-calendar"></i> {{ date }}
-                                    </button>
-                                </template>
-                            </VueDatePicker>
-                            <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3" role="tablist">
+                            <div class="row">
+                                <div class="col-auto">
+                                    <VueDatePicker v-model="date" class="mb-3" @input="getData()" format="YYYY" min-date="1980"
+                                        type="year" max-date="2024">
+                                        <template #activator="{ date }">
+                                            <button class="btn btn-primary" ref="activator" style="background-color: #577bc4;">
+                                                <i class=" bx bx-calendar"></i> {{ date }}
+                                            </button>
+                                        </template>
+                                    </VueDatePicker>
+                                </div>
+                                <div class="col-2">
+                                    <multiselect v-model="pm_select" :options="pm" placeholder="Please Select PM"
+                                    @input="onInputSingle($event)"
+                                    ></multiselect>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3 mt-3" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link active" data-bs-toggle="tab" href="#all" role="tab"
                                         aria-selected="false" tabindex="-1" @click="getData('', '2023')">
@@ -658,6 +667,9 @@ import Dashboard from '../../Api/Dashboard/Dashboard';
 import { VueDatePicker } from '@mathieustan/vue-datepicker';
 import { LMap, LTileLayer, LMarker, LPopup } from 'vue2-leaflet';
 import L from 'leaflet'
+import Multiselect from 'vue-multiselect'
+import 'vue-multiselect/dist/vue-multiselect.min.css'
+
 import 'leaflet/dist/leaflet.css'
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.imagePath = ''
@@ -671,7 +683,7 @@ export default {
     data() {
         return {
             // date with YYYY
-            date: new Date(),
+            date: '2023',
             options_tower: {
                 chart: {
                     type: 'pie',
@@ -731,7 +743,9 @@ export default {
             ptf: 0,
             pff: 0,
             po_tower: 0,
+            pm_select: null,
             info_tp: [],
+            pm: [],
             icon_red: L.icon({
                 iconSize: [35, 35],
                 iconAnchor: [35, 35],
@@ -776,6 +790,7 @@ export default {
         LTileLayer,
         LMarker,
         LPopup,
+		Multiselect,
         VueDatePicker
     },
     mounted() {
@@ -790,6 +805,9 @@ export default {
         this.newLng = this.locations[0].position[1]
     },
     methods: {
+		onInputSingle(value) {
+            this.getData(null, this.date)
+        },
         onMapClick(e) {
             this.newLt = e.latlng.lat
             this.newLng = e.latlng.lng
@@ -799,9 +817,10 @@ export default {
             if (!date) {
                 date = this.date
             }
-            Dashboard.getDashboard(tp, date).then((response) => {
+            Dashboard.getDashboard(tp, date, this.pm_select).then((response) => {
                 // response.data.data
                 tp = null
+                this.pm = response.data.data.pm
                 if (tp) {
                     this.info_tp = response.data.data.info_tp;
                 } else {

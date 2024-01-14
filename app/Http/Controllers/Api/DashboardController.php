@@ -589,6 +589,7 @@ class DashboardController extends Controller
 
     function dashboard(Request $request)
     {
+        $selected_pm = @$request->pm ? $request->pm : '';
         // date - 1 month
         $year_date = $request->date;
         // format y-m-d
@@ -644,28 +645,22 @@ class DashboardController extends Controller
             'status_po_available_fo' => 0,
             'status_po_not_available_fo' => 0,
         ];
+        $pm = [];
         foreach ($project_tower as $item) {
             $item->data = json_decode($item->data);
+            if(!in_array($item->data->pm, $pm)){
+                $pm[] = $item->data->pm;
+            }
             if (@$item->data->po_in_) {
                 $po_tower++;
             }
+            if(@$selected_pm){
+                if(@$selected_pm != @$item->data->pm){
+                    continue;
+                }
+            }
             if ($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))) {
                 if ($selected_tp == $item->data->tp) {
-                    // if date->start between date->end on item->data->ntp_spmk_assignment
-                    // $last_milestone = ProjectsTask::where([
-                    //     'system_id' => $item->system_id,
-                    //     'active' => 1,
-                    //     'is_import' => 1
-                    // ])->orderBy('id', 'DESC')->first();
-                    // if (!$last_milestone) {
-                    //     $last_milestone = ProjectsTask::where([
-                    //         'system_id' => $item->system_id,
-                    //         'active' => 1
-                    //     ])
-                    //     // if not null 
-                    //     ->whereNotNull('actual_date')
-                    //     ->orderBy('id', 'DESC')->first();
-                    // }
                     if ($item->data->gap_analysis_sitac_cme) {
                         $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
@@ -702,37 +697,20 @@ class DashboardController extends Controller
                     } else if (@$item->data->project_type == 'Turn Key') {
                         $all_data['TURNKEY']++;
                     }
-
                     if (@$item->data->site_status == 'Active') {
                         $all_data['status_site_active']++;
                     } else if (@$item->data->site_status == 'Inactive') {
                         $all_data['status_site_inactive']++;
                     }
-
                     if (@$item->data->po_in_) {
                         $all_data['status_po_available']++;
                     } else {
                         $all_data['status_po_not_available']++;
                     }
                 } else if ($selected_tp == '') {
-                    // $last_milestone = ProjectsTask::where([
-                    //     'system_id' => $item->system_id,
-                    //     'active' => 1,
-                    //     'is_import' => 1
-                    // ])->orderBy('id', 'DESC')->first();
-                    // if (!$last_milestone) {
-                    //     $last_milestone = ProjectsTask::where([
-                    //         'system_id' => $item->system_id,
-                    //         'active' => 1
-                    //     ])
-                    //     // if not null 
-                    //     ->whereNotNull('actual_date')
-                    //     ->orderBy('id', 'DESC')->first();
-                    // }
                     if (@$item->data->gap_analysis_sitac_cme) {
                         $gap_analysis[] = $item->data->gap_analysis_sitac_cme;
                     }
-
                     if (@$item->data->scope == 'SAR') {
                         $all_data['SCOPE1']++;
                     }
@@ -766,13 +744,11 @@ class DashboardController extends Controller
                     } else if (@$item->data->project_type == 'Turnkey') {
                         $all_data['TURNKEY']++;
                     }
-
                     if (@$item->data->site_status == 'Active') {
                         $all_data['status_site_active']++;
                     } else if (@$item->data->site_status == 'Inactive') {
                         $all_data['status_site_inactive']++;
                     }
-
                     if (@$item->data->po_in_) {
                         $all_data['status_po_available']++;
                     } else {
@@ -789,8 +765,16 @@ class DashboardController extends Controller
         $po_fiber = 0;
         foreach ($project_fiber as $item) {
             $item->data = json_decode($item->data);
+            if(!in_array($item->data->pm, $pm)){
+                $pm[] = $item->data->pm;
+            }
             if (@$item->data->po_number) {
                 $po_fiber++;
+            }
+            if(@$selected_pm){
+                if(@$selected_pm != @$item->data->pm){
+                    continue;
+                }
             }
             if ($year_date == Date('Y', strtotime($item->data->spk_ntp))) {
                 if ($selected_tp == $item->data->tp) {
@@ -1039,7 +1023,8 @@ class DashboardController extends Controller
                 'locations' => $locations,
                 'info_tp' => $all_data,
                 'tp' => $tp,
-                'gap_analysis' => $gap_analysis
+                'gap_analysis' => $gap_analysis,
+                'pm' => $pm
             ]
         ];
 
