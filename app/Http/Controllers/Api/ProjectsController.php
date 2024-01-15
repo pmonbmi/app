@@ -1225,9 +1225,17 @@ class ProjectsController extends Controller
             // save 
             $subcon_user->save();
         }
+
+        $project_data->data = json_decode($project_data->data);
+        foreach ($data as $key => $value) {
+            // Check if the key exists in $project_data before attempting to replace
+            if (array_key_exists($key, $project_data->data)) {
+                $project_data->data->$key = $value;
+            }
+        }
         
+        $project_data->data = json_encode($project_data->data);
         $this->log_row($id_project, $system_id, $data, $project_data->data);
-        $project_data->data = json_encode($data);
         $project_data->save();
 
         // reset session
