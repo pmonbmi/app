@@ -171,6 +171,11 @@
                                     @input="onInputSingle($event)"
                                     ></multiselect>
                                 </div>
+                                <div class="col-2">
+                                    <multiselect v-model="status_select" :options="status_close" placeholder="Please Select Status"
+                                    @input="onInputSingle2($event)"
+                                    ></multiselect>
+                                </div>
                             </div>
                             <ul class="nav nav-tabs nav-border-top nav-border-top-primary mb-3 mt-3" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -746,6 +751,11 @@ export default {
             pm_select: null,
             info_tp: [],
             pm: [],
+            status_select: null,
+            status_close: [
+                'Open',
+                'Close',
+            ],
             icon_red: L.icon({
                 iconSize: [35, 35],
                 iconAnchor: [35, 35],
@@ -808,6 +818,9 @@ export default {
 		onInputSingle(value) {
             this.getData(null, this.date)
         },
+		onInputSingle2(value) {
+            this.getData(null, this.date)
+        },
         onMapClick(e) {
             this.newLt = e.latlng.lat
             this.newLng = e.latlng.lng
@@ -817,7 +830,7 @@ export default {
             if (!date) {
                 date = this.date
             }
-            Dashboard.getDashboard(tp, date, this.pm_select).then((response) => {
+            Dashboard.getDashboard(tp, date, this.pm_select, this.status_select).then((response) => {
                 // response.data.data
                 tp = null
                 this.pm = response.data.data.pm

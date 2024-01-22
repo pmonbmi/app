@@ -590,6 +590,7 @@ class DashboardController extends Controller
     function dashboard(Request $request)
     {
         $selected_pm = @$request->pm ? $request->pm : '';
+        $selected_status = @$request->status ? $request->status : '';
         // date - 1 month
         $year_date = $request->date;
         // format y-m-d
@@ -657,6 +658,17 @@ class DashboardController extends Controller
             if(@$selected_pm){
                 if(@$selected_pm != @$item->data->pm){
                     continue;
+                }
+            }
+            if(@$selected_status){
+                if(@$selected_status == 'Close'){
+                    if(@$item->data->progress != 100){
+                        continue;
+                    }
+                }else if(@$selected_status == 'Open'){
+                    if(@$item->data->progress == 100){
+                        continue;
+                    }
                 }
             }
             if ($year_date == Date('Y', strtotime($item->data->ntp_spmk_assignment))) {
@@ -774,6 +786,17 @@ class DashboardController extends Controller
             if(@$selected_pm){
                 if(@$selected_pm != @$item->data->pm){
                     continue;
+                }
+            }
+            if(@$selected_status){
+                if(@$selected_status == 'Close'){
+                    if(@$item->data->progress != 100){
+                        continue;
+                    }
+                }else if(@$selected_status == 'Open'){
+                    if(@$item->data->progress == 100){
+                        continue;
+                    }
                 }
             }
             if ($year_date == Date('Y', strtotime($item->data->spk_ntp))) {
