@@ -98,6 +98,16 @@
                                 </div>
                                 <div class="col-xxl-2 col-sm-2">
                                     <div class="input-light">
+                                        <Select2 v-model="selectProject" :options="[
+                                            { id: '1', text: 'Tower' },
+                                            { id: '2', text: 'Fiber (Non Tower)' },
+                                        ]"
+                                            @change="getData" width="100%"
+                                            :placeholder="'Please Select Project'" />
+                                    </div>
+                                </div>
+                                <div class="col-xxl-2 col-sm-2">
+                                    <div class="input-light">
                                         <Select2 v-model="selectFilter" :options="[
                                             { id: 'PENDING', text: 'PENDING' },
                                             { id: 'COMPLETED', text: 'COMPLETED' },
@@ -136,9 +146,9 @@
                                             </th>
                                             <th width="100">Project Created</th>
                                             <th width="100">SID</th>
-                                            <th width="100">Scope</th>
                                             <th width="100">Site ID</th>
                                             <th width="100">Project / Site Name</th>
+                                            <th width="100">PM</th>
                                             <th width="100">Scope</th>
                                             <th width="800">Progress</th>
                                             <th width="100">Current Progress</th>
@@ -161,9 +171,9 @@
                                             <td>{{ item.created_at.replace('T', ' ').replace('.000000Z', '') }}</td>
                                             <td v-if="role != 'finance'"><a href="javascript:void(0)" @click=" $router.push({ name: 'TasksDetail', params: { id: item.system_id } })">{{ item.system_id }}</a></td>
                                             <td v-if="role == 'finance'"><a href="javascript:void(0)" @click=" preview(item) ">{{ item.system_id }}</a></td>
-                                            <td>{{ (item.data.scope ? item.data.scope : '-') }}</td>
                                             <td>{{ (item.data.site_id ? item.data.site_id : '-') }}</td>
                                             <td class="text-truncate" style="max-width: 450px;">{{ (item.data.site_name ? item.data.site_name : '-') }}</td>
+                                            <td>{{ (item.data.pm ? item.data.pm : '-') }}</td>
                                             <td>{{ (item.data.scope ? item.data.scope : '-') }}</td>
                                             <td>
                                                 <div class="row">
@@ -277,6 +287,7 @@ export default {
             all_page: 0,
             listProgress: [],
             selectProgress: '',
+            selectProject: '',
         };
     },
     components: {
@@ -284,7 +295,7 @@ export default {
     },
     methods: {
         getData() {
-            Projects.getProjectStatus(this.limit, this.offset, this._search).then((response) => {
+            Projects.getProjectStatus(this.limit, this.offset, this._search, this.selectProject).then((response) => {
                 this.data = response.data.data;
                 this.all_page = response.data.total;
                 this.dataBackup = response.data.data;

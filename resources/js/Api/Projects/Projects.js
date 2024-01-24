@@ -41,8 +41,8 @@ export default {
     deleteTemplate(id, template) {
         return Api.delete("/projects/template", { params: { id: id, template: template} } )
     },
-    getProjectStatus(limit, offset, search) {
-        return Api.get("/projects/status", { params: { limit: limit, offset: offset, search: search} } )
+    getProjectStatus(limit, offset, search, id_project) {
+        return Api.get("/projects/status", { params: { limit: limit, offset: offset, search: search, id_project: id_project} } )
     },
     getTP() {
         return Api.get("/projects/tp")

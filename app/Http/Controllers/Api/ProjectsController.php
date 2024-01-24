@@ -320,7 +320,6 @@ class ProjectsController extends Controller
                     $data = (array) $data;
                     // $gap_analysis_sitac_cme = '';
                     // sort by updated_at desc
-
                     foreach ($task as $item_task) {
                         if($item_task['active']){
                             if ($item_task['is_import']) {
@@ -1490,10 +1489,23 @@ class ProjectsController extends Controller
         $limit = $request->limit;
         $offset = $request->offset;
         $search = $request->search;
-        $data = ProjectsData::where(function ($query) {
-            $query->where('id_project', '=', 2)
-            ->orWhere('id_project', '=', 1);
-        });
+        $id_project = $request->id_project;
+
+        // $data = ProjectsData::where(function ($query) {
+        //     $query->where('id_project', '=', 2)
+        //     ->orWhere('id_project', '=', 1);
+        // });
+
+        if($id_project == 1){
+            $data = ProjectsData::where('id_project', 1);
+        } else if($id_project == 2){
+            $data = ProjectsData::where('id_project', 2);
+        } else {
+            $data = ProjectsData::where(function ($query) {
+                $query->where('id_project', '=', 2)
+                ->orWhere('id_project', '=', 1);
+            });
+        }
         if ($search) {
             $data->where('data', 'like', '%'.$search.'%');
         }
